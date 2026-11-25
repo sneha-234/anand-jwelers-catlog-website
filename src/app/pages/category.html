@@ -1,0 +1,20 @@
+<div class="category-detail-page">
+  <section class="category-detail-hero">
+    <div class="category-detail-title">
+      <h1>{{ category.name }}</h1>
+    </div>
+    @if (featuredImage) {
+      <figure class="category-featured-image">
+        <img [src]="featuredImage.image" [alt]="featuredImage.alt" loading="eager" decoding="async" />
+      </figure>
+    }
+  </section>
+
+  <section class="category-detail-gallery" [attr.aria-label]="category.name + ' jewellery images'">
+    @for (image of galleryImages; track image.image) {
+      <figure>
+        <img [src]="image.image" [alt]="image.alt" loading="lazy" decoding="async" />
+      </figure>
+    }
+  </section>
+</div>

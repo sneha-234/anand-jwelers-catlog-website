@@ -1,0 +1,63 @@
+<div class="contact-page">
+  <header class="contact-page-heading">
+    <p class="eyebrow">WE'RE HERE TO HELP</p>
+    <h1>Contact Us</h1>
+    <p>Reach our team for jewellery, showroom and general enquiries.</p>
+  </header>
+
+  <section class="contact-primary-details" aria-label="Contact details">
+    <a class="contact-primary-card" [href]="phoneHref">
+      <span class="contact-detail-icon" aria-hidden="true">☎</span>
+      <span class="contact-detail-label">Call us</span>
+      <strong>{{ phone }}</strong>
+      <span>Monday to Sunday, 11:30 AM – 9:30 PM</span>
+    </a>
+    <a class="contact-primary-card" [href]="'mailto:' + email">
+      <span class="contact-detail-icon" aria-hidden="true">✉</span>
+      <span class="contact-detail-label">Email us</span>
+      <strong>{{ email }}</strong>
+      <span>For all enquiries</span>
+    </a>
+  </section>
+
+  <section class="contact-departments" aria-labelledby="contact-departments-title">
+    <div class="contact-section-heading">
+      <p class="eyebrow">HOW CAN WE HELP?</p>
+      <h2 id="contact-departments-title">Choose an enquiry</h2>
+      <p>Use a subject that best describes your enquiry. All messages go to our shared contact inbox.</p>
+    </div>
+    <div class="contact-department-grid">
+      @for (department of departmentContacts; track department.label) {
+        <a class="contact-department-card" [href]="departmentEmailHref(department.subject)">
+          <h3>{{ department.label }}</h3>
+          <span>{{ email }}</span>
+          <span class="contact-department-action">Email this team <span aria-hidden="true">→</span></span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="contact-showroom" aria-labelledby="contact-showroom-title">
+    <div class="contact-showroom-copy">
+      <p class="eyebrow">VISIT US</p>
+      <h2 id="contact-showroom-title">{{ showroom.name }}</h2>
+      <address>{{ showroom.address }}, {{ showroom.city }}</address>
+      <p>{{ hours }}</p>
+      <a [href]="showroom.mapUrl" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">→</span></a>
+      <a class="contact-all-showrooms" routerLink="/store-locator">See all showrooms</a>
+    </div>
+    <div class="contact-map">
+      <iframe
+        [src]="mapEmbedUrl"
+        [title]="'Map to ' + showroom.name + ', ' + showroom.city"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <p class="contact-form-note">
+    The online enquiry form is not set up yet. Please call or email us using the contact details above.
+  </p>
+</div>

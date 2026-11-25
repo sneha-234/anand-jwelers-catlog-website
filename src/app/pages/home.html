@@ -1,0 +1,132 @@
+<div class="art-home">
+  @let activeSlide = heroSlides[activeHeroSlide()];
+  <section class="home-banner" aria-label="Featured Anand Jewels collection">
+    <picture class="home-banner-picture">
+      <source [srcset]="activeSlide.mobileImage" media="(max-width: 650px)" />
+      <img
+        [src]="activeSlide.desktopImage"
+        [alt]="activeSlide.alt"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+    </picture>
+    <div class="home-banner-overlay" aria-hidden="true"></div>
+    <div class="home-banner-copy">
+      <p class="eyebrow">ANAND JEWELS</p>
+      <h1>Beautiful Jewels<br /><em>at Honest Prices</em></h1>
+      <p class="home-banner-description">Discover jewellery made for every milestone, memory and moment.</p>
+      <nav class="home-banner-themes" aria-label="Explore featured collections">
+        @for (theme of heroThemes; track theme.label) {
+          <a [routerLink]="theme.route">{{ theme.label }}</a>
+        }
+      </nav>
+      <a class="home-banner-cta" routerLink="/collections">Explore Collection <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-banner-controls" role="group" aria-label="Featured image controls">
+      <button
+        class="home-banner-arrow"
+        type="button"
+        aria-label="Previous featured image"
+        (click)="showHeroSlide(activeHeroSlide() - 1)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      <div class="home-banner-dots" role="group" aria-label="Choose featured image">
+        @for (slide of heroSlides; track slide.desktopImage; let index = $index) {
+          <button
+            type="button"
+            [class.is-active]="activeHeroSlide() === index"
+            [attr.aria-label]="'Show featured image ' + (index + 1)"
+            [attr.aria-current]="activeHeroSlide() === index ? 'true' : null"
+            (click)="showHeroSlide(index)"
+          ></button>
+        }
+      </div>
+      <button
+        class="home-banner-arrow"
+        type="button"
+        aria-label="Next featured image"
+        (click)="showHeroSlide(activeHeroSlide() + 1)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <section #trustStrip class="home-stats" aria-label="Anand Jewels in numbers">
+    <div>
+      <strong>{{ animatedTrustMetrics().years }}{{ metricSuffix('years') }}</strong>
+      <span>Years of Trust</span>
+    </div>
+    <a routerLink="/store-locator" aria-label="View our showrooms">
+      <strong>{{ animatedTrustMetrics().showrooms }}{{ metricSuffix('showrooms') }}</strong>
+      <span>Showrooms</span>
+    </a>
+    <div>
+      <strong>{{ animatedTrustMetrics().team }}{{ metricSuffix('team') }}</strong>
+      <span>Team</span>
+    </div>
+  </section>
+  <section class="featured-collection" aria-labelledby="featured-collection-title">
+    <header class="featured-collection-heading">
+      <div>
+        <p class="eyebrow">FEATURED COLLECTION</p>
+        <h2 id="featured-collection-title">Where Beauty meets with Style</h2>
+      </div>
+      <a routerLink="/collections">View all <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="featured-product-grid">
+      @for (product of featuredProducts; track product.name) {
+        <article class="featured-product-card">
+          <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
+          <div class="featured-product-caption">
+            <p>{{ product.collection }}</p>
+            <h3>{{ product.name }}</h3>
+            <button type="button" (click)="openQuickView(product)">Quick view</button>
+          </div>
+        </article>
+      }
+    </div>
+    <dialog
+      #quickViewDialog
+      class="product-quick-view"
+      aria-labelledby="quick-view-title"
+      (click)="closeQuickViewOnBackdrop($event)"
+      (close)="selectedProduct.set(null)"
+    >
+      @if (selectedProduct(); as product) {
+        <div class="product-quick-view-content">
+          <img [src]="product.image" [alt]="product.alt" />
+          <div class="product-quick-view-copy">
+            <button class="product-quick-view-close" type="button" aria-label="Close quick view" (click)="closeQuickView()">×</button>
+            <p class="eyebrow">{{ product.collection }}</p>
+            <h2 id="quick-view-title">{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <a [routerLink]="product.route" (click)="closeQuickView()">Explore this collection <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      }
+    </dialog>
+  </section>
+
+  <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
+    <img
+      src="/assets/links/95331623-9490-4771-87fd-0ff50693f1a6.jpg"
+      alt="Illuminated Anand Jewels showroom facade in Bhopal"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="home-showroom-banner-overlay" aria-hidden="true"></div>
+    <div class="home-showroom-banner-copy">
+      <p class="eyebrow">PERSONAL SERVICE, BEAUTIFUL JEWELS</p>
+      <h2 id="home-showroom-title">Visit Our Showroom</h2>
+      <a routerLink="/store-locator">Find a showroom <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="home-quote">
+    <p>“Jewellery is a celebration of life's most meaningful moments.<br />Our purpose is to make them brighter, with honesty, care and trust.”</p>
+    <a routerLink="/insights">The Anand Insights <span aria-hidden="true">→</span></a>
+  </section>
+</div>

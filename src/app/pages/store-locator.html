@@ -1,0 +1,89 @@
+<div class="store-locator-page">
+  <header class="store-locator-heading">
+    <p class="eyebrow">ANAND JEWELS SHOWROOMS</p>
+    <h1>Find your nearest showroom</h1>
+    <p>Discover our jewellery in person and speak with our team about finding the right piece for your occasion.</p>
+  </header>
+
+  <section class="store-locator-grid" aria-label="Our five showrooms">
+    @for (showroom of showrooms; track showroom.name) {
+      <article class="store-locator-card">
+        <img [src]="showroom.image" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
+        <div class="store-locator-card-content">
+          <h2>{{ showroom.name }}</h2>
+          <address>{{ showroom.address }}<br />{{ showroom.city }}</address>
+          <dl>
+            <div>
+              <dt>Phone</dt>
+              <dd><a [href]="showroomPhoneLink">{{ showroomPhone }}</a></dd>
+            </div>
+            <div>
+              <dt>Opening hours</dt>
+              <dd>{{ showroomHours }}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a [href]="'mailto:' + showroomEmail">{{ showroomEmail }}</a></dd>
+            </div>
+          </dl>
+          <a class="store-locator-directions" [href]="showroom.mapUrl" target="_blank" rel="noopener noreferrer">
+            Map &amp; directions <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="store-visit-request" aria-labelledby="store-visit-title">
+    <div>
+      <p class="eyebrow">PLAN YOUR VISIT</p>
+      <h2 id="store-visit-title">Request a showroom visit</h2>
+      <p class="store-visit-disclaimer">
+        Online requests are not submitted or saved in this preview. To arrange a visit, please call
+      <a [href]="showroomPhoneLink">{{ showroomPhone }}</a> or email
+      <a [href]="'mailto:' + showroomEmail">{{ showroomEmail }}</a>.
+      </p>
+    </div>
+    <form #visitForm="ngForm" (ngSubmit)="submitVisitRequest(visitForm)" novalidate>
+      <label>
+        Your name
+        <input type="text" name="name" ngModel required autocomplete="name" />
+        @if (visitForm.controls['name']?.touched && visitForm.controls['name']?.invalid) {
+          <span class="store-visit-error">Please enter your name.</span>
+        }
+      </label>
+      <label>
+        Phone number
+        <input type="tel" name="phone" ngModel required autocomplete="tel" />
+        @if (visitForm.controls['phone']?.touched && visitForm.controls['phone']?.invalid) {
+          <span class="store-visit-error">Please enter your phone number.</span>
+        }
+      </label>
+      <label>
+        Showroom
+        <select name="showroom" ngModel required>
+          <option value="" disabled selected>Select a showroom</option>
+          @for (showroom of showrooms; track showroom.name) {
+            <option [value]="showroom.name">{{ showroom.name }}, {{ showroom.city }}</option>
+          }
+        </select>
+        @if (visitForm.controls['showroom']?.touched && visitForm.controls['showroom']?.invalid) {
+          <span class="store-visit-error">Please select a showroom.</span>
+        }
+      </label>
+      <label>
+        Preferred visit date
+        <input type="date" name="date" ngModel required />
+        @if (visitForm.controls['date']?.touched && visitForm.controls['date']?.invalid) {
+          <span class="store-visit-error">Please choose a date.</span>
+        }
+      </label>
+      <button type="submit">Preview visit request</button>
+      @if (requestPrepared) {
+        <p class="store-visit-status" role="status">
+          This preview did not send or save your request. Please call {{ showroomPhone }} to confirm your visit.
+        </p>
+      }
+    </form>
+  </section>
+</div>
