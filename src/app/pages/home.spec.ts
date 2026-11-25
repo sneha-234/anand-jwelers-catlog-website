@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { vi } from 'vitest';
 import { HomePage } from './home';
 
 describe('HomePage trust strip', () => {
@@ -21,6 +22,31 @@ describe('HomePage trust strip', () => {
 
   afterEach(() => {
     http.verify();
+  });
+
+  it('rotates through the banner images and loops back to the first', () => {
+    http.expectOne('/api/live-rates/gold').flush({});
+    http.expectOne('/api/live-rates/silver').flush({});
+    const banner = fixture.nativeElement.querySelector('.home-banner') as HTMLElement;
+    const image = banner.querySelector('img') as HTMLImageElement;
+    const clickControl = (label: string) => {
+      banner.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!.click();
+      fixture.detectChanges();
+    };
+
+    vi.useFakeTimers();
+    try {
+      clickControl('Next featured image');
+      expect(image.getAttribute('src')).toContain('hero-slide-2.webp');
+      for (const slide of [3, 1, 2]) {
+        vi.advanceTimersByTime(5000);
+        fixture.detectChanges();
+        expect(image.getAttribute('src')).toContain(`hero-slide-${slide}.webp`);
+      }
+    } finally {
+      fixture.destroy();
+      vi.useRealTimers();
+    }
   });
 
   it('shows the fixed trust figures and links showrooms to the store directory', () => {

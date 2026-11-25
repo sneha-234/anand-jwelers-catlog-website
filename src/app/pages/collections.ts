@@ -14,6 +14,24 @@ type CollectionSort = 'featured' | 'name-asc' | 'name-desc';
 
 const COLLECTION_CATEGORIES: CollectionCategory[] = ['Diamond', 'Polki', 'Gold'];
 const PRODUCTS_PER_PAGE = 8;
+const COLLECTION_HEROES: Record<CategoryFilter, { image: string; description: string }> = {
+  All: {
+    image: '/assets/site/hero/hero-slide-1.webp',
+    description: 'Explore diamond, Polki and gold pieces for everyday wear and special occasions.'
+  },
+  Diamond: {
+    image: '/assets/site/hero/hero-slide-2.webp',
+    description: 'From delicate earrings to statement necklaces, find a diamond piece for the way you dress.'
+  },
+  Polki: {
+    image: '/assets/links/visual-polki.jpg',
+    description: 'Explore traditional pieces featuring uncut diamonds, pearls and coloured stones.'
+  },
+  Gold: {
+    image: '/assets/site/hero/hero-slide-3.webp',
+    description: 'Discover gold jewellery for everyday wear, gifting and celebrations.'
+  }
+};
 
 function isCollectionCategory(value: unknown): value is CollectionCategory {
   return typeof value === 'string' && COLLECTION_CATEGORIES.some((category) => category === value);
@@ -28,6 +46,8 @@ export class CollectionsPage implements OnInit {
   protected readonly categories = COLLECTION_CATEGORIES;
   protected readonly assets = collectionAssets;
   protected readonly selectedCategory = signal<CategoryFilter>('All');
+  protected readonly collectionImage = computed(() => COLLECTION_HEROES[this.selectedCategory()].image);
+  protected readonly collectionDescription = computed(() => COLLECTION_HEROES[this.selectedCategory()].description);
   protected readonly selectedSubcategory = signal<CollectionSubcategory | null>(null);
   protected readonly selectedSubcategorySlug = computed(
     () => collectionSubcategories.find((item) => item.label === this.selectedSubcategory())?.slug ?? null

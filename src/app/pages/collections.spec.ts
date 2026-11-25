@@ -19,7 +19,7 @@ describe('CollectionsPage', () => {
     }).compileComponents();
   });
 
-  it('filters a category and subcategory while keeping unknown-data filters disabled', async () => {
+  it('filters a category and subcategory and shows the active collection', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/collections/diamond/necklaces', CollectionsPage);
     const page = harness.routeNativeElement as HTMLElement;
@@ -29,7 +29,7 @@ describe('CollectionsPage', () => {
     expect(page.querySelectorAll('.collection-product-card').length).toBe(4);
     expect((page.querySelector('#collection-subcategory') as HTMLSelectElement).value).toBe('necklaces');
     expect(Array.from(page.querySelectorAll('.collection-product-copy > p')).every((item) => item.textContent?.trim() === 'Diamond')).toBe(true);
-    expect(page.querySelectorAll('.collection-unavailable-filter[disabled]').length).toBe(6);
+    expect(page.querySelector('.collection-category-filters [aria-current="page"]')?.textContent?.trim()).toBe('Diamond');
   });
 
   it('uses the collection listing for existing category URLs', async () => {

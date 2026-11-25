@@ -1,102 +1,44 @@
 <div class="collection-listing-page">
   <header class="collection-listing-heading">
-    <p class="eyebrow">ANAND JEWELS</p>
-    <h1>{{ heading() }}</h1>
-    <p>Discover jewellery created with thoughtful design, refined craftsmanship and the trust of Anand Jewels.</p>
+    <img [src]="collectionImage()" alt="" fetchpriority="high" decoding="async" />
+    <div class="collection-heading-copy">
+      <h1>{{ heading() }}</h1>
+      <p>{{ collectionDescription() }}</p>
+    </div>
   </header>
 
-  <div class="collection-listing-layout">
-    <aside class="collection-filter-panel" aria-label="Collection filters">
-      <h2>Refine your selection</h2>
-      <fieldset>
-        <legend>Collection</legend>
-        <nav class="collection-category-filters" aria-label="Filter by collection">
-          <a
-            [routerLink]="categoryRoute('All')"
-            [class.is-active]="selectedCategory() === 'All'"
-            [attr.aria-current]="selectedCategory() === 'All' ? 'page' : null"
-          >
-            All jewellery
-          </a>
-          @for (category of categories; track category) {
-            <a
-              [routerLink]="categoryRoute(category)"
-              [class.is-active]="selectedCategory() === category"
-              [attr.aria-current]="selectedCategory() === category ? 'page' : null"
-            >
-              {{ category }}
-            </a>
-          }
-        </nav>
-      </fieldset>
+  <nav class="collection-category-filters" aria-label="Filter by collection">
+    <a
+      [routerLink]="categoryRoute('All')"
+      [class.is-active]="selectedCategory() === 'All'"
+      [attr.aria-current]="selectedCategory() === 'All' ? 'page' : null"
+    >All jewellery</a>
+    @for (category of categories; track category) {
+      <a
+        [routerLink]="categoryRoute(category)"
+        [class.is-active]="selectedCategory() === category"
+        [attr.aria-current]="selectedCategory() === category ? 'page' : null"
+      >{{ category }}</a>
+    }
+  </nav>
 
-      <fieldset>
-        <legend>Jewellery type</legend>
-        @if (selectedCategory() === 'All') {
-          <p class="collection-filter-hint">Choose a collection to browse its available types.</p>
-          <select aria-label="Choose a collection before filtering by jewellery type" disabled>
-            <option>Choose a collection first</option>
-          </select>
-        } @else {
-          <label for="collection-subcategory">Subcategory</label>
-          <select
-            id="collection-subcategory"
-            (change)="onSubcategoryChange($event)"
-          >
-            <option value="" [selected]="selectedSubcategorySlug() === null">All types</option>
-            @for (subcategory of subcategoryOptions(); track subcategory.slug) {
-              <option [value]="subcategory.slug" [selected]="selectedSubcategorySlug() === subcategory.slug">
-                {{ subcategory.label }}
-              </option>
-            }
-          </select>
+  <section class="collection-results" aria-label="Jewellery products">
+    <div class="collection-results-toolbar">
+      <p aria-live="polite">{{ filteredAssets().length }} {{ filteredAssets().length === 1 ? 'style' : 'styles' }}</p>
+      <div class="collection-results-controls">
+        @if (selectedCategory() !== 'All') {
+          <label for="collection-subcategory">
+            Jewellery type
+            <select id="collection-subcategory" (change)="onSubcategoryChange($event)">
+              <option value="" [selected]="selectedSubcategorySlug() === null">All types</option>
+              @for (subcategory of subcategoryOptions(); track subcategory.slug) {
+                <option [value]="subcategory.slug" [selected]="selectedSubcategorySlug() === subcategory.slug">
+                  {{ subcategory.label }}
+                </option>
+              }
+            </select>
+          </label>
         }
-      </fieldset>
-
-      <p class="collection-filter-note">
-        The following filters will activate when verified product specifications are available.
-      </p>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Metal</legend>
-        <label><input type="checkbox" /> Gold</label>
-        <label><input type="checkbox" /> Rose gold</label>
-        <label><input type="checkbox" /> Silver</label>
-      </fieldset>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Purity</legend>
-        <label><input type="checkbox" /> 18K</label>
-        <label><input type="checkbox" /> 22K</label>
-        <label><input type="checkbox" /> Other</label>
-      </fieldset>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Stone</legend>
-        <label><input type="checkbox" /> Diamond</label>
-        <label><input type="checkbox" /> Emerald</label>
-        <label><input type="checkbox" /> Polki</label>
-      </fieldset>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Price range</legend>
-        <label for="collection-price-min">Minimum price in INR</label>
-        <input id="collection-price-min" type="number" placeholder="Min" />
-        <label for="collection-price-max">Maximum price in INR</label>
-        <input id="collection-price-max" type="number" placeholder="Max" />
-      </fieldset>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Occasion</legend>
-        <label><input type="checkbox" /> Everyday</label>
-        <label><input type="checkbox" /> Wedding</label>
-        <label><input type="checkbox" /> Festive</label>
-      </fieldset>
-      <fieldset class="collection-unavailable-filter" disabled>
-        <legend>Weight</legend>
-        <label for="collection-weight">Weight range in grams</label>
-        <input id="collection-weight" type="text" placeholder="Unavailable" />
-      </fieldset>
-    </aside>
-
-    <section class="collection-results" aria-label="Jewellery products">
-      <div class="collection-results-toolbar">
-        <p>{{ filteredAssets().length }} styles</p>
         <label for="collection-sort">
           Sort by
           <select id="collection-sort" [value]="sortOrder()" (change)="onSortChange($event)">
@@ -106,47 +48,39 @@
           </select>
         </label>
       </div>
+    </div>
 
-      @if (visibleAssets().length > 0) {
-        <div class="collection-product-grid">
-          @for (asset of visibleAssets(); track asset.image; let index = $index) {
-            <article class="collection-product-card">
-              <a
-                class="collection-product-image-link"
-                [routerLink]="productRoute(asset.slug)"
-                [attr.aria-label]="'View product: ' + asset.alt"
-              >
-                <img
-                  [src]="asset.image"
-                  [alt]="asset.alt"
-                  [attr.loading]="index === 0 ? 'eager' : 'lazy'"
-                  decoding="async"
-                />
-              </a>
-              <div class="collection-product-copy">
-                <p>{{ asset.category }}</p>
-                <h2><a [routerLink]="productRoute(asset.slug)">{{ asset.alt }}</a></h2>
-                @if (asset.subcategory) {
-                  <a
-                    class="collection-product-subcategory"
-                    [routerLink]="subcategoryRoute(asset.category, asset.subcategory)"
-                  >
-                    {{ asset.subcategory }}
-                  </a>
-                }
-                <span>Price and specifications available at a showroom</span>
-                <a class="collection-product-cta" routerLink="/store-locator">Visit a showroom <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          }
-        </div>
-      } @else {
-        <p class="collection-empty-state">No jewellery is listed for this selection yet.</p>
-      }
+    @if (visibleAssets().length > 0) {
+      <div class="collection-product-grid">
+        @for (asset of visibleAssets(); track asset.slug; let index = $index) {
+          <article class="collection-product-card">
+            <a
+              class="collection-product-image-link"
+              [routerLink]="productRoute(asset.slug)"
+              [attr.aria-label]="'View product: ' + asset.alt"
+            >
+              <img [src]="asset.image" alt="" [attr.loading]="index === 0 ? 'eager' : 'lazy'" decoding="async" />
+            </a>
+            <div class="collection-product-copy">
+              <p>{{ asset.category }}</p>
+              <h2><a [routerLink]="productRoute(asset.slug)">{{ asset.alt }}</a></h2>
+              @if (asset.subcategory) {
+                <a class="collection-product-subcategory" [routerLink]="subcategoryRoute(asset.category, asset.subcategory)">
+                  {{ asset.subcategory }}
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="collection-empty-state">No jewellery is listed for this selection yet.</p>
+    }
 
+    @if (pageCount() > 1) {
       <nav class="collection-pagination" aria-label="Product pages">
         <button type="button" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)">Previous</button>
-        <div aria-label="Select a page">
+        <div role="group" aria-label="Select a page">
           @for (page of pageNumbers(); track page) {
             <button
               type="button"
@@ -154,14 +88,12 @@
               [attr.aria-current]="currentPage() === page ? 'page' : null"
               [attr.aria-label]="'Page ' + page"
               (click)="goToPage(page)"
-            >
-              {{ page }}
-            </button>
+            >{{ page }}</button>
           }
         </div>
-        <span>Page {{ currentPage() }} of {{ pageCount() }}</span>
         <button type="button" [disabled]="currentPage() === pageCount()" (click)="goToPage(currentPage() + 1)">Next</button>
+        <span aria-live="polite">Page {{ currentPage() }} of {{ pageCount() }}</span>
       </nav>
-    </section>
-  </div>
+    }
+  </section>
 </div>

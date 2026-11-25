@@ -17,8 +17,13 @@
             [attr.aria-label]="'Enlarge image: ' + image.alt"
             (click)="openImageZoom()"
           >
-            <img [src]="image.image" [alt]="image.alt" fetchpriority="high" decoding="async" />
-            <span>Click image to enlarge</span>
+            @for (currentImage of [image]; track currentImage.image) {
+              <img [src]="currentImage.image" [alt]="currentImage.alt" fetchpriority="high" decoding="async" />
+            }
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"></path></svg>
+              View full image
+            </span>
           </button>
         }
 
@@ -54,10 +59,13 @@
         @if (item.subcategory) {
           <p class="product-detail-type">{{ item.subcategory }}</p>
         }
-        <p class="product-detail-data-note">
-          Contact a showroom for current pricing and confirmed product details.
-        </p>
-        <a class="product-detail-showroom-cta" routerLink="/store-locator">Ask a showroom about this piece <span aria-hidden="true">→</span></a>
+        <div class="product-detail-inquiry">
+          <div>
+            <p class="product-detail-inquiry-title">See it in person</p>
+            <p class="product-detail-data-note">Ask your showroom for current pricing and availability.</p>
+          </div>
+          <a class="product-detail-showroom-cta" routerLink="/store-locator">Find a showroom</a>
+        </div>
 
         <section class="product-specifications" aria-labelledby="product-specifications-title">
           <h2 id="product-specifications-title">Specifications</h2>
@@ -83,13 +91,13 @@
     @if (similarProducts().length > 0) {
       <section class="similar-products" aria-labelledby="similar-products-title">
         <div class="similar-products-heading">
-          <p class="eyebrow">DISCOVER MORE</p>
           <h2 id="similar-products-title">Similar pieces</h2>
+          <a [routerLink]="['/', item.category.toLowerCase()]">View {{ item.category }} collection</a>
         </div>
         <div class="similar-products-grid">
           @for (similar of similarProducts(); track similar.slug) {
             <a class="similar-product-card" [routerLink]="['/product', similar.slug]">
-              <img [src]="similar.image" [alt]="similar.alt" loading="lazy" decoding="async" />
+              <img [src]="similar.image" alt="" loading="lazy" decoding="async" />
               <span>{{ similar.alt }}</span>
             </a>
           }

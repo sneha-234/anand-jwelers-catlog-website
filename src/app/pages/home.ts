@@ -60,6 +60,7 @@ const SILVER_RATE_DEFINITIONS: Array<{
   { key: '990', label: '990 Silver Rate', purity: '10 gm · 99.00%' }
 ];
 const TRUST_METRIC_VALUES = { years: '15+', showrooms: '5', team: '400+' };
+const HERO_SLIDE_DURATION_MS = 5000;
 
 @Component({
   selector: 'aj-home-page',
@@ -136,9 +137,16 @@ export class HomePage implements OnInit, AfterViewInit {
   private trustMetricsVisible = false;
   private trustMetricTargets = { years: 15, showrooms: 5, team: 400 };
   private animationFrame = 0;
+  private heroTimer?: ReturnType<typeof setTimeout>;
+  private heroAutoplay = false;
 
   ngOnInit(): void {
     this.refreshLiveRates();
+    if (typeof window !== 'undefined') {
+      this.heroAutoplay = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      this.scheduleHeroSlide();
+      this.destroyRef.onDestroy(() => clearTimeout(this.heroTimer));
+    }
   }
 
   ngAfterViewInit(): void {
@@ -175,6 +183,14 @@ export class HomePage implements OnInit, AfterViewInit {
 
   protected showHeroSlide(index: number): void {
     this.activeHeroSlide.set((index + this.heroSlides.length) % this.heroSlides.length);
+    this.scheduleHeroSlide();
+  }
+
+  private scheduleHeroSlide(): void {
+    clearTimeout(this.heroTimer);
+    if (this.heroAutoplay) {
+      this.heroTimer = setTimeout(() => this.showHeroSlide(this.activeHeroSlide() + 1), HERO_SLIDE_DURATION_MS);
+    }
   }
 
   protected openQuickView(product: FeaturedProduct): void {
