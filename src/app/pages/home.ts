@@ -67,8 +67,8 @@ interface SilverRatesResponse {
   silver_rates?: Partial<Record<'835' | '925' | '990', LiveRateItem>>;
 }
 
-const GOLD_RATE_URL = '/api/live-rates/gold';
-const SILVER_RATE_URL = '/api/live-rates/silver';
+const GOLD_RATE_URL = 'https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest';
+const SILVER_RATE_URL = 'https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest';
 const GOLD_RATE_DEFINITIONS: Array<{
   key: '18K' | '22K' | '24K';
   label: string;

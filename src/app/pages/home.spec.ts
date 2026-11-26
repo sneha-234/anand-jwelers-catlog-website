@@ -58,8 +58,8 @@ describe('HomePage', () => {
   });
 
   it('rotates through the banner images and loops back to the first', () => {
-    http.expectOne('/api/live-rates/gold').flush({});
-    http.expectOne('/api/live-rates/silver').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
     const banner = fixture.nativeElement.querySelector('.home-banner') as HTMLElement;
     const activeImage = () => banner.querySelector('.home-banner-picture.is-active img')?.getAttribute('src');
     const clickControl = (label: string) => {
@@ -77,8 +77,8 @@ describe('HomePage', () => {
   });
 
   it('uses the static homepage snapshot without polling for changes', () => {
-    http.expectOne('/api/live-rates/gold').flush({});
-    http.expectOne('/api/live-rates/silver').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
     vi.advanceTimersByTime(20000);
     http.expectNone('/content/homepage.json');
     fixture.detectChanges();
@@ -87,14 +87,14 @@ describe('HomePage', () => {
   });
 
   it('shows live rates directly below the trust figures', () => {
-    http.expectOne('/api/live-rates/gold').flush({
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({
       gold_rates: {
         '18K': { selling_rate: 9461 },
         '22K': { selling_rate: 11555 },
         '24K': { selling_rate: 12613.3 }
       }
     });
-    http.expectOne('/api/live-rates/silver').flush({
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({
       silver_rates: {
         '835': { selling_rate: 125 },
         '925': { selling_rate: 144.5 },
@@ -118,8 +118,8 @@ describe('HomePage', () => {
   });
 
   it('renders the featured products and opens and closes quick view', () => {
-    http.expectOne('/api/live-rates/gold').flush({});
-    http.expectOne('/api/live-rates/silver').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
+    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
 
     const dialog = fixture.nativeElement.querySelector('.product-quick-view') as HTMLDialogElement;
     let showModalCalled = false;
