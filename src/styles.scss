@@ -2688,6 +2688,17 @@ h2 em {
   margin: 48px auto;
 }
 
+@media (width <= 650px) {
+  aj-policy-page .insight-article {
+    text-align: center;
+  }
+
+  aj-policy-page .insight-article-body ul {
+    padding-inline: 0;
+    list-style-position: inside;
+  }
+}
+
 .insight-article-body section + section {
   margin-top: 34px;
 }
