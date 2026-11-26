@@ -1,132 +1,185 @@
 <div class="art-home">
-  @let activeSlide = heroSlides[activeHeroSlide()];
-  <section class="home-banner" aria-label="Featured Anand Jewels collection">
-    <picture class="home-banner-picture">
-      <source [srcset]="activeSlide.mobileImage" media="(max-width: 650px)" />
-      <img
-        [src]="activeSlide.desktopImage"
-        [alt]="activeSlide.alt"
-        fetchpriority="high"
-        loading="eager"
-        decoding="async"
-      />
-    </picture>
-    <div class="home-banner-overlay" aria-hidden="true"></div>
-    <div class="home-banner-copy">
-      <p class="eyebrow">ANAND JEWELS</p>
-      <h1>Beautiful Jewels<br /><em>at Honest Prices</em></h1>
-      <p class="home-banner-description">Discover jewellery made for every milestone, memory and moment.</p>
-      <nav class="home-banner-themes" aria-label="Explore featured collections">
-        @for (theme of heroThemes; track theme.label) {
-          <a [routerLink]="theme.route">{{ theme.label }}</a>
-        }
-      </nav>
-      <a class="home-banner-cta" routerLink="/collections">Explore Collection <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="home-banner-controls" role="group" aria-label="Featured image controls">
-      <button
-        class="home-banner-arrow"
-        type="button"
-        aria-label="Previous featured image"
-        (click)="showHeroSlide(activeHeroSlide() - 1)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-      </button>
-      <div class="home-banner-dots" role="group" aria-label="Choose featured image">
-        @for (slide of heroSlides; track slide.desktopImage; let index = $index) {
+  @let content = homepage();
+  @if (content) {
+    @let page = content.page;
+    <section class="home-banner" aria-labelledby="home-title">
+      @for (slide of heroSlides(); track $index; let index = $index) {
+        <picture class="home-banner-picture" [class.is-active]="index === activeHeroSlide()" [attr.aria-hidden]="index !== activeHeroSlide()">
+          <source [srcset]="slide.mobileImage" media="(max-width: 650px)" />
+          <img [src]="slide.desktopImage" [alt]="slide.alt" [attr.fetchpriority]="index === 0 ? 'high' : 'low'" />
+        </picture>
+      }
+      @if (heroSlides().length) {
+        <div class="home-banner-overlay" aria-hidden="true"></div>
+      }
+      <div class="home-banner-copy">
+        <nav class="home-banner-themes" aria-label="Explore featured collections">
+          <a routerLink="/gold">Timeless<br />Classics</a>
+          <a routerLink="/collections">Personalised<br />Perfection</a>
+          <a routerLink="/diamond">Statement<br />Elegance</a>
+          <a routerLink="/polki">India’s<br />Finest</a>
+        </nav>
+        <div class="home-banner-title-block">
+          <h1 id="home-title">{{ page.headline }} {{ page.headlineAccent }}</h1>
+          @if (page.heroDescription) {
+            <p class="home-banner-description">{{ page.heroDescription }}</p>
+          }
+          <a class="home-banner-cta" routerLink="/collections">{{ page.heroLinkLabel }}</a>
+        </div>
+      </div>
+      @if (heroSlides().length > 1) {
+        <div class="home-banner-controls" role="group" aria-label="Featured image controls">
           <button
+            class="home-banner-arrow"
             type="button"
-            [class.is-active]="activeHeroSlide() === index"
-            [attr.aria-label]="'Show featured image ' + (index + 1)"
-            [attr.aria-current]="activeHeroSlide() === index ? 'true' : null"
-            (click)="showHeroSlide(index)"
-          ></button>
-        }
-      </div>
-      <button
-        class="home-banner-arrow"
-        type="button"
-        aria-label="Next featured image"
-        (click)="showHeroSlide(activeHeroSlide() + 1)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-      </button>
-    </div>
-  </section>
-
-  <section #trustStrip class="home-stats" aria-label="Anand Jewels in numbers">
-    <div>
-      <strong>{{ animatedTrustMetrics().years }}{{ metricSuffix('years') }}</strong>
-      <span>Years of Trust</span>
-    </div>
-    <a routerLink="/store-locator" aria-label="View our showrooms">
-      <strong>{{ animatedTrustMetrics().showrooms }}{{ metricSuffix('showrooms') }}</strong>
-      <span>Showrooms</span>
-    </a>
-    <div>
-      <strong>{{ animatedTrustMetrics().team }}{{ metricSuffix('team') }}</strong>
-      <span>Team</span>
-    </div>
-  </section>
-  <section class="featured-collection" aria-labelledby="featured-collection-title">
-    <header class="featured-collection-heading">
-      <div>
-        <p class="eyebrow">FEATURED COLLECTION</p>
-        <h2 id="featured-collection-title">Where Beauty meets with Style</h2>
-      </div>
-      <a routerLink="/collections">View all <span aria-hidden="true">→</span></a>
-    </header>
-    <div class="featured-product-grid">
-      @for (product of featuredProducts; track product.name) {
-        <article class="featured-product-card">
-          <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
-          <div class="featured-product-caption">
-            <p>{{ product.collection }}</p>
-            <h3>{{ product.name }}</h3>
-            <button type="button" (click)="openQuickView(product)">Quick view</button>
+            aria-label="Previous featured image"
+            (click)="showHeroSlide(activeHeroSlide() - 1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <div class="home-banner-dots" role="group" aria-label="Choose featured image">
+            @for (slide of heroSlides(); track $index; let index = $index) {
+              <button
+                type="button"
+                [class.is-active]="activeHeroSlide() === index"
+                [attr.aria-label]="'Show featured image ' + (index + 1)"
+                [attr.aria-current]="activeHeroSlide() === index ? 'true' : null"
+                (click)="showHeroSlide(index)"
+              ></button>
+            }
           </div>
+          <button
+            class="home-banner-arrow"
+            type="button"
+            aria-label="Next featured image"
+            (click)="showHeroSlide(activeHeroSlide() + 1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      }
+    </section>
+
+    <section #trustStrip class="home-stats" aria-label="Anand Jewels in numbers">
+      <div><strong>{{ trustCount(page.trustYears) }}</strong><span>{{ page.trustYearsLabel }}</span></div>
+      <a routerLink="/store-locator"><strong>{{ trustCount(page.trustShowrooms) }}</strong><span>{{ page.trustShowroomsLabel }}</span></a>
+      <div><strong>{{ trustCount(page.trustTeam) }}</strong><span>{{ page.trustTeamLabel }}</span></div>
+    </section>
+  } @else {
+    <div class="home-content-status" role="status">
+      @if (homepageError()) {
+        <p>Homepage content is temporarily unavailable.</p>
+        <button type="button" (click)="loadHomepage()">Try again</button>
+      } @else {
+        <p>Loading Anand Jewels…</p>
+      }
+    </div>
+  }
+  <section class="home-live-rates" aria-labelledby="home-live-rates-title">
+    <div class="home-live-rates-heading">
+      <h2 id="home-live-rates-title">Live Gold &amp; Silver Rates</h2>
+      <button
+        class="home-rates-refresh"
+        type="button"
+        [disabled]="goldLoading() || silverLoading()"
+        (click)="refreshLiveRates()"
+      >Refresh rates</button>
+    </div>
+    <div class="home-rate-cards">
+      @for (metal of [
+        { title: 'Gold', rates: goldRates(), date: goldDate(), loading: goldLoading(), error: goldError() },
+        { title: 'Silver', rates: silverRates(), date: silverDate(), loading: silverLoading(), error: silverError() }
+      ]; track metal.title) {
+        <article class="home-rate-card" [attr.aria-busy]="metal.loading">
+          <div class="home-rate-card-heading">
+            <h3>{{ metal.title }} Rates</h3>
+            @if (!metal.loading && !metal.error) {
+              <span>{{ metal.date }}</span>
+            }
+          </div>
+          @if (metal.loading) {
+            <p class="home-rate-message" role="status">Loading {{ metal.title.toLowerCase() }} rates…</p>
+          } @else if (metal.error) {
+            <p class="home-rate-message rate-error" role="status">{{ metal.error }}</p>
+          } @else {
+            <dl class="home-rate-list">
+              @for (quote of metal.rates; track quote.label) {
+                <div class="home-rate-row">
+                  <dt><strong>{{ quote.label }}</strong><span>{{ quote.purity }}</span></dt>
+                  <dd>₹{{ formatPrice(quote.price) }}</dd>
+                </div>
+              }
+            </dl>
+            <p class="home-rate-note">Per 10 g · GST extra</p>
+          }
         </article>
       }
     </div>
-    <dialog
-      #quickViewDialog
-      class="product-quick-view"
-      aria-labelledby="quick-view-title"
-      (click)="closeQuickViewOnBackdrop($event)"
-      (close)="selectedProduct.set(null)"
-    >
-      @if (selectedProduct(); as product) {
-        <div class="product-quick-view-content">
-          <img [src]="product.image" [alt]="product.alt" />
-          <div class="product-quick-view-copy">
-            <button class="product-quick-view-close" type="button" aria-label="Close quick view" (click)="closeQuickView()">×</button>
-            <p class="eyebrow">{{ product.collection }}</p>
-            <h2 id="quick-view-title">{{ product.name }}</h2>
-            <p>{{ product.description }}</p>
-            <a [routerLink]="product.route" (click)="closeQuickView()">Explore this collection <span aria-hidden="true">→</span></a>
+  </section>
+  @if (content) {
+    @let page = content.page;
+    @if (content.featured.length) {
+      <section class="featured-collection" aria-labelledby="featured-collection-title">
+        <header class="featured-collection-heading">
+          <div>
+            <h2 id="featured-collection-title">{{ page.featuredHeading }}</h2>
           </div>
+          <a routerLink="/collections">{{ page.featuredLinkLabel }}</a>
+        </header>
+        <div class="featured-product-grid">
+          @for (product of content.featured; track product.slug) {
+            <article class="featured-product-card">
+              <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
+              <div class="featured-product-caption">
+                <p>{{ product.category }} collection</p>
+                <h3><a [routerLink]="['/product', product.slug]">{{ product.alt }}</a></h3>
+                <button type="button" (click)="openQuickView(product)">Quick view</button>
+              </div>
+            </article>
+          }
         </div>
-      }
-    </dialog>
-  </section>
+        <dialog
+          #quickViewDialog
+          class="product-quick-view"
+          aria-labelledby="quick-view-title"
+          (click)="closeQuickViewOnBackdrop($event)"
+          (close)="selectedProduct.set(null)"
+        >
+          @if (selectedProduct(); as product) {
+            <div class="product-quick-view-content">
+              <img [src]="product.image" [alt]="product.alt" />
+              <div class="product-quick-view-copy">
+                <button class="product-quick-view-close" type="button" aria-label="Close quick view" (click)="closeQuickView()">×</button>
+                <p class="eyebrow">{{ product.category }}</p>
+                <h2 id="quick-view-title">{{ product.alt }}</h2>
+                @if (product.subcategory) {
+                  <p>{{ product.subcategory }}</p>
+                }
+                <a [routerLink]="['/product', product.slug]" (click)="closeQuickView()">View product details</a>
+              </div>
+            </div>
+          }
+        </dialog>
+      </section>
+    }
 
-  <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
-    <img
-      src="/assets/links/95331623-9490-4771-87fd-0ff50693f1a6.jpg"
-      alt="Illuminated Anand Jewels showroom facade in Bhopal"
-      loading="lazy"
-      decoding="async"
-    />
-    <div class="home-showroom-banner-overlay" aria-hidden="true"></div>
-    <div class="home-showroom-banner-copy">
-      <p class="eyebrow">PERSONAL SERVICE, BEAUTIFUL JEWELS</p>
-      <h2 id="home-showroom-title">Visit Our Showroom</h2>
-      <a routerLink="/store-locator">Find a showroom <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+    <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
+      <img [src]="page.showroomImage" [alt]="page.showroomImageAlt" loading="lazy" decoding="async" />
+      <div class="home-showroom-banner-overlay" aria-hidden="true"></div>
+      <div class="home-showroom-banner-copy">
+        @if (page.showroomText) {
+          <p class="eyebrow">{{ page.showroomText }}</p>
+        }
+        <h2 id="home-showroom-title">{{ page.showroomHeading }}</h2>
+        <a routerLink="/store-locator">{{ page.showroomLinkLabel }} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-  <section class="home-quote">
-    <p>“Jewellery is a celebration of life's most meaningful moments.<br />Our purpose is to make them brighter, with honesty, care and trust.”</p>
-    <a routerLink="/insights">The Anand Insights <span aria-hidden="true">→</span></a>
-  </section>
+    @if (content.insight; as insight) {
+      <section class="home-quote" [attr.aria-label]="page.insightHeading">
+        <p>{{ page.insightQuote || insight.summary || insight.title }}</p>
+        <a [routerLink]="['/insights', insight.slug]">{{ page.insightLinkLabel }} <span aria-hidden="true">→</span></a>
+      </section>
+    }
+  }
 </div>

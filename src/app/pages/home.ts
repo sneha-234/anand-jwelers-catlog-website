@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { AfterViewInit, Component, DestroyRef, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { timeout } from 'rxjs';
+import { EMPTY, Subject, catchError, exhaustMap, merge, of, timeout, timer } from 'rxjs';
 
 interface RateQuote {
   label: string;
@@ -17,12 +17,39 @@ interface HeroSlide {
 }
 
 interface FeaturedProduct {
-  name: string;
-  collection: string;
+  slug: string;
+  category: string;
+  subcategory?: string;
   image: string;
   alt: string;
-  description: string;
-  route: string;
+}
+
+interface HomepageResponse {
+  page: {
+    headline: string;
+    headlineAccent: string;
+    heroDescription: string;
+    heroLinkLabel: string;
+    trustYears: string;
+    trustYearsLabel: string;
+    trustShowrooms: string;
+    trustShowroomsLabel: string;
+    trustTeam: string;
+    trustTeamLabel: string;
+    featuredHeading: string;
+    featuredLinkLabel: string;
+    showroomHeading: string;
+    showroomText: string;
+    showroomImage: string;
+    showroomImageAlt: string;
+    showroomLinkLabel: string;
+    insightHeading: string;
+    insightQuote?: string;
+    insightLinkLabel: string;
+  };
+  banners: HeroSlide[];
+  featured: FeaturedProduct[];
+  insight: { slug: string; title: string; category: string; summary: string; image: string; imageAlt: string } | null;
 }
 
 interface LiveRateItem {
@@ -59,68 +86,21 @@ const SILVER_RATE_DEFINITIONS: Array<{
   { key: '925', label: '925 Silver Rate', purity: '10 gm · 92.50%' },
   { key: '990', label: '990 Silver Rate', purity: '10 gm · 99.00%' }
 ];
-const TRUST_METRIC_VALUES = { years: '15+', showrooms: '5', team: '400+' };
 const HERO_SLIDE_DURATION_MS = 5000;
+const HOMEPAGE_REFRESH_MS = 20000;
+const TRUST_COUNT_DURATION_MS = 1300;
 
 @Component({
   selector: 'aj-home-page',
   imports: [RouterLink],
   templateUrl: './home.html'
 })
-export class HomePage implements OnInit, AfterViewInit {
-  protected readonly heroSlides: HeroSlide[] = [
-    {
-      desktopImage: '/assets/site/hero/hero-slide-1.webp',
-      mobileImage: '/assets/site/hero/hero-slide-1-mobile.webp',
-      alt: 'Anand Jewels jewellery styled with a red outfit'
-    },
-    {
-      desktopImage: '/assets/site/hero/hero-slide-2.webp',
-      mobileImage: '/assets/site/hero/hero-slide-2-mobile.webp',
-      alt: 'Diamond jewellery from Anand Jewels'
-    },
-    {
-      desktopImage: '/assets/site/hero/hero-slide-3.webp',
-      mobileImage: '/assets/site/hero/hero-slide-3-mobile.webp',
-      alt: 'Anand Jewels gold jewellery collection'
-    }
-  ];
+export class HomePage implements OnInit {
+  protected readonly homepage = signal<HomepageResponse | null>(null);
+  protected readonly homepageError = signal(false);
+  protected readonly heroSlides = computed(() => this.homepage()?.banners ?? []);
   protected readonly activeHeroSlide = signal(0);
-  protected readonly heroThemes = [
-    { label: 'Timeless Classics', route: '/gold' },
-    { label: 'Personalised Perfection', route: '/collections' },
-    { label: 'Statement Elegance', route: '/diamond' },
-    { label: "India's Finest", route: '/polki' }
-  ];
-  protected readonly featuredProducts: FeaturedProduct[] = [
-    {
-      name: 'Diamond Necklace',
-      collection: 'DIAMOND COLLECTION',
-      image: '/assets/links/diamond-naclace.jpg',
-      alt: 'Diamond drop necklace on a maroon display',
-      description: 'A graceful diamond necklace made to bring a touch of brilliance to every celebration.',
-      route: '/diamond'
-    },
-    {
-      name: 'Polki Pendant',
-      collection: 'POLKI COLLECTION',
-      image: '/assets/links/visual-polki.jpg',
-      alt: 'Traditional Polki pendant necklace with pearls and green stones',
-      description: 'An expressive Polki pendant pairing traditional craftsmanship with a distinctive silhouette.',
-      route: '/polki'
-    },
-    {
-      name: 'Emerald Drop Necklace',
-      collection: 'DIAMOND COLLECTION',
-      image: '/assets/links/diamond-image-copy.jpg',
-      alt: 'Emerald and diamond drop necklace on burgundy fabric',
-      description: 'A refined emerald drop necklace framed with diamonds and designed for memorable occasions.',
-      route: '/diamond'
-    }
-  ];
   protected readonly selectedProduct = signal<FeaturedProduct | null>(null);
-  protected readonly trustMetrics = signal(TRUST_METRIC_VALUES);
-  protected readonly animatedTrustMetrics = signal({ years: 0, showrooms: 0, team: 0 });
   protected readonly goldRates = signal<RateQuote[]>([]);
   protected readonly silverRates = signal<RateQuote[]>([]);
   protected readonly goldDate = signal('');
@@ -132,44 +112,86 @@ export class HomePage implements OnInit, AfterViewInit {
 
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
-  @ViewChild('trustStrip') private trustStrip?: ElementRef<HTMLElement>;
+  private readonly homepageRefresh = new Subject<void>();
+  private readonly trustStrip = viewChild<ElementRef<HTMLElement>>('trustStrip');
+  private readonly trustProgress = signal(1);
   @ViewChild('quickViewDialog') private quickViewDialog?: ElementRef<HTMLDialogElement>;
-  private trustMetricsVisible = false;
-  private trustMetricTargets = { years: 15, showrooms: 5, team: 400 };
-  private animationFrame = 0;
   private heroTimer?: ReturnType<typeof setTimeout>;
   private heroAutoplay = false;
 
-  ngOnInit(): void {
-    this.refreshLiveRates();
-    if (typeof window !== 'undefined') {
-      this.heroAutoplay = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      this.scheduleHeroSlide();
-      this.destroyRef.onDestroy(() => clearTimeout(this.heroTimer));
-    }
+  constructor() {
+    effect((onCleanup) => {
+      const strip = this.trustStrip()?.nativeElement;
+      if (!strip || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined' ||
+          window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+      this.trustProgress.set(0);
+      let frame = 0;
+      let start: number | undefined;
+      const animate = (now: number) => {
+        start ??= now;
+        const elapsed = Math.min((now - start) / TRUST_COUNT_DURATION_MS, 1);
+        this.trustProgress.set(1 - (1 - elapsed) ** 3);
+        if (elapsed < 1) frame = requestAnimationFrame(animate);
+      };
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= 0.35)) {
+          observer.disconnect();
+          frame = requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.35 });
+
+      observer.observe(strip);
+      onCleanup(() => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      });
+    });
   }
 
-  ngAfterViewInit(): void {
-    if (typeof IntersectionObserver === 'undefined' || !this.trustStrip) {
-      this.trustMetricsVisible = true;
-      this.animateTrustMetrics();
-      return;
-    }
+  protected trustCount(value: string): string {
+    const progress = this.trustProgress();
+    const match = /^(\d[\d,]*)(\+?)$/.exec(value);
+    if (progress === 1 || !match) return value;
+    const count = Math.floor(Number(match[1].replaceAll(',', '')) * progress);
+    return (match[1].includes(',') ? count.toLocaleString('en-IN') : String(count)) + match[2];
+  }
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        this.trustMetricsVisible = true;
-        observer.disconnect();
-        this.animateTrustMetrics();
-      }
-    }, { threshold: 0.35 });
-    observer.observe(this.trustStrip.nativeElement);
-    this.destroyRef.onDestroy(() => {
-      observer.disconnect();
-      if (this.animationFrame && typeof cancelAnimationFrame !== 'undefined') {
-        cancelAnimationFrame(this.animationFrame);
-      }
-    });
+  ngOnInit(): void {
+    this.refreshLiveRates();
+    this.heroAutoplay = typeof window !== 'undefined' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    this.destroyRef.onDestroy(() => clearTimeout(this.heroTimer));
+    merge(of(undefined), timer(HOMEPAGE_REFRESH_MS, HOMEPAGE_REFRESH_MS), this.homepageRefresh)
+      .pipe(
+        exhaustMap(() => this.http.get<HomepageResponse>('/api/homepage').pipe(
+          timeout(6000),
+          catchError(() => {
+            this.homepageError.set(!this.homepage());
+            return EMPTY;
+          })
+        )),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((content) => this.applyHomepage(content));
+  }
+
+  protected loadHomepage(): void {
+    this.homepageError.set(false);
+    this.homepageRefresh.next();
+  }
+
+  private applyHomepage(content: HomepageResponse): void {
+    const previousSlides = this.heroSlides();
+    const active = previousSlides[this.activeHeroSlide()];
+    const nextIndex = content.banners.findIndex((slide) =>
+      slide.desktopImage === active?.desktopImage && slide.mobileImage === active?.mobileImage
+    );
+    this.homepage.set(content);
+    this.homepageError.set(false);
+    this.activeHeroSlide.set(Math.max(0, nextIndex));
+    if (nextIndex < 0 || previousSlides.length < 2 || content.banners.length < 2) {
+      this.scheduleHeroSlide();
+    }
   }
 
   protected formatPrice(price: number): string {
@@ -182,13 +204,15 @@ export class HomePage implements OnInit, AfterViewInit {
   }
 
   protected showHeroSlide(index: number): void {
-    this.activeHeroSlide.set((index + this.heroSlides.length) % this.heroSlides.length);
+    const slideCount = this.heroSlides().length;
+    if (slideCount < 2) return;
+    this.activeHeroSlide.set((index + slideCount) % slideCount);
     this.scheduleHeroSlide();
   }
 
   private scheduleHeroSlide(): void {
     clearTimeout(this.heroTimer);
-    if (this.heroAutoplay) {
+    if (this.heroAutoplay && this.heroSlides().length > 1) {
       this.heroTimer = setTimeout(() => this.showHeroSlide(this.activeHeroSlide() + 1), HERO_SLIDE_DURATION_MS);
     }
   }
@@ -207,51 +231,6 @@ export class HomePage implements OnInit, AfterViewInit {
     if (event.target === this.quickViewDialog?.nativeElement) {
       this.closeQuickView();
     }
-  }
-
-  protected metricSuffix(key: keyof typeof TRUST_METRIC_VALUES): string {
-    return this.trustMetrics()[key].endsWith('+') ? '+' : '';
-  }
-
-  private animateTrustMetrics(): void {
-    if (!this.trustMetricsVisible) {
-      return;
-    }
-
-    const prefersReducedMotion =
-      typeof window === 'undefined' ||
-      typeof window.matchMedia !== 'function' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof requestAnimationFrame === 'undefined' || prefersReducedMotion) {
-      this.animatedTrustMetrics.set({ ...this.trustMetricTargets });
-      return;
-    }
-
-    if (this.animationFrame) {
-      cancelAnimationFrame(this.animationFrame);
-    }
-    const startingValues = { ...this.animatedTrustMetrics() };
-    let startTime: number | undefined;
-    const duration = 1200;
-    const step = (timestamp: number): void => {
-      startTime ??= timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const easedProgress = 1 - (1 - progress) ** 3;
-      this.animatedTrustMetrics.set({
-        years: Math.round(startingValues.years + (this.trustMetricTargets.years - startingValues.years) * easedProgress),
-        showrooms: Math.round(
-          startingValues.showrooms + (this.trustMetricTargets.showrooms - startingValues.showrooms) * easedProgress
-        ),
-        team: Math.round(startingValues.team + (this.trustMetricTargets.team - startingValues.team) * easedProgress)
-      });
-
-      if (progress < 1) {
-        this.animationFrame = requestAnimationFrame(step);
-      } else {
-        this.animationFrame = 0;
-      }
-    };
-    this.animationFrame = requestAnimationFrame(step);
   }
 
   private loadGoldRates(): void {

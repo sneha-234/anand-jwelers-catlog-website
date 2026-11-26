@@ -1,63 +1,115 @@
-<div class="contact-page">
-  <header class="contact-page-heading">
-    <p class="eyebrow">WE'RE HERE TO HELP</p>
-    <h1>Contact Us</h1>
-    <p>Reach our team for jewellery, showroom and general enquiries.</p>
-  </header>
+<div class="contact-page" [class.feedback-only]="feedbackOnly">
+  @if (content(); as contact) {
+    @if (!feedbackOnly) {
+      <header class="contact-page-heading">
+        <p class="eyebrow">{{ contact.intro.eyebrow }}</p>
+        <h1>{{ contact.intro.heading }}</h1>
+        <p>{{ contact.intro.description }}</p>
+      </header>
 
-  <section class="contact-primary-details" aria-label="Contact details">
-    <a class="contact-primary-card" [href]="phoneHref">
-      <span class="contact-detail-icon" aria-hidden="true">☎</span>
-      <span class="contact-detail-label">Call us</span>
-      <strong>{{ phone }}</strong>
-      <span>Monday to Sunday, 11:30 AM – 9:30 PM</span>
-    </a>
-    <a class="contact-primary-card" [href]="'mailto:' + email">
-      <span class="contact-detail-icon" aria-hidden="true">✉</span>
-      <span class="contact-detail-label">Email us</span>
-      <strong>{{ email }}</strong>
-      <span>For all enquiries</span>
-    </a>
-  </section>
-
-  <section class="contact-departments" aria-labelledby="contact-departments-title">
-    <div class="contact-section-heading">
-      <p class="eyebrow">HOW CAN WE HELP?</p>
-      <h2 id="contact-departments-title">Choose an enquiry</h2>
-      <p>Use a subject that best describes your enquiry. All messages go to our shared contact inbox.</p>
-    </div>
-    <div class="contact-department-grid">
-      @for (department of departmentContacts; track department.label) {
-        <a class="contact-department-card" [href]="departmentEmailHref(department.subject)">
-          <h3>{{ department.label }}</h3>
-          <span>{{ email }}</span>
-          <span class="contact-department-action">Email this team <span aria-hidden="true">→</span></span>
+      <section class="contact-primary-details" aria-label="Contact details">
+        <a class="contact-primary-card" [href]="phoneHref()">
+          <span class="contact-detail-icon" aria-hidden="true">☎</span>
+          <span class="contact-detail-label">{{ contact.details.phoneLabel }}</span>
+          <strong>{{ contact.details.phone }}</strong>
+          <span>{{ contact.details.hours }}</span>
         </a>
+        <a class="contact-primary-card" [href]="emailHref()">
+          <span class="contact-detail-icon" aria-hidden="true">✉</span>
+          <span class="contact-detail-label">{{ contact.details.emailLabel }}</span>
+          <strong>{{ contact.details.email }}</strong>
+          <span>{{ contact.details.emailNote }}</span>
+        </a>
+      </section>
+    }
+
+    <section class="feedback-form-wrap" aria-labelledby="feedback-title">
+      @if (feedbackOnly) {
+        <p class="feedback-eyebrow">Your experience matters</p>
+        <h1 id="feedback-title">A little feedback. A lot of value.</h1>
+        <p class="feedback-intro">Thank you for visiting Anand Jewels. Tell us about your showroom experience so we can make your next visit even more special.</p>
+      } @else {
+        <h2 id="feedback-title">Feedback Form</h2>
       }
-    </div>
-  </section>
+      <form (submit)="prepareFeedback($event)">
+        <label>Name <input name="name" autocomplete="name" maxlength="100" /></label>
+        <label>Mobile number <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
+        <fieldset class="feedback-rating">
+          <legend>How would you rate your showroom experience? *</legend>
+          <div class="feedback-stars">
+            @for (score of [1, 2, 3, 4, 5]; track score) {
+              <label>
+                <input type="radio" name="rating" [value]="score" [attr.aria-label]="score + (score === 1 ? ' star' : ' stars')" required (change)="rating.set(score)" />
+                <span [class.is-filled]="score <= rating()" aria-hidden="true">★</span>
+              </label>
+            }
+          </div>
+          <div class="feedback-rating-scale"><span>Needs improvement</span><span>Exceptional</span></div>
+        </fieldset>
+        <label>
+          Share your feedback *
+          <textarea name="message" rows="4" required aria-describedby="feedback-word-limit"
+            placeholder="What did you love about your visit? What could we do better?"
+            (input)="updateFeedbackWords($event)"></textarea>
+        </label>
+        <div class="feedback-word-limit" id="feedback-word-limit">
+          <span>A few words are enough. Maximum 500 words.</span>
+          <span [class.feedback-over-limit]="feedbackWords() > 500">{{ feedbackWords() }} / 500 words</span>
+        </div>
+        <button class="feedback-submit" type="submit">Submit feedback</button>
+      </form>
+      @if (feedbackPrepared()) {
+        <p class="feedback-status" role="status">Review and send the draft in your email app.</p>
+      }
+    </section>
 
-  <section class="contact-showroom" aria-labelledby="contact-showroom-title">
-    <div class="contact-showroom-copy">
-      <p class="eyebrow">VISIT US</p>
-      <h2 id="contact-showroom-title">{{ showroom.name }}</h2>
-      <address>{{ showroom.address }}, {{ showroom.city }}</address>
-      <p>{{ hours }}</p>
-      <a [href]="showroom.mapUrl" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">→</span></a>
-      <a class="contact-all-showrooms" routerLink="/store-locator">See all showrooms</a>
-    </div>
-    <div class="contact-map">
-      <iframe
-        [src]="mapEmbedUrl"
-        [title]="'Map to ' + showroom.name + ', ' + showroom.city"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    </div>
-  </section>
+    @if (!feedbackOnly) {
+      <section class="contact-departments" aria-labelledby="contact-departments-title">
+        <div class="contact-section-heading">
+          <p class="eyebrow">{{ contact.enquiries.eyebrow }}</p>
+          <h2 id="contact-departments-title">{{ contact.enquiries.heading }}</h2>
+          <p>{{ contact.enquiries.description }}</p>
+        </div>
+        <div class="contact-department-grid">
+          @for (department of contact.departments; track $index) {
+            <a class="contact-department-card" [href]="departmentEmailHref(department.subject)">
+              <h3>{{ department.label }}</h3>
+              <span>{{ contact.details.email }}</span>
+              <span class="contact-department-action">{{ contact.enquiries.buttonText }} <span aria-hidden="true">→</span></span>
+            </a>
+          }
+        </div>
+      </section>
 
-  <p class="contact-form-note">
-    The online enquiry form is not set up yet. Please call or email us using the contact details above.
-  </p>
+      @if (contact.showroom; as showroom) {
+        <section class="contact-showroom" aria-labelledby="contact-showroom-title">
+          <div class="contact-showroom-copy">
+            <p class="eyebrow">{{ contact.showroomSettings.eyebrow }}</p>
+            <h2 id="contact-showroom-title">{{ showroom.name }}</h2>
+            <address>{{ showroom.address }}, {{ showroom.city }}</address>
+            <p>{{ contact.details.hours }}</p>
+            <a [href]="directionsUrl()" target="_blank" rel="noopener noreferrer">{{ contact.showroomSettings.directionsText }} <span aria-hidden="true">→</span></a>
+            <a class="contact-all-showrooms" routerLink="/store-locator">{{ contact.showroomSettings.allShowroomsText }}</a>
+          </div>
+          <div class="contact-map">
+            <iframe
+              [src]="mapEmbedUrl()"
+              [title]="'Map to ' + showroom.name + ', ' + showroom.city"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+      }
+
+      @if (contact.intro.note) {
+        <p class="contact-form-note">
+          {{ contact.intro.note }}
+        </p>
+      }
+    }
+  } @else {
+    <p class="contact-form-note" role="status">{{ unavailable() ? 'Contact details temporarily unavailable.' : 'Loading contact details…' }}</p>
+  }
 </div>

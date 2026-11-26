@@ -1,66 +1,52 @@
 <div class="art-about">
-  <section class="about-overview">
-    <h1>About us</h1>
-    <div class="about-overview-copy">
-      <p>At Anand Jewels, we have always believed that the joy of owning beautiful jewellery should come with something equally precious: complete trust in what you are paying for.</p>
-      <p>That belief has shaped us since 2015.</p>
-      <p>For us, beautiful jewels are more than exquisite designs. They are pieces chosen with an eye for craftsmanship, quality and timeless appeal jewellery made to celebrate today and remain meaningful for years to come.</p>
-      <p>And honest prices are more than a promise. They reflect the way we believe jewellery should be offered: with transparency, fairness and a relationship with our customers that matters far beyond a single purchase.</p>
-      <p>From gold and diamonds to Polki and silver, every collection at Anand Jewels carries this philosophy at its heart. As we have grown across Indore, Bhopal and Raipur, the scale of our world may have changed, but the principle behind it has remained remarkably simple. To bring you jewellery you will love, at a value you can trust.</p>
-      <p>Because to us, that is what Beautiful Jewels at Honest Prices truly means.</p>
-      <p>With a deep understanding of the jewellery industry and a passion for craftsmanship, Anand Jewels as a jewellery brand where exceptional design and uncompromising quality would always be matched by an equally exceptional customer experience.</p>
-      <p>What began as a vision has since grown into a brand shaped by relationships - with its customers, its craft and the generations that return to Anand Jewels for their most meaningful celebrations.</p>
-      <p>The house continues to evolve while remaining firmly anchored in the values passed down through generations: quality without compromise, relationships built on trust, and jewellery created to endure beyond trends.</p>
-      <p>The journey has never been about building a jewellery business alone. It is about carrying forward a legacy, strengthening a name people can believe in, and creating something meaningful for generations to come.</p>
-    </div>
-  </section>
+  @if (content(); as about) {
+    <section class="about-overview">
+      <h1>{{ about.headings.title }}</h1>
+      <div class="about-overview-copy">
+        @for (paragraph of paragraphs(); track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+    </section>
 
-  <section class="about-growth">
-    <h2>THE STORY OF OUR GROWTH</h2>
-    <div class="growth-years">
-      <article><strong>2015</strong><p>The First Anand Jewels<br />Store at<br /><b>M.G. Road, Indore</b></p></article>
-      <article><strong>2020</strong><p>Anand Jewels<br />in Bhopal<br /><b>DB Mall, Bhopal</b></p></article>
-      <article><strong>2022</strong><p>Anand Jewels<br />Expands to<br /><b>Pandri, Raipur</b></p></article>
-      <article><strong>2024</strong><p>EISH by Anand Jewels<br />at<br /><b>A.B. Road, Indore</b></p></article>
-      <article><strong>2025</strong><p>Flagship Store<br />at<br /><b>Malviya Nagar, Bhopal</b></p></article>
-    </div>
-  </section>
+    <section class="about-growth">
+      <h2>{{ about.headings.growthTitle }}</h2>
+      <div class="growth-years">
+        @for (milestone of about.milestones; track $index) {
+          <article>
+            <strong>{{ milestone.year }}</strong>
+            <p>{{ milestone.caption }}<br /><b>{{ milestone.location }}</b></p>
+          </article>
+        }
+      </div>
+    </section>
 
-  <section class="about-journey" id="showrooms">
-    <p class="eyebrow">VISIT ANAND JEWELS</p>
-    <h2>Find your nearest<br />showroom</h2>
-    <div class="journey-cards">
-      <article>
-        <span>Indore - 2015</span>
-        <h3>Where the Anand Jewels Story Began</h3>
-        <img src="/assets/links/indore-building.jpg" alt="Indore showroom building" />
-        <p>In 2015, Anand Jewels opened its doors on MG Road, Indore, marking the beginning of a new chapter in the Anand family's jewellery legacy. Built around trust, transparency and a deeply personal approach to jewellery, the Indore showroom became the foundation of the Anand Jewels experience — bringing together thoughtful craftsmanship, refined design and relationships that extend far beyond a purchase.</p>
-      </article>
-      <article>
-        <span>Bhopal - 2020</span>
-        <h3>Taking the Anand Experience Forward</h3>
-        <img src="/assets/links/bhopal.jpg" alt="Bhopal showroom artwork preview" />
-        <p>In 2020, Anand Jewels expanded to Bhopal with its showroom at DB Mall, bringing its philosophy of beautiful jewellery, honest relationships and personalised service to a new city.<br />The Bhopal showroom reflects the same commitment to quality and trust while creating an elegant and welcoming environment for every celebration.</p>
-      </article>
-      <article>
-        <span>Raipur - 2022</span>
-        <h3>A New Chapter in a Growing Legacy</h3>
-        <img src="/assets/links/raipur-building.jpg" alt="Raipur showroom building" />
-        <p>The Anand Jewels journey reached Raipur in 2022 with the opening of its showroom at Pandri. Designed to offer a refined and personal jewellery experience, the Raipur showroom carries forward the values at the heart of Anand Jewels — craftsmanship, transparency and relationships built to last.</p>
-      </article>
-      <article>
-        <span>EISH - 2024<br />by Anand Jewels - Indore</span>
-        <h3>A Modern Expression of Fine Jewellery</h3>
-        <img src="/assets/links/eish-building.jpg" alt="EISH by Anand Jewels showroom" />
-        <p>Created with a vision to make fine jewellery more relevant to the modern woman, EISH by Anand Jewels brings a contemporary perspective to the Anand legacy. The exclusive 18-carat jewellery destination features refined collections in gold, natural diamonds and Polki, with elegant, sophisticated and sleek designs created to complement modern, western and Indo-western dressing. Conceptualised by Ishika Anand, EISH reflects her vision of jewellery that feels effortless, individual and versatile while retaining the craftsmanship and trust associated with Anand Jewels.</p>
-      </article>
-      <article>
-        <span>Bhopal - 2025</span>
-        <h3>Taking the Anand Experience Forward</h3>
-        <img src="/assets/links/bhopal-flagship-building.jpg" alt="Anand Jewels flagship showroom in Bhopal" />
-        <img src="/assets/links/95331623-9490-4771-87fd-0ff50693f1a6.jpg" alt="Anand Jewels showroom illuminated at night" />
-        <p>In 2025, Anand Jewels opened its flagship store at Malviya Nagar, Bhopal, marking an important new chapter in the brand's journey. Designed as a more expansive and elevated expression of the Anand Jewels experience, the flagship brings together refined interiors, personalised service, craftsmanship and the trust that has shaped the brand over the years. More than a showroom, it represents the evolution of Anand Jewels — a destination created for meaningful celebrations, lasting relationships and generations to come.</p>
-      </article>
-    </div>
-  </section>
+    <section class="about-journey" id="showrooms">
+      @if (about.headings.showroomEyebrow) {
+        <p class="eyebrow">{{ about.headings.showroomEyebrow }}</p>
+      }
+      <h2>{{ about.headings.showroomTitle }}</h2>
+      <div class="journey-cards">
+        @for (story of about.stories; track $index) {
+          <article>
+            <img [src]="story.image" [alt]="story.imageAlt" />
+            <header class="journey-story-heading">
+              <span>{{ story.label }}</span>
+              <h3>{{ story.title }}</h3>
+            </header>
+            <p>{{ story.body }}</p>
+          </article>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="about-overview" role="status">
+      @if (unavailable()) {
+        <p>About page content is temporarily unavailable.</p>
+        <button type="button" (click)="retry()">Try again</button>
+      } @else {
+        <p>Loading About Anand Jewels…</p>
+      }
+    </section>
+  }
 </div>

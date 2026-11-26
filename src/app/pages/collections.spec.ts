@@ -1,7 +1,10 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Routes } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { CollectionsPage } from './collections';
+import { collectionAssets } from './collection-assets';
 
 describe('CollectionsPage', () => {
   const routes: Routes = [
@@ -15,13 +18,21 @@ describe('CollectionsPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideRouter(routes)]
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
   });
+
+  function sendCatalogue(products = collectionAssets) {
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({
+      pages: [{ category: 'Gold', title: 'Gold Jewellery from the CMS', image: '/assets/gold.jpg' }],
+      products
+    });
+  }
 
   it('filters a category and subcategory and shows the active collection', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/collections/diamond/necklaces', CollectionsPage);
+    sendCatalogue();
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
@@ -35,35 +46,49 @@ describe('CollectionsPage', () => {
   it('uses the collection listing for existing category URLs', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/gold', CollectionsPage);
+    sendCatalogue();
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
-    expect(page.querySelector('h1')?.textContent).toContain('Gold Jewellery');
+    expect(page.querySelector('h1')?.textContent).toContain('Gold Jewellery from the CMS');
     expect(page.querySelectorAll('.collection-product-card').length).toBeGreaterThan(0);
     expect(Array.from(page.querySelectorAll('.collection-product-copy > p')).every((item) => item.textContent?.trim() === 'Gold')).toBe(true);
   });
 
-  it('sorts the catalogue and paginates through the available products', async () => {
+  it('shows collection showcases without the product grid or filters on the main page', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/collections', CollectionsPage);
+    sendCatalogue();
+    const page = harness.routeNativeElement as HTMLElement;
+    harness.fixture.detectChanges();
+
+    expect(page.querySelector('.collection-artboard-features a')?.getAttribute('href')).toBe('/gold');
+    expect(page.querySelector('.collection-results')).toBeNull();
+    expect(page.querySelector('.collection-category-filters')).toBeNull();
+  });
+
+  it('sorts a category and paginates through its available products', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/diamond', CollectionsPage);
+    sendCatalogue([...collectionAssets, { ...collectionAssets[0], slug: 'extra-diamond-piece', alt: 'Extra diamond piece' }]);
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
     expect(page.querySelectorAll('.collection-product-card').length).toBe(8);
-    expect(page.textContent).toContain('Page 1 of 3');
+    expect(page.textContent).toContain('Page 1 of 2');
     expect(page.querySelector('.collection-product-subcategory')?.getAttribute('href')).toBe('/collections/diamond/necklaces');
 
     const sort = page.querySelector('#collection-sort') as HTMLSelectElement;
     sort.value = 'name-asc';
     sort.dispatchEvent(new Event('change'));
     harness.fixture.detectChanges();
-    expect(page.querySelector('.collection-product-copy h2')?.textContent).toBe('Antique Ranihar necklace');
+    expect(page.querySelector('.collection-product-copy h2')?.textContent).toBe('Diamond and gold earrings on a red display');
 
     const next = Array.from(page.querySelectorAll<HTMLButtonElement>('.collection-pagination button'))
       .find((button) => button.textContent?.trim() === 'Next');
     next?.click();
     harness.fixture.detectChanges();
-    expect(page.querySelectorAll('.collection-product-card').length).toBe(8);
-    expect(page.textContent).toContain('Page 2 of 3');
+    expect(page.querySelectorAll('.collection-product-card').length).toBe(1);
+    expect(page.textContent).toContain('Page 2 of 2');
   });
 });

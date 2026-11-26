@@ -1,7 +1,9 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CollectionAsset, CollectionCategory, ProductSpecifications, collectionAssets } from './collection-assets';
+import { CollectionAsset, CollectionCategory, ProductSpecifications } from './collection-assets';
+import { watchPublishedCatalogue } from './published-catalogue';
 
 const sampleSpecifications: Record<CollectionCategory, Required<ProductSpecifications>> = {
   Diamond: { metal: 'Gold', purity: '18K', grossWeight: '12.40 g', netWeight: '12.10 g', stoneDetails: 'Diamonds, 1.50 ct total' },
@@ -15,13 +17,17 @@ const sampleSpecifications: Record<CollectionCategory, Required<ProductSpecifica
   templateUrl: './product-detail.html'
 })
 export class ProductDetailPage implements OnInit {
-  protected readonly product = signal<CollectionAsset | null>(null);
+  private readonly products = signal<CollectionAsset[] | null>(null);
+  private readonly slug = signal<string | null>(null);
+  protected readonly product = computed(() => this.products()?.find((item) => item.slug === this.slug()) ?? null);
+  protected readonly loading = computed(() => this.products() === null);
+  protected readonly unavailable = signal(false);
   protected readonly selectedImageIndex = signal(0);
   protected readonly galleryImages = computed(() => {
     const product = this.product();
     return product ? [{ image: product.image, alt: product.alt }, ...(product.gallery ?? [])] : [];
   });
-  protected readonly activeImage = computed(() => this.galleryImages()[this.selectedImageIndex()] ?? null);
+  protected readonly activeImage = computed(() => this.galleryImages()[this.selectedImageIndex()] ?? this.galleryImages()[0] ?? null);
   protected readonly specifications = computed(() => {
     const product = this.product();
     if (!product) {
@@ -50,7 +56,8 @@ export class ProductDetailPage implements OnInit {
       return [];
     }
 
-    const sameType = collectionAssets.filter(
+    const products = this.products() ?? [];
+    const sameType = products.filter(
       (asset) =>
         asset.slug !== product.slug &&
         asset.category === product.category &&
@@ -62,7 +69,7 @@ export class ProductDetailPage implements OnInit {
 
     return [
       ...sameType,
-      ...collectionAssets.filter(
+      ...products.filter(
         (asset) => asset.slug !== product.slug && asset.category === product.category && !sameType.includes(asset)
       )
     ].slice(0, 3);
@@ -70,14 +77,21 @@ export class ProductDetailPage implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly http = inject(HttpClient);
   @ViewChild('imageZoomDialog') private imageZoomDialog?: ElementRef<HTMLDialogElement>;
 
   ngOnInit(): void {
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const slug = params.get('slug');
-      this.product.set(collectionAssets.find((asset) => asset.slug === slug) ?? null);
+      this.slug.set(slug);
       this.selectedImageIndex.set(0);
     });
+    watchPublishedCatalogue(this.http)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((catalogue) => {
+        this.unavailable.set(!catalogue && !this.products());
+        if (catalogue) this.products.set(catalogue.products);
+      });
   }
 
   protected selectImage(index: number): void {

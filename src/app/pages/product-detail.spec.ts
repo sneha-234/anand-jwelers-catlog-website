@@ -1,20 +1,24 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Routes } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ProductDetailPage } from './product-detail';
+import { collectionAssets } from './collection-assets';
 
 describe('ProductDetailPage', () => {
   const routes: Routes = [{ path: 'product/:slug', component: ProductDetailPage }];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideRouter(routes)]
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
   });
 
   it('shows product media, labelled sample specifications, certification guidance, and similar designs', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/product/diamond-necklace', ProductDetailPage);
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({ pages: [], products: collectionAssets });
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
@@ -30,6 +34,7 @@ describe('ProductDetailPage', () => {
   it('opens and closes the enlarged product image dialog', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/product/diamond-necklace', ProductDetailPage);
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({ pages: [], products: collectionAssets });
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 

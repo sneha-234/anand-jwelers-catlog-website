@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -5,32 +6,19 @@ import { combineLatest } from 'rxjs';
 import {
   CollectionCategory,
   CollectionSubcategory,
-  collectionAssets,
   collectionSubcategories
 } from './collection-assets';
+import { PublishedCatalogue, watchPublishedCatalogue } from './published-catalogue';
 
 type CategoryFilter = CollectionCategory | 'All';
 type CollectionSort = 'featured' | 'name-asc' | 'name-desc';
 
 const COLLECTION_CATEGORIES: CollectionCategory[] = ['Diamond', 'Polki', 'Gold'];
 const PRODUCTS_PER_PAGE = 8;
-const COLLECTION_HEROES: Record<CategoryFilter, { image: string; description: string }> = {
-  All: {
-    image: '/assets/site/hero/hero-slide-1.webp',
-    description: 'Explore diamond, Polki and gold pieces for everyday wear and special occasions.'
-  },
-  Diamond: {
-    image: '/assets/site/hero/hero-slide-2.webp',
-    description: 'From delicate earrings to statement necklaces, find a diamond piece for the way you dress.'
-  },
-  Polki: {
-    image: '/assets/links/visual-polki.jpg',
-    description: 'Explore traditional pieces featuring uncut diamonds, pearls and coloured stones.'
-  },
-  Gold: {
-    image: '/assets/site/hero/hero-slide-3.webp',
-    description: 'Discover gold jewellery for everyday wear, gifting and celebrations.'
-  }
+const ARTBOARD_PIECES: Record<CollectionCategory, string[]> = {
+  Diamond: ['diamond-ring-red-display', 'rose-gold-emerald-teardrop-earrings', 'diamond-necklace', 'statement-necklace-dark-red'],
+  Polki: ['traditional-polki-necklace-pearls', 'traditional-gold-bangles', 'polki-necklace-pearls-gemstones', 'diamond-and-gold-earrings'],
+  Gold: ['gold-earrings-coloured-stones', 'antique-ranihar-necklace', 'traditional-gemstone-necklace', 'gold-bangles-display-stand', 'traditional-gemstone-necklace-set']
 };
 
 function isCollectionCategory(value: unknown): value is CollectionCategory {
@@ -44,10 +32,28 @@ function isCollectionCategory(value: unknown): value is CollectionCategory {
 })
 export class CollectionsPage implements OnInit {
   protected readonly categories = COLLECTION_CATEGORIES;
-  protected readonly assets = collectionAssets;
+  protected readonly catalogue = signal<PublishedCatalogue | null>(null);
+  protected readonly unavailable = signal(false);
   protected readonly selectedCategory = signal<CategoryFilter>('All');
-  protected readonly collectionImage = computed(() => COLLECTION_HEROES[this.selectedCategory()].image);
-  protected readonly collectionDescription = computed(() => COLLECTION_HEROES[this.selectedCategory()].description);
+  protected readonly banner = computed(() =>
+    this.catalogue()?.pages.find((page) => page.category === this.selectedCategory())
+  );
+  protected readonly collectionFeatures = computed(() => {
+    const pages = this.catalogue()?.pages ?? [];
+    return COLLECTION_CATEGORIES.flatMap((category) => {
+      const page = pages.find((item) => item.category === category);
+      return page ? [{ ...page, category }] : [];
+    });
+  });
+  protected readonly artboardPieces = computed(() => {
+    const category = this.selectedCategory();
+    if (category === 'All' || this.selectedSubcategory()) return [];
+    const products = this.catalogue()?.products ?? [];
+    return ARTBOARD_PIECES[category].flatMap((slug) => {
+      const product = products.find((item) => item.slug === slug);
+      return product ? [product] : [];
+    });
+  });
   protected readonly selectedSubcategory = signal<CollectionSubcategory | null>(null);
   protected readonly selectedSubcategorySlug = computed(
     () => collectionSubcategories.find((item) => item.label === this.selectedSubcategory())?.slug ?? null
@@ -56,7 +62,7 @@ export class CollectionsPage implements OnInit {
   protected readonly currentPage = signal(1);
   protected readonly subcategoryOptions = computed(() => {
     const category = this.selectedCategory();
-    const categoryAssets = this.assets.filter((asset) => category === 'All' || asset.category === category);
+    const categoryAssets = (this.catalogue()?.products ?? []).filter((asset) => category === 'All' || asset.category === category);
     return collectionSubcategories.filter((subcategory) =>
       categoryAssets.some((asset) => asset.subcategory === subcategory.label)
     );
@@ -64,7 +70,7 @@ export class CollectionsPage implements OnInit {
   protected readonly filteredAssets = computed(() => {
     const category = this.selectedCategory();
     const subcategory = this.selectedSubcategory();
-    const products = this.assets.filter(
+    const products = (this.catalogue()?.products ?? []).filter(
       (asset) =>
         (category === 'All' || asset.category === category) &&
         (subcategory === null || asset.subcategory === subcategory)
@@ -91,14 +97,25 @@ export class CollectionsPage implements OnInit {
     if (subcategory) {
       return category === 'All' ? subcategory : `${category} ${subcategory}`;
     }
-    return category === 'All' ? 'Our Collection' : `${category} Jewellery`;
+    return this.banner()?.title ?? (category === 'All' ? 'Our Collection' : `${category} Jewellery`);
   });
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly http = inject(HttpClient);
 
   ngOnInit(): void {
+    watchPublishedCatalogue(this.http)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((catalogue) => {
+        this.unavailable.set(!catalogue && !this.catalogue());
+        if (catalogue) {
+          this.catalogue.set(catalogue);
+          this.currentPage.update((page) => Math.min(page, this.pageCount()));
+        }
+      });
+
     combineLatest([this.route.paramMap, this.route.data])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(([params, data]) => {

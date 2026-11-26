@@ -1,32 +1,62 @@
 <div class="collection-listing-page">
   <header class="collection-listing-heading">
-    <img [src]="collectionImage()" alt="" fetchpriority="high" decoding="async" />
     <div class="collection-heading-copy">
       <h1>{{ heading() }}</h1>
-      <p>{{ collectionDescription() }}</p>
+      @if (banner()?.subtitle; as subtitle) {
+        <h2>{{ subtitle }}</h2>
+      }
+      @if (banner()?.description; as description) {
+        <p>{{ description }}</p>
+      }
     </div>
   </header>
 
-  <nav class="collection-category-filters" aria-label="Filter by collection">
-    <a
-      [routerLink]="categoryRoute('All')"
-      [class.is-active]="selectedCategory() === 'All'"
-      [attr.aria-current]="selectedCategory() === 'All' ? 'page' : null"
-    >All jewellery</a>
-    @for (category of categories; track category) {
-      <a
-        [routerLink]="categoryRoute(category)"
-        [class.is-active]="selectedCategory() === category"
-        [attr.aria-current]="selectedCategory() === category ? 'page' : null"
-      >{{ category }}</a>
-    }
-  </nav>
+  @if (selectedCategory() === 'All' && collectionFeatures().length) {
+    <div class="collection-artboard-features" aria-label="Explore the collections">
+      @for (feature of collectionFeatures(); track feature.category) {
+        <section class="collection-artboard-feature" [attr.data-collection]="feature.category.toLowerCase()">
+          <div class="collection-feature-copy">
+            <h2>{{ feature.category }}</h2>
+            @if (feature.featureTitle) {
+              <p class="collection-feature-title">{{ feature.featureTitle }}</p>
+            }
+            <p>{{ feature.description }}</p>
+            <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">Explore {{ feature.category }} jewellery</a>
+          </div>
+          <img [src]="feature.image" alt="" />
+        </section>
+      }
+      <div class="collection-tagline"><p>Beautiful Jewels at Honest Prices</p></div>
+    </div>
+  } @else if (artboardPieces().length) {
+    <section class="collection-artboard-gallery" [attr.data-collection]="selectedCategory().toLowerCase()" [attr.aria-label]="selectedCategory() + ' collection highlights'">
+      <h2>{{ selectedCategory() }}</h2>
+      @for (piece of artboardPieces(); track piece.slug) {
+        <a class="collection-artboard-piece" [routerLink]="productRoute(piece.slug)" [attr.aria-label]="piece.alt">
+          <img [src]="piece.image" alt="" [attr.loading]="$first ? 'eager' : 'lazy'" />
+        </a>
+      }
+    </section>
+  }
 
-  <section class="collection-results" aria-label="Jewellery products">
-    <div class="collection-results-toolbar">
-      <p aria-live="polite">{{ filteredAssets().length }} {{ filteredAssets().length === 1 ? 'style' : 'styles' }}</p>
-      <div class="collection-results-controls">
-        @if (selectedCategory() !== 'All') {
+  @if (selectedCategory() !== 'All') {
+    <nav class="collection-category-filters" aria-label="Filter by collection">
+      <a
+        [routerLink]="categoryRoute('All')"
+      >All jewellery</a>
+      @for (category of categories; track category) {
+        <a
+          [routerLink]="categoryRoute(category)"
+          [class.is-active]="selectedCategory() === category"
+          [attr.aria-current]="selectedCategory() === category ? 'page' : null"
+        >{{ category }}</a>
+      }
+    </nav>
+
+    <section class="collection-results" aria-label="Jewellery products">
+      <div class="collection-results-toolbar">
+        <p aria-live="polite">{{ filteredAssets().length }} {{ filteredAssets().length === 1 ? 'style' : 'styles' }}</p>
+        <div class="collection-results-controls">
           <label for="collection-subcategory">
             Jewellery type
             <select id="collection-subcategory" (change)="onSubcategoryChange($event)">
@@ -38,62 +68,66 @@
               }
             </select>
           </label>
-        }
-        <label for="collection-sort">
-          Sort by
-          <select id="collection-sort" [value]="sortOrder()" (change)="onSortChange($event)">
-            <option value="featured">Featured</option>
-            <option value="name-asc">Name: A to Z</option>
-            <option value="name-desc">Name: Z to A</option>
-          </select>
-        </label>
+          <label for="collection-sort">
+            Sort by
+            <select id="collection-sort" [value]="sortOrder()" (change)="onSortChange($event)">
+              <option value="featured">Featured</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+            </select>
+          </label>
+        </div>
       </div>
-    </div>
 
-    @if (visibleAssets().length > 0) {
-      <div class="collection-product-grid">
-        @for (asset of visibleAssets(); track asset.slug; let index = $index) {
-          <article class="collection-product-card">
-            <a
-              class="collection-product-image-link"
-              [routerLink]="productRoute(asset.slug)"
-              [attr.aria-label]="'View product: ' + asset.alt"
-            >
-              <img [src]="asset.image" alt="" [attr.loading]="index === 0 ? 'eager' : 'lazy'" decoding="async" />
-            </a>
-            <div class="collection-product-copy">
-              <p>{{ asset.category }}</p>
-              <h2><a [routerLink]="productRoute(asset.slug)">{{ asset.alt }}</a></h2>
-              @if (asset.subcategory) {
-                <a class="collection-product-subcategory" [routerLink]="subcategoryRoute(asset.category, asset.subcategory)">
-                  {{ asset.subcategory }}
-                </a>
-              }
-            </div>
-          </article>
-        }
-      </div>
-    } @else {
-      <p class="collection-empty-state">No jewellery is listed for this selection yet.</p>
-    }
-
-    @if (pageCount() > 1) {
-      <nav class="collection-pagination" aria-label="Product pages">
-        <button type="button" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)">Previous</button>
-        <div role="group" aria-label="Select a page">
-          @for (page of pageNumbers(); track page) {
-            <button
-              type="button"
-              [class.is-active]="currentPage() === page"
-              [attr.aria-current]="currentPage() === page ? 'page' : null"
-              [attr.aria-label]="'Page ' + page"
-              (click)="goToPage(page)"
-            >{{ page }}</button>
+      @if (!catalogue()) {
+        <p class="collection-empty-state" role="status">
+          {{ unavailable() ? 'Catalogue temporarily unavailable.' : 'Loading jewellery…' }}
+        </p>
+      } @else if (visibleAssets().length > 0) {
+        <div class="collection-product-grid">
+          @for (asset of visibleAssets(); track asset.slug; let index = $index) {
+            <article class="collection-product-card">
+              <a
+                class="collection-product-image-link"
+                [routerLink]="productRoute(asset.slug)"
+                [attr.aria-label]="'View product: ' + asset.alt"
+              >
+                <img [src]="asset.image" alt="" [attr.loading]="index === 0 ? 'eager' : 'lazy'" decoding="async" />
+              </a>
+              <div class="collection-product-copy">
+                <p>{{ asset.category }}</p>
+                <h2><a [routerLink]="productRoute(asset.slug)">{{ asset.alt }}</a></h2>
+                @if (asset.subcategory) {
+                  <a class="collection-product-subcategory" [routerLink]="subcategoryRoute(asset.category, asset.subcategory)">
+                    {{ asset.subcategory }}
+                  </a>
+                }
+              </div>
+            </article>
           }
         </div>
-        <button type="button" [disabled]="currentPage() === pageCount()" (click)="goToPage(currentPage() + 1)">Next</button>
-        <span aria-live="polite">Page {{ currentPage() }} of {{ pageCount() }}</span>
-      </nav>
-    }
-  </section>
+      } @else {
+        <p class="collection-empty-state">No jewellery is listed for this selection yet.</p>
+      }
+
+      @if (pageCount() > 1) {
+        <nav class="collection-pagination" aria-label="Product pages">
+          <button type="button" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)">Previous</button>
+          <div role="group" aria-label="Select a page">
+            @for (page of pageNumbers(); track page) {
+              <button
+                type="button"
+                [class.is-active]="currentPage() === page"
+                [attr.aria-current]="currentPage() === page ? 'page' : null"
+                [attr.aria-label]="'Page ' + page"
+                (click)="goToPage(page)"
+              >{{ page }}</button>
+            }
+          </div>
+          <button type="button" [disabled]="currentPage() === pageCount()" (click)="goToPage(currentPage() + 1)">Next</button>
+          <span aria-live="polite">Page {{ currentPage() }} of {{ pageCount() }}</span>
+        </nav>
+      }
+    </section>
+  }
 </div>

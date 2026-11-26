@@ -120,6 +120,10 @@
       }
     </dialog>
   </div>
+} @else if (loading()) {
+  <section class="product-not-found" role="status">
+    <p>{{ unavailable() ? 'Product details temporarily unavailable.' : 'Loading product details…' }}</p>
+  </section>
 } @else {
   <section class="product-not-found">
     <p class="eyebrow">ANAND JEWELS</p>
