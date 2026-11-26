@@ -23,7 +23,7 @@ describe('CollectionsPage', () => {
   });
 
   function sendCatalogue(products = collectionAssets) {
-    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({
+    TestBed.inject(HttpTestingController).expectOne('/content/catalogue.json').flush({
       pages: [{ category: 'Gold', title: 'Gold Jewellery from the CMS', image: '/assets/gold.jpg' }],
       products
     });

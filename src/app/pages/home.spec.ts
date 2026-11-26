@@ -44,7 +44,7 @@ describe('HomePage', () => {
     fixture = TestBed.createComponent(HomePage);
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
-    http.expectOne('/api/homepage').flush(publishedHomepage);
+    http.expectOne('/content/homepage.json').flush(publishedHomepage);
     fixture.detectChanges();
   });
 
@@ -76,17 +76,14 @@ describe('HomePage', () => {
     }
   });
 
-  it('updates the open homepage when the CMS publishes new content', () => {
+  it('uses the static homepage snapshot without polling for changes', () => {
     http.expectOne('/api/live-rates/gold').flush({});
     http.expectOne('/api/live-rates/silver').flush({});
     vi.advanceTimersByTime(20000);
-    http.expectOne('/api/homepage').flush({
-      ...publishedHomepage,
-      page: { ...publishedHomepage.page, headline: 'Newly published heading' }
-    });
+    http.expectNone('/content/homepage.json');
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Newly published heading');
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(publishedHomepage.page.headline);
   });
 
   it('shows live rates directly below the trust figures', () => {

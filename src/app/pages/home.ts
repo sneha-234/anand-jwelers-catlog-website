@@ -2,7 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { EMPTY, Subject, catchError, exhaustMap, merge, of, timeout, timer } from 'rxjs';
+import { Subject, exhaustMap, startWith, timeout } from 'rxjs';
+import { loadStaticContent } from '../data/static-content';
 
 interface RateQuote {
   label: string;
@@ -87,7 +88,6 @@ const SILVER_RATE_DEFINITIONS: Array<{
   { key: '990', label: '990 Silver Rate', purity: '10 gm · 99.00%' }
 ];
 const HERO_SLIDE_DURATION_MS = 5000;
-const HOMEPAGE_REFRESH_MS = 20000;
 const TRUST_COUNT_DURATION_MS = 1300;
 
 @Component({
@@ -161,18 +161,16 @@ export class HomePage implements OnInit {
     this.refreshLiveRates();
     this.heroAutoplay = typeof window !== 'undefined' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     this.destroyRef.onDestroy(() => clearTimeout(this.heroTimer));
-    merge(of(undefined), timer(HOMEPAGE_REFRESH_MS, HOMEPAGE_REFRESH_MS), this.homepageRefresh)
+    this.homepageRefresh
       .pipe(
-        exhaustMap(() => this.http.get<HomepageResponse>('/api/homepage').pipe(
-          timeout(6000),
-          catchError(() => {
-            this.homepageError.set(!this.homepage());
-            return EMPTY;
-          })
-        )),
+        startWith(undefined),
+        exhaustMap(() => loadStaticContent<HomepageResponse>(this.http, 'homepage')),
         takeUntilDestroyed(this.destroyRef)
       )
-      .subscribe((content) => this.applyHomepage(content));
+      .subscribe((content) => {
+        if (content) this.applyHomepage(content);
+        else this.homepageError.set(true);
+      });
   }
 
   protected loadHomepage(): void {

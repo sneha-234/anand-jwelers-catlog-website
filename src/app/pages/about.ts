@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EMPTY, Subject, catchError, exhaustMap, merge, of, timeout, timer } from 'rxjs';
+import { Subject, exhaustMap, startWith } from 'rxjs';
+import { loadStaticContent } from '../data/static-content';
 
 interface AboutContent {
   headings: { title: string; growthTitle: string; showroomEyebrow: string; showroomTitle: string };
@@ -25,20 +26,15 @@ export class AboutPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    merge(of(undefined), timer(20000, 20000), this.refresh)
+    this.refresh
       .pipe(
-        exhaustMap(() => this.http.get<AboutContent>('/api/about').pipe(
-          timeout(6000),
-          catchError(() => {
-            this.unavailable.set(!this.content());
-            return EMPTY;
-          })
-        )),
+        startWith(undefined),
+        exhaustMap(() => loadStaticContent<AboutContent>(this.http, 'about')),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((content) => {
-        this.content.set(content);
-        this.unavailable.set(false);
+        this.unavailable.set(!content);
+        if (content) this.content.set(content);
       });
   }
 

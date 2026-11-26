@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { watchPublishedContent } from '../data/published-content';
+import { loadStaticContent } from '../data/static-content';
 import { CollectionAsset, CollectionCategory } from './collection-assets';
 
 export interface PublishedCatalogue {
@@ -7,6 +7,6 @@ export interface PublishedCatalogue {
   products: CollectionAsset[];
 }
 
-export function watchPublishedCatalogue(http: HttpClient) {
-  return watchPublishedContent<PublishedCatalogue>(http, '/api/catalogue');
+export function loadCatalogue(http: HttpClient) {
+  return loadStaticContent<PublishedCatalogue>(http, 'catalogue');
 }

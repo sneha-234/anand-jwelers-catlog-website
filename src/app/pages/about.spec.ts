@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 import { AboutPage } from './about';
 
 describe('AboutPage', () => {
-  it('renders the published sections and updates the page when the CMS content changes', () => {
+  it('renders the local About content without polling', () => {
     TestBed.configureTestingModule({
       imports: [AboutPage],
       providers: [provideHttpClient(), provideHttpClientTesting()]
@@ -28,7 +28,7 @@ describe('AboutPage', () => {
     const http = TestBed.inject(HttpTestingController);
     try {
       fixture.detectChanges();
-      http.expectOne('/api/about').flush(data);
+      http.expectOne('/content/about.json').flush(data);
       fixture.detectChanges();
       const page = fixture.nativeElement as HTMLElement;
       expect(page.querySelector('.about-overview h1')?.textContent).toBe('About us');
@@ -38,9 +38,7 @@ describe('AboutPage', () => {
       expect(page.querySelector('#showrooms img')?.getAttribute('src')).toBe('/assets/showroom.jpg');
 
       vi.advanceTimersByTime(20000);
-      http.expectOne('/api/about').flush({ ...data, intro: { body: 'Newly published introduction.' } });
-      fixture.detectChanges();
-      expect(page.querySelector('.about-overview-copy p')?.textContent).toBe('Newly published introduction.');
+      http.expectNone('/content/about.json');
       http.verify();
     } finally {
       fixture.destroy();

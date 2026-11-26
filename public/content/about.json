@@ -1,0 +1,95 @@
+{
+  "headings": {
+    "title": "About us",
+    "growthTitle": "THE STORY OF OUR GROWTH",
+    "showroomEyebrow": "",
+    "showroomTitle": "The journey of\nbeautiful Jewels"
+  },
+  "intro": {
+    "body": "At Anand Jewels, we have always believed that the joy of owning beautiful jewellery should come with something equally precious: complete trust in what you are paying for.\n\nThat belief has shaped us since 2015.\n\nFor us, beautiful jewels are more than exquisite designs. They are pieces chosen with an eye for craftsmanship, quality and timeless appeal jewellery made to celebrate today and remain meaningful for years to come.\n\nAnd honest prices are more than a promise. They reflect the way we believe jewellery should be offered: with transparency, fairness and a relationship with our customers that matters far beyond a single purchase.\n\nFrom gold and diamonds to Polki and silver, every collection at Anand Jewels carries this philosophy at its heart. As we have grown across Indore, Bhopal and Raipur, the scale of our world may have changed, but the principle behind it has remained remarkably simple. To bring you jewellery you will love, at a value you can trust.\n\nBecause to us, that is what Beautiful Jewels at Honest Prices truly means.\n\nWith a deep understanding of the jewellery industry and a passion for craftsmanship, Anand Jewels as a jewellery brand where exceptional design and uncompromising quality would always be matched by an equally exceptional customer experience.\n\nWhat began as a vision has since grown into a brand shaped by relationships - with its customers, its craft and the generations that return to Anand Jewels for their most meaningful celebrations.\n\nThe house continues to evolve while remaining firmly anchored in the values passed down through generations: quality without compromise, relationships built on trust, and jewellery created to endure beyond trends.\n\nThe journey has never been about building a jewellery business alone. It is about carrying forward a legacy, strengthening a name people can believe in, and creating something meaningful for generations to come."
+  },
+  "milestones": [
+    {
+      "year": "2015",
+      "caption": "The First Anand Jewels\nStore at",
+      "location": "M.G. Road, Indore",
+      "order": "1"
+    },
+    {
+      "year": "2020",
+      "caption": "Anand Jewels\nin Bhopal",
+      "location": "DB Mall, Bhopal",
+      "order": "2"
+    },
+    {
+      "year": "2022",
+      "caption": "Anand Jewels\nExpands to",
+      "location": "Pandri, Raipur",
+      "order": "3"
+    },
+    {
+      "year": "2024",
+      "caption": "EISH by Anand Jewels\nat",
+      "location": "A.B. Road, Indore",
+      "order": "4"
+    },
+    {
+      "year": "2025",
+      "caption": "Flagship Store\nat",
+      "location": "Malviya Nagar, Bhopal",
+      "order": "5"
+    }
+  ],
+  "stories": [
+    {
+      "label": "Indore - 2015",
+      "title": "Where the Anand Jewels Story Began",
+      "image": "/assets/links/indore-building.jpg",
+      "imageAlt": "Indore showroom building",
+      "secondaryImage": "",
+      "secondaryImageAlt": "",
+      "body": "In 2015, Anand Jewels opened its doors on MG Road, Indore, marking the beginning of a new chapter in the Anand family's jewellery legacy. Built around trust, transparency and a deeply personal approach to jewellery, the Indore showroom became the foundation of the Anand Jewels experience — bringing together thoughtful craftsmanship, refined design and relationships that extend far beyond a purchase.",
+      "order": "1"
+    },
+    {
+      "label": "Bhopal - 2020",
+      "title": "Taking the Anand Experience Forward",
+      "image": "/assets/links/bhopal.jpg",
+      "imageAlt": "Bhopal showroom artwork preview",
+      "secondaryImage": "",
+      "secondaryImageAlt": "",
+      "body": "In 2020, Anand Jewels expanded to Bhopal with its showroom at DB Mall, bringing its philosophy of beautiful jewellery, honest relationships and personalised service to a new city.\nThe Bhopal showroom reflects the same commitment to quality and trust while creating an elegant and welcoming environment for every celebration.",
+      "order": "2"
+    },
+    {
+      "label": "Raipur - 2022",
+      "title": "A New Chapter in a Growing Legacy",
+      "image": "/assets/links/raipur-building.jpg",
+      "imageAlt": "Raipur showroom building",
+      "secondaryImage": "",
+      "secondaryImageAlt": "",
+      "body": "The Anand Jewels journey reached Raipur in 2022 with the opening of its showroom at Pandri. Designed to offer a refined and personal jewellery experience, the Raipur showroom carries forward the values at the heart of Anand Jewels — craftsmanship, transparency and relationships built to last.",
+      "order": "3"
+    },
+    {
+      "label": "EISH - 2024\nby Anand Jewels - Indore",
+      "title": "A Modern Expression of Fine Jewellery",
+      "image": "/assets/links/eish-building.jpg",
+      "imageAlt": "EISH by Anand Jewels showroom",
+      "secondaryImage": "",
+      "secondaryImageAlt": "",
+      "body": "Created with a vision to make fine jewellery more relevant to the modern woman, EISH by Anand Jewels brings a contemporary perspective to the Anand legacy. The exclusive 18-carat jewellery destination features refined collections in gold, natural diamonds and Polki, with elegant, sophisticated and sleek designs created to complement modern, western and Indo-western dressing. Conceptualised by Ishika Anand, EISH reflects her vision of jewellery that feels effortless, individual and versatile while retaining the craftsmanship and trust associated with Anand Jewels.",
+      "order": "4"
+    },
+    {
+      "label": "Bhopal - 2025",
+      "title": "Taking the Anand Experience Forward",
+      "image": "/assets/links/bhopal-flagship-building.jpg",
+      "imageAlt": "Anand Jewels flagship showroom in Bhopal",
+      "secondaryImage": "/assets/links/95331623-9490-4771-87fd-0ff50693f1a6.jpg",
+      "secondaryImageAlt": "Anand Jewels showroom illuminated at night",
+      "body": "In 2025, Anand Jewels opened its flagship store at Malviya Nagar, Bhopal, marking an important new chapter in the brand's journey. Designed as a more expansive and elevated expression of the Anand Jewels experience, the flagship brings together refined interiors, personalised service, craftsmanship and the trust that has shaped the brand over the years. More than a showroom, it represents the evolution of Anand Jewels — a destination created for meaningful celebrations, lasting relationships and generations to come.",
+      "order": "5"
+    }
+  ]
+}

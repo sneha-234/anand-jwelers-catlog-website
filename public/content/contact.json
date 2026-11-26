@@ -1,0 +1,54 @@
+{
+  "intro": {
+    "eyebrow": "WE'RE HERE TO HELP",
+    "heading": "Contact Us",
+    "description": "Reach our team for jewellery, showroom and general enquiries.",
+    "note": ""
+  },
+  "details": {
+    "phone": "1800 202 1266",
+    "phoneLabel": "Call us",
+    "hours": "Monday to Sunday, 11:30 AM ? 9:30 PM",
+    "email": "info@anandjewels.com",
+    "emailLabel": "Email us",
+    "emailNote": "For all enquiries"
+  },
+  "enquiries": {
+    "eyebrow": "HOW CAN WE HELP?",
+    "heading": "Choose an enquiry",
+    "description": "Use a subject that best describes your enquiry. All messages go to our shared contact inbox.",
+    "buttonText": "Email this team"
+  },
+  "departments": [
+    {
+      "label": "Jewellery Enquiries",
+      "subject": "Jewellery enquiry",
+      "order": "1"
+    },
+    {
+      "label": "Showroom Assistance",
+      "subject": "Showroom assistance",
+      "order": "2"
+    },
+    {
+      "label": "General Enquiries",
+      "subject": "General enquiry",
+      "order": "3"
+    }
+  ],
+  "showroomSettings": {
+    "eyebrow": "VISIT US",
+    "showroomId": "",
+    "directionsText": "Get directions",
+    "allShowroomsText": "See all showrooms"
+  },
+  "showroom": {
+    "name": "Anand Jewels — M.G. Road",
+    "address": "575, M.G. Road",
+    "city": "Indore",
+    "image": "/assets/links/indore-building.jpg",
+    "imageAlt": "Anand Jewels showroom in Indore",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Anand%20Jewels%2C%20575%20M.G.%20Road%2C%20Indore",
+    "id": "fc0c2ebf-c974-4572-955f-e0186090bb2f"
+  }
+}

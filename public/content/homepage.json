@@ -1,0 +1,92 @@
+{
+  "page": {
+    "headline": "Beautiful jewels",
+    "headlineAccent": "at honest prices",
+    "heroDescription": "Explore diamond, Polki and gold jewellery from Anand Jewels.",
+    "heroLinkLabel": "Explore the collection",
+    "trustYears": "15+",
+    "trustYearsLabel": "Years of Trust",
+    "trustShowrooms": "5",
+    "trustShowroomsLabel": "Showrooms",
+    "trustTeam": "400+",
+    "trustTeamLabel": "Team",
+    "featuredHeading": "Where Beauty meets with Style",
+    "featuredSlugs": "diamond-necklace, polki-necklace-pearls-gemstones, gold-earrings-coloured-stones",
+    "featuredLinkLabel": "View all jewellery",
+    "showroomHeading": "Visit our showroom",
+    "showroomText": "Explore the collections in person at our showrooms in Indore, Bhopal and Raipur.",
+    "showroomImage": "/assets/links/95331623-9490-4771-87fd-0ff50693f1a6.jpg",
+    "showroomImageAlt": "Anand Jewels showroom in Indore",
+    "showroomLinkLabel": "Find a showroom",
+    "insightHeading": "The Anand Insights",
+    "insightQuote": "Jewellery is a celebration of life's most meaningful moments.\nOur purpose is to make them brighter, with honesty, care and trust.",
+    "insightSlug": "finding-your-personal-jewellery-style",
+    "insightLinkLabel": "Read the guide"
+  },
+  "banners": [
+    {
+      "desktopImage": "/assets/site/hero/hero-slide-1.webp",
+      "mobileImage": "/assets/site/hero/hero-slide-1-mobile.webp",
+      "alt": "Anand Jewels jewellery styled with a red outfit",
+      "order": "1"
+    },
+    {
+      "desktopImage": "/assets/site/hero/hero-slide-2.webp",
+      "mobileImage": "/assets/site/hero/hero-slide-2-mobile.webp",
+      "alt": "Diamond jewellery from Anand Jewels",
+      "order": "2"
+    },
+    {
+      "desktopImage": "/assets/site/hero/hero-slide-3.webp",
+      "mobileImage": "/assets/site/hero/hero-slide-3-mobile.webp",
+      "alt": "Anand Jewels gold jewellery collection",
+      "order": "3"
+    }
+  ],
+  "featured": [
+    {
+      "alt": "Diamond necklace",
+      "slug": "diamond-necklace",
+      "category": "Diamond",
+      "subcategory": "Necklaces",
+      "image": "/assets/links/diamond-naclace.jpg",
+      "metal": "Daimond",
+      "purity": "22k",
+      "grossWeight": "12.40 g",
+      "netWeight": "12.10 g",
+      "stoneDetails": "Diamonds, 1.50 ct total(sample)",
+      "hallmarkCertificateInfo": ""
+    },
+    {
+      "alt": "Polki necklace with pearls and gemstones",
+      "slug": "polki-necklace-pearls-gemstones",
+      "category": "Polki",
+      "subcategory": "Necklaces",
+      "image": "/assets/links/visual-polki.jpg",
+      "metal": "Polki",
+      "purity": "24K",
+      "grossWeight": "36.80 g",
+      "netWeight": "29.40 g",
+      "stoneDetails": "Uncut  pearls",
+      "hallmarkCertificateInfo": ""
+    },
+    {
+      "slug": "gold-earrings-coloured-stones",
+      "category": "Gold",
+      "subcategory": "Earrings",
+      "image": "/assets/links/dd85b724-3fcb-4d23-ae03-a4c7bf715522.jpg",
+      "alt": "Gold earrings with coloured stones"
+    }
+  ],
+  "insight": {
+    "slug": "finding-your-personal-jewellery-style",
+    "title": "Finding a jewellery style that feels like you",
+    "category": "Style Notes",
+    "summary": "Build a collection around the shapes, colours and details you love, then make it your own.",
+    "image": "/assets/links/visual-polki.jpg",
+    "imageAlt": "Polki jewellery with pearl details and green stones",
+    "author": "Anand Jewels Editorial",
+    "date": "24 November 2026",
+    "body": "Start with what you already wear\n\nNotice whether you gravitate towards delicate details, bold shapes, warm tones or a mix. Your existing wardrobe can offer clues about the pieces you will reach for most.\n\nChoose one focal piece and let the rest of your look complement it. A small change in scale or colour can make familiar outfits feel new.\n\nMake room for personal touches\n\nJewellery does not need to follow a single formula. Pair pieces in a way that feels comfortable, and try combinations at home before a special day.\n\nThe most enduring style is the one that reflects you, not just a moment in the season."
+  }
+}

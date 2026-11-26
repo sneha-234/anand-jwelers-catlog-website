@@ -3,7 +3,7 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { watchPublishedContent } from '../data/published-content';
+import { loadStaticContent } from '../data/static-content';
 
 interface ContactContent {
   intro: { eyebrow: string; heading: string; description: string; note: string };
@@ -41,7 +41,7 @@ export class FeedbackPage implements OnInit {
   ));
 
   ngOnInit(): void {
-    watchPublishedContent<ContactContent>(this.http, '/api/contact')
+    loadStaticContent<ContactContent>(this.http, 'contact')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((content) => {
         this.unavailable.set(!content && !this.content());

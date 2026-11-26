@@ -30,7 +30,7 @@ describe('FeedbackPage contact page', () => {
     vi.useFakeTimers();
     fixture = TestBed.createComponent(FeedbackPage);
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController).expectOne('/api/contact').flush(contactContent);
+    TestBed.inject(HttpTestingController).expectOne('/content/contact.json').flush(contactContent);
     fixture.detectChanges();
   });
 
@@ -52,24 +52,20 @@ describe('FeedbackPage contact page', () => {
     expect(page.textContent).toContain('online enquiry form is not set up yet');
   });
 
-  it('refreshes contact details from the CMS and derives the selected showroom map', () => {
+  it('uses the showroom from the static contact data without polling', () => {
     vi.advanceTimersByTime(20000);
-    TestBed.inject(HttpTestingController).expectOne('/api/contact').flush({
-      ...contactContent,
-      details: { ...contactContent.details, phone: '+91 (731) 123-4567' },
-      showroom: { name: 'Anand Jewels', address: 'DB Mall', city: 'Bhopal' }
-    });
+    TestBed.inject(HttpTestingController).expectNone('/content/contact.json');
     fixture.detectChanges();
 
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('a[href="tel:+917311234567"]')).toBeTruthy();
-    expect(page.querySelector('.contact-map iframe')?.getAttribute('src')).toContain('DB%20Mall');
+    expect(page.querySelector('a[href="tel:18002021266"]')).toBeTruthy();
+    expect(page.querySelector('.contact-map iframe')?.getAttribute('src')).toContain('M.G.%20Road');
   });
 
   it('opens the feedback-only page at the local footer URL', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/feedback.html', FeedbackPage);
-    TestBed.inject(HttpTestingController).expectOne('/api/contact').flush(contactContent);
+    TestBed.inject(HttpTestingController).expectOne('/content/contact.json').flush(contactContent);
     harness.fixture.detectChanges();
 
     const page = harness.routeNativeElement!;

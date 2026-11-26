@@ -3,7 +3,7 @@ import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, inject,
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CollectionAsset, CollectionCategory, ProductSpecifications } from './collection-assets';
-import { watchPublishedCatalogue } from './published-catalogue';
+import { loadCatalogue } from './published-catalogue';
 
 const sampleSpecifications: Record<CollectionCategory, Required<ProductSpecifications>> = {
   Diamond: { metal: 'Gold', purity: '18K', grossWeight: '12.40 g', netWeight: '12.10 g', stoneDetails: 'Diamonds, 1.50 ct total' },
@@ -86,7 +86,7 @@ export class ProductDetailPage implements OnInit {
       this.slug.set(slug);
       this.selectedImageIndex.set(0);
     });
-    watchPublishedCatalogue(this.http)
+    loadCatalogue(this.http)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((catalogue) => {
         this.unavailable.set(!catalogue && !this.products());

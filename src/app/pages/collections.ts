@@ -8,7 +8,7 @@ import {
   CollectionSubcategory,
   collectionSubcategories
 } from './collection-assets';
-import { PublishedCatalogue, watchPublishedCatalogue } from './published-catalogue';
+import { PublishedCatalogue, loadCatalogue } from './published-catalogue';
 
 type CategoryFilter = CollectionCategory | 'All';
 type CollectionSort = 'featured' | 'name-asc' | 'name-desc';
@@ -106,7 +106,7 @@ export class CollectionsPage implements OnInit {
   private readonly http = inject(HttpClient);
 
   ngOnInit(): void {
-    watchPublishedCatalogue(this.http)
+    loadCatalogue(this.http)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((catalogue) => {
         this.unavailable.set(!catalogue && !this.catalogue());
