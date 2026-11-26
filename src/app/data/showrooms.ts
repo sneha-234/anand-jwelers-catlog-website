@@ -50,6 +50,7 @@ export const SHOWROOMS: readonly Showroom[] = [
   }
 ];
 
+export const SHOWROOM_CITIES = [...new Set(SHOWROOMS.map((showroom) => showroom.city))];
 export const SHOWROOM_PHONE = '1800 202 1266';
 export const SHOWROOM_PHONE_HREF = 'tel:18002021266';
 export const SHOWROOM_EMAIL = 'info@anandjewels.com';

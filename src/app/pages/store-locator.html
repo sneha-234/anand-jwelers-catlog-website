@@ -1,12 +1,15 @@
 <div class="store-locator-page">
   <header class="store-locator-heading">
     <p class="eyebrow">ANAND JEWELS SHOWROOMS</p>
-    <h1>Find your nearest showroom</h1>
+    <h1>{{ selectedCity() ? 'Showrooms in ' + selectedCity() : 'Find your nearest showroom' }}</h1>
     <p>Discover our jewellery in person and speak with our team about finding the right piece for your occasion.</p>
+    @if (selectedCity()) {
+      <a class="store-locator-directions" routerLink="/store-locator">View all showrooms</a>
+    }
   </header>
 
-  <section class="store-locator-grid" aria-label="Our five showrooms">
-    @for (showroom of showrooms; track showroom.name) {
+  <section class="store-locator-grid" [attr.aria-label]="selectedCity() ? 'Showrooms in ' + selectedCity() : 'All showrooms'">
+    @for (showroom of visibleShowrooms(); track showroom.name) {
       <article class="store-locator-card">
         <img [src]="showroom.image" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
         <div class="store-locator-card-content">

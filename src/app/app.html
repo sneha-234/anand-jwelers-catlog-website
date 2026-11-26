@@ -63,42 +63,79 @@
       </section>
 
       <nav class="footer-column" aria-label="Quick links">
-        <h2>Quick links</h2>
-        <a routerLink="/">Home</a>
-        <a routerLink="/about">About Us</a>
-        <a routerLink="/collections">Collection</a>
-        <a routerLink="/contact">Contact Us</a>
-        <a routerLink="/feedback.html">Customer Feedback</a>
-        <a routerLink="/insights">The Anand Insights</a>
-        <a routerLink="/store-locator">Store Locator</a>
+        <h2>
+          <span class="footer-heading-label">Quick links</span>
+          <button type="button" class="footer-section-toggle" aria-controls="footer-quick-links"
+            [attr.aria-expanded]="openFooterSection() === 'quick-links'"
+            (click)="toggleFooterSection('quick-links')">
+            Quick links
+            <span aria-hidden="true">{{ openFooterSection() === 'quick-links' ? '-' : '+' }}</span>
+          </button>
+        </h2>
+        <div id="footer-quick-links" class="footer-section-links" [class.is-open]="openFooterSection() === 'quick-links'">
+          <a routerLink="/">Home</a>
+          <a routerLink="/about">About Us</a>
+          <a routerLink="/collections">Collection</a>
+          <a routerLink="/contact">Contact Us</a>
+          <a routerLink="/feedback.html">Customer Feedback</a>
+          <a routerLink="/insights">The Anand Insights</a>
+        </div>
       </nav>
 
       <nav class="footer-column" aria-label="Jewellery collections">
-        <h2>Collections</h2>
-        <a routerLink="/diamond">Diamond</a>
-        <a routerLink="/polki">Polki</a>
-        <a routerLink="/gold">Gold</a>
+        <h2>
+          <span class="footer-heading-label">Collections</span>
+          <button type="button" class="footer-section-toggle" aria-controls="footer-collections"
+            [attr.aria-expanded]="openFooterSection() === 'collections'"
+            (click)="toggleFooterSection('collections')">
+            Collections
+            <span aria-hidden="true">{{ openFooterSection() === 'collections' ? '-' : '+' }}</span>
+          </button>
+        </h2>
+        <div id="footer-collections" class="footer-section-links" [class.is-open]="openFooterSection() === 'collections'">
+          <a routerLink="/diamond">Diamond</a>
+          <a routerLink="/polki">Polki</a>
+          <a routerLink="/gold">Gold</a>
+        </div>
       </nav>
 
       <section class="footer-column footer-showrooms">
-        <h2>Our showrooms</h2>
-        <ul>
-          @for (showroom of footerShowrooms; track showroom.name) {
-            <li>
-              <a [href]="showroom.mapUrl" target="_blank" rel="noopener noreferrer">{{ showroom.address }}, {{ showroom.city }}</a>
-            </li>
-          }
-        </ul>
-        <a class="footer-contact-link" [href]="showroomPhoneHref">{{ showroomPhone }}</a>
-        <a class="footer-contact-link" [href]="'mailto:' + showroomEmail">{{ showroomEmail }}</a>
+        <h2>
+          <span class="footer-heading-label">Our showrooms</span>
+          <button type="button" class="footer-section-toggle" aria-controls="footer-our-showrooms"
+            [attr.aria-expanded]="openFooterSection() === 'our-showrooms'"
+            (click)="toggleFooterSection('our-showrooms')">
+            Our showrooms
+            <span aria-hidden="true">{{ openFooterSection() === 'our-showrooms' ? '-' : '+' }}</span>
+          </button>
+        </h2>
+        <div id="footer-our-showrooms" class="footer-section-links" [class.is-open]="openFooterSection() === 'our-showrooms'">
+          <ul>
+            @for (city of showroomCities; track city) {
+              <li>
+                <a routerLink="/store-locator" [queryParams]="{ city: city.toLowerCase() }">{{ city }}</a>
+              </li>
+            }
+          </ul>
+        </div>
       </section>
 
       <nav class="footer-column" aria-label="Policies">
-        <h2>Policies</h2>
-        <a routerLink="/privacy-policy.html">Privacy Policy</a>
-        <a routerLink="/terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a routerLink="/refund-policy.html">Refund Policy</a>
-        <a routerLink="/cancellation-policy.html">Cancellation Policy</a>
+        <h2>
+          <span class="footer-heading-label">Policies</span>
+          <button type="button" class="footer-section-toggle" aria-controls="footer-policies"
+            [attr.aria-expanded]="openFooterSection() === 'policies'"
+            (click)="toggleFooterSection('policies')">
+            Policies
+            <span aria-hidden="true">{{ openFooterSection() === 'policies' ? '-' : '+' }}</span>
+          </button>
+        </h2>
+        <div id="footer-policies" class="footer-section-links" [class.is-open]="openFooterSection() === 'policies'">
+          <a routerLink="/privacy-policy.html">Privacy Policy</a>
+          <a routerLink="/terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a routerLink="/refund-policy.html">Refund Policy</a>
+          <a routerLink="/cancellation-policy.html">Cancellation Policy</a>
+        </div>
       </nav>
 
       <div id="footer-app-title" class="footer-app-stores" role="group" aria-label="Download the Anand Jewels app">

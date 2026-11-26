@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { StoreLocatorPage } from './store-locator';
 
 describe('StoreLocatorPage', () => {
@@ -6,14 +8,15 @@ describe('StoreLocatorPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StoreLocatorPage]
+      imports: [StoreLocatorPage],
+      providers: [provideRouter([{ path: 'store-locator', component: StoreLocatorPage }])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(StoreLocatorPage);
     fixture.detectChanges();
   });
 
-  it('lists five locations with call and map links, and clearly marks unknown hours', () => {
+  it('lists five locations with call and map links', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelectorAll('.store-locator-card').length).toBe(5);
@@ -22,5 +25,19 @@ describe('StoreLocatorPage', () => {
     expect(page.querySelectorAll('a[href^="https://www.google.com/maps/search/"]').length).toBe(5);
     expect(page.textContent).toContain('Monday to Sunday, 11:30 AM – 9:30 PM');
     expect(page.textContent).toContain('Online requests are not submitted or saved in this preview.');
+  });
+
+  it('filters the showroom cards by city and returns to all five without a filter', async () => {
+    const harness = await RouterTestingHarness.create();
+    for (const [city, total] of [['Indore', 2], ['Bhopal', 2], ['Raipur', 1]] as const) {
+      await harness.navigateByUrl('/store-locator?city=' + city.toLowerCase(), StoreLocatorPage);
+      const page = harness.routeNativeElement!;
+      expect(page.querySelector('h1')?.textContent?.trim()).toBe('Showrooms in ' + city);
+      const addresses = Array.from(page.querySelectorAll('.store-locator-card address'));
+      expect(addresses.length).toBe(total);
+      expect(addresses.every((address) => address.textContent?.trim().endsWith(city))).toBe(true);
+    }
+    await harness.navigateByUrl('/store-locator', StoreLocatorPage);
+    expect(harness.routeNativeElement?.querySelectorAll('.store-locator-card').length).toBe(5);
   });
 });

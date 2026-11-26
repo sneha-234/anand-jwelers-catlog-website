@@ -31,12 +31,15 @@ describe('App', () => {
     fixture.detectChanges();
     const footer = fixture.nativeElement.querySelector('.site-footer') as HTMLElement;
 
-    expect(footer.querySelectorAll('.footer-column[aria-label="Quick links"] a').length).toBe(7);
+    expect(footer.querySelectorAll('.footer-column[aria-label="Quick links"] a').length).toBe(6);
+    expect(footer.querySelector('.footer-column[aria-label="Quick links"] a[href="/store-locator"]')).toBeNull();
     expect(footer.querySelector('.footer-column[aria-label="Quick links"] a[href="/feedback.html"]')?.textContent).toBe('Customer Feedback');
     expect(footer.querySelectorAll('.footer-column[aria-label="Jewellery collections"] a').length).toBe(3);
-    expect(footer.querySelectorAll('.footer-showrooms li').length).toBe(5);
-    expect(footer.querySelectorAll('.footer-showrooms a[href^="tel:"]').length).toBe(1);
-    expect(footer.querySelectorAll('.footer-showrooms a[href^="mailto:"]').length).toBe(1);
+    const showroomLinks = Array.from(footer.querySelectorAll('.footer-showrooms a'));
+    expect(showroomLinks.map((link) => link.textContent?.trim())).toEqual(['Indore', 'Bhopal', 'Raipur']);
+    expect(showroomLinks.map((link) => link.getAttribute('href'))).toEqual([
+      '/store-locator?city=indore', '/store-locator?city=bhopal', '/store-locator?city=raipur'
+    ]);
     expect(footer.querySelectorAll('.footer-social a[aria-label]').length).toBe(3);
     expect(footer.querySelector('.footer-app-stores a[href^="https://play.google.com/"]')).toBeTruthy();
     expect(footer.querySelector('.footer-app-stores a[href="https://apps.apple.com/in/app/anand-jewels/id6753678535"]')).toBeTruthy();
