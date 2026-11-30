@@ -30,7 +30,7 @@ describe('FeedbackPage contact page', () => {
     vi.useFakeTimers();
     fixture = TestBed.createComponent(FeedbackPage);
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController).expectOne('/content/contact.json').flush(contactContent);
+    TestBed.inject(HttpTestingController).expectOne('/api/contact').flush(contactContent);
     fixture.detectChanges();
   });
 
@@ -49,12 +49,14 @@ describe('FeedbackPage contact page', () => {
     expect(page.querySelectorAll('.contact-department-card[href^="mailto:info@anandjewels.com"]').length).toBe(3);
     expect(page.querySelector('.contact-map iframe')?.getAttribute('title')).toContain('M.G. Road');
     expect(page.querySelector('.feedback-form-wrap form textarea[name="message"]')).toBeTruthy();
+    expect(page.querySelector('#feedback-title')?.textContent).toBe('Feedback Form');
+    expect(page.querySelector('.feedback-submit')?.textContent).toBe('Submit feedback');
     expect(page.textContent).toContain('online enquiry form is not set up yet');
   });
 
-  it('uses the showroom from the static contact data without polling', () => {
+  it('uses the published showroom without polling', () => {
     vi.advanceTimersByTime(20000);
-    TestBed.inject(HttpTestingController).expectNone('/content/contact.json');
+    TestBed.inject(HttpTestingController).expectNone('/api/contact');
     fixture.detectChanges();
 
     const page = fixture.nativeElement as HTMLElement;

@@ -1,0 +1,10 @@
+{
+  "origin": "https://cms.anandjewels.syscraftonline.net",
+  "routes": {
+    "/api/homepage": "/api/storefront/homepage",
+    "/api/about": "/api/storefront/about",
+    "/api/catalogue": "/api/storefront/catalogue",
+    "/api/contact": "/api/storefront/contact",
+    "/api/showrooms": "/api/published/showrooms"
+  }
+}

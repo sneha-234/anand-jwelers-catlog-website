@@ -14,6 +14,7 @@ export const routes: Routes = [
   { path: 'collections/:category/:subcategory', component: CollectionsPage, title: 'Jewellery | Anand Jewels' },
   { path: 'collections/:category', component: CollectionsPage, title: 'Jewellery | Anand Jewels' },
   { path: 'collections', component: CollectionsPage, title: 'Our Collection | Anand Jewels' },
+  { path: 'collection', redirectTo: 'collections', pathMatch: 'full' },
   { path: 'product/:slug', component: ProductDetailPage, title: 'Product Details | Anand Jewels' },
   { path: 'contact', component: FeedbackPage, title: 'Contact Us | Anand Jewels' },
   { path: 'feedback.html', component: FeedbackPage, title: 'Customer Feedback | Anand Jewels', data: { feedbackOnly: true } },

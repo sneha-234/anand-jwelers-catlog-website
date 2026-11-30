@@ -1,6 +1,9 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { SHOWROOMS } from '../data/showrooms';
 import { StoreLocatorPage } from './store-locator';
 
 describe('StoreLocatorPage', () => {
@@ -9,10 +12,12 @@ describe('StoreLocatorPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [StoreLocatorPage],
-      providers: [provideRouter([{ path: 'store-locator', component: StoreLocatorPage }])]
+      providers: [provideRouter([{ path: 'store-locator', component: StoreLocatorPage }]), provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
     fixture = TestBed.createComponent(StoreLocatorPage);
+    fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/showrooms').flush(SHOWROOMS);
     fixture.detectChanges();
   });
 
@@ -31,6 +36,10 @@ describe('StoreLocatorPage', () => {
     const harness = await RouterTestingHarness.create();
     for (const [city, total] of [['Indore', 2], ['Bhopal', 2], ['Raipur', 1]] as const) {
       await harness.navigateByUrl('/store-locator?city=' + city.toLowerCase(), StoreLocatorPage);
+      for (const request of TestBed.inject(HttpTestingController).match('/api/showrooms')) {
+        request.flush(SHOWROOMS);
+      }
+      harness.fixture.detectChanges();
       const page = harness.routeNativeElement!;
       expect(page.querySelector('h1')?.textContent?.trim()).toBe('Showrooms in ' + city);
       const addresses = Array.from(page.querySelectorAll('.store-locator-card address'));

@@ -5850,6 +5850,7 @@ aj-policy-page .insight-article-body {
 
 .art-home .home-banner-themes a {
   justify-self: start;
+  white-space: pre-line;
   border: 0;
   padding: 0;
   font-family: 'Anand Baskerville', Georgia, serif;
@@ -6560,6 +6561,7 @@ aj-policy-page .insight-article-body {
 
   .art-home .home-banner-themes a {
     display: grid;
+    white-space: normal;
     min-height: 44px;
     justify-self: stretch;
     place-content: center;
@@ -6570,9 +6572,6 @@ aj-policy-page .insight-article-body {
     overflow-wrap: anywhere;
   }
 
-  .art-home .home-banner-themes br {
-    display: none;
-  }
 }
 
 @media (650px < width <= 900px) and (height <= 480px) {

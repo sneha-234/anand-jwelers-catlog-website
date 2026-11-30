@@ -23,8 +23,14 @@ describe('CollectionsPage', () => {
   });
 
   function sendCatalogue(products = collectionAssets) {
-    TestBed.inject(HttpTestingController).expectOne('/content/catalogue.json').flush({
-      pages: [{ category: 'Gold', title: 'Gold Jewellery from the CMS', image: '/assets/gold.jpg' }],
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({
+      pages: [{
+        category: 'Gold',
+        title: 'Gold Jewellery from the CMS',
+        image: '/assets/gold.jpg',
+        featureLinkLabel: 'Discover Gold',
+        gallerySlugs: 'gold-earrings-coloured-stones, traditional-gold-bangles'
+      }],
       products
     });
   }
@@ -51,6 +57,9 @@ describe('CollectionsPage', () => {
     harness.fixture.detectChanges();
 
     expect(page.querySelector('h1')?.textContent).toContain('Gold Jewellery from the CMS');
+    expect(Array.from(page.querySelectorAll('.collection-artboard-piece'), (piece) => piece.getAttribute('href'))).toEqual([
+      '/product/gold-earrings-coloured-stones', '/product/traditional-gold-bangles'
+    ]);
     expect(page.querySelectorAll('.collection-product-card').length).toBeGreaterThan(0);
     expect(Array.from(page.querySelectorAll('.collection-product-copy > p')).every((item) => item.textContent?.trim() === 'Gold')).toBe(true);
   });
@@ -63,6 +72,7 @@ describe('CollectionsPage', () => {
     harness.fixture.detectChanges();
 
     expect(page.querySelector('.collection-artboard-features a')?.getAttribute('href')).toBe('/gold');
+    expect(page.querySelector('.collection-artboard-features a')?.textContent).toContain('Discover Gold');
     expect(page.querySelector('.collection-results')).toBeNull();
     expect(page.querySelector('.collection-category-filters')).toBeNull();
   });

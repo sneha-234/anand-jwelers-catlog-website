@@ -6,7 +6,8 @@
       "image": "/assets/site/hero/hero-slide-1.webp",
       "description": "Explore diamond, Polki and gold pieces for everyday wear and special occasions.",
       "subtitle": "Crafted for Every Story",
-      "featureTitle": ""
+      "featureTitle": "",
+      "tagline": "Beautiful Jewels at Honest Prices"
     },
     {
       "category": "Diamond",
@@ -14,7 +15,9 @@
       "image": "/assets/site/hero/hero-slide-2.webp",
       "description": "From delicate earrings to statement necklaces, find a diamond piece for the way you dress.",
       "subtitle": "Crafted for Every Story",
-      "featureTitle": "Brilliance Refined."
+      "featureTitle": "Brilliance Refined.",
+      "featureLinkLabel": "Explore Diamond jewellery",
+      "gallerySlugs": "diamond-ring-red-display, rose-gold-emerald-teardrop-earrings, diamond-necklace, statement-necklace-dark-red"
     },
     {
       "category": "Polki",
@@ -22,7 +25,9 @@
       "image": "/assets/links/visual-polki.jpg",
       "description": "Explore traditional pieces featuring uncut diamonds, pearls and coloured stones.",
       "subtitle": "Crafted for Every Story",
-      "featureTitle": "Tradition, Reimagined."
+      "featureTitle": "Tradition, Reimagined.",
+      "featureLinkLabel": "Explore Polki jewellery",
+      "gallerySlugs": "traditional-polki-necklace-pearls, traditional-gold-bangles, polki-necklace-pearls-gemstones, diamond-and-gold-earrings"
     },
     {
       "category": "Gold",
@@ -30,7 +35,9 @@
       "image": "/assets/links/3-99-gold-jewllery.jpg",
       "description": "Discover gold jewellery for everyday wear, gifting and celebrations.",
       "subtitle": "Crafted for Every Story",
-      "featureTitle": "Timeless by Nature."
+      "featureTitle": "Timeless by Nature.",
+      "featureLinkLabel": "Explore Gold jewellery",
+      "gallerySlugs": "gold-earrings-coloured-stones, antique-ranihar-necklace, traditional-gemstone-necklace, gold-bangles-display-stand, traditional-gemstone-necklace-set"
     }
   ],
   "products": [

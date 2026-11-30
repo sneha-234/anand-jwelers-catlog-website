@@ -15,12 +15,6 @@ type CollectionSort = 'featured' | 'name-asc' | 'name-desc';
 
 const COLLECTION_CATEGORIES: CollectionCategory[] = ['Diamond', 'Polki', 'Gold'];
 const PRODUCTS_PER_PAGE = 8;
-const ARTBOARD_PIECES: Record<CollectionCategory, string[]> = {
-  Diamond: ['diamond-ring-red-display', 'rose-gold-emerald-teardrop-earrings', 'diamond-necklace', 'statement-necklace-dark-red'],
-  Polki: ['traditional-polki-necklace-pearls', 'traditional-gold-bangles', 'polki-necklace-pearls-gemstones', 'diamond-and-gold-earrings'],
-  Gold: ['gold-earrings-coloured-stones', 'antique-ranihar-necklace', 'traditional-gemstone-necklace', 'gold-bangles-display-stand', 'traditional-gemstone-necklace-set']
-};
-
 function isCollectionCategory(value: unknown): value is CollectionCategory {
   return typeof value === 'string' && COLLECTION_CATEGORIES.some((category) => category === value);
 }
@@ -49,7 +43,8 @@ export class CollectionsPage implements OnInit {
     const category = this.selectedCategory();
     if (category === 'All' || this.selectedSubcategory()) return [];
     const products = this.catalogue()?.products ?? [];
-    return ARTBOARD_PIECES[category].flatMap((slug) => {
+    const selectedSlugs = this.banner()?.gallerySlugs?.split(',').map((slug) => slug.trim()).filter(Boolean) ?? [];
+    return [...new Set(selectedSlugs)].flatMap((slug) => {
       const product = products.find((item) => item.slug === slug);
       return product ? [product] : [];
     });

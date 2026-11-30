@@ -1,9 +1,10 @@
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, PLATFORM_ID, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subject, exhaustMap, startWith, timeout } from 'rxjs';
-import { loadStaticContent } from '../data/static-content';
+import { loadPublishedContent } from '../data/static-content';
 
 interface RateQuote {
   label: string;
@@ -31,6 +32,10 @@ interface HomepageResponse {
     headlineAccent: string;
     heroDescription: string;
     heroLinkLabel: string;
+    themeGold?: string;
+    themeCollections?: string;
+    themeDiamond?: string;
+    themePolki?: string;
     trustYears: string;
     trustYearsLabel: string;
     trustShowrooms: string;
@@ -111,6 +116,7 @@ export class HomePage implements OnInit {
   protected readonly silverError = signal('');
 
   private readonly http = inject(HttpClient);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   private readonly homepageRefresh = new Subject<void>();
   private readonly trustStrip = viewChild<ElementRef<HTMLElement>>('trustStrip');
@@ -158,13 +164,13 @@ export class HomePage implements OnInit {
   }
 
   ngOnInit(): void {
-    this.refreshLiveRates();
+    if (isPlatformBrowser(this.platformId)) this.refreshLiveRates();
     this.heroAutoplay = typeof window !== 'undefined' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     this.destroyRef.onDestroy(() => clearTimeout(this.heroTimer));
     this.homepageRefresh
       .pipe(
         startWith(undefined),
-        exhaustMap(() => loadStaticContent<HomepageResponse>(this.http, 'homepage')),
+        exhaustMap(() => loadPublishedContent<HomepageResponse>(this.http, 'homepage')),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((content) => {

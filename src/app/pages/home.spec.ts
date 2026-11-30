@@ -44,7 +44,7 @@ describe('HomePage', () => {
     fixture = TestBed.createComponent(HomePage);
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
-    http.expectOne('/content/homepage.json').flush(publishedHomepage);
+    http.expectOne('/api/homepage').flush(publishedHomepage);
     fixture.detectChanges();
   });
 
@@ -76,11 +76,11 @@ describe('HomePage', () => {
     }
   });
 
-  it('uses the static homepage snapshot without polling for changes', () => {
+  it('loads the published homepage once per visit', () => {
     http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
     http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
     vi.advanceTimersByTime(20000);
-    http.expectNone('/content/homepage.json');
+    http.expectNone('/api/homepage');
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(publishedHomepage.page.headline);

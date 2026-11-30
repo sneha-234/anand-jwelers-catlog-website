@@ -18,7 +18,7 @@ describe('ProductDetailPage', () => {
   it('shows product media, labelled sample specifications, certification guidance, and similar designs', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/product/diamond-necklace', ProductDetailPage);
-    TestBed.inject(HttpTestingController).expectOne('/content/catalogue.json').flush({ pages: [], products: collectionAssets });
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({ pages: [], products: collectionAssets });
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
@@ -34,7 +34,7 @@ describe('ProductDetailPage', () => {
   it('opens and closes the enlarged product image dialog', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/product/diamond-necklace', ProductDetailPage);
-    TestBed.inject(HttpTestingController).expectOne('/content/catalogue.json').flush({ pages: [], products: collectionAssets });
+    TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({ pages: [], products: collectionAssets });
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 

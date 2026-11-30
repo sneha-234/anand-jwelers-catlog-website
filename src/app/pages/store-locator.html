@@ -66,7 +66,7 @@
         Showroom
         <select name="showroom" ngModel required>
           <option value="" disabled selected>Select a showroom</option>
-          @for (showroom of showrooms; track showroom.name) {
+          @for (showroom of showrooms(); track showroom.name) {
             <option [value]="showroom.name">{{ showroom.name }}, {{ showroom.city }}</option>
           }
         </select>

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, exhaustMap, startWith } from 'rxjs';
-import { loadStaticContent } from '../data/static-content';
+import { loadPublishedContent } from '../data/static-content';
 
 interface AboutContent {
   headings: { title: string; growthTitle: string; showroomEyebrow: string; showroomTitle: string };
@@ -29,7 +29,7 @@ export class AboutPage implements OnInit {
     this.refresh
       .pipe(
         startWith(undefined),
-        exhaustMap(() => loadStaticContent<AboutContent>(this.http, 'about')),
+        exhaustMap(() => loadPublishedContent<AboutContent>(this.http, 'about')),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((content) => {

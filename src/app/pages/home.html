@@ -54,10 +54,10 @@
           <a class="home-banner-cta" routerLink="/collections">{{ page.heroLinkLabel }}</a>
         </div>
         <nav class="home-banner-themes" aria-label="Explore featured collections">
-          <a routerLink="/gold">Timeless <br />Classics</a>
-          <a routerLink="/collections">Personalised <br />Perfection</a>
-          <a routerLink="/diamond">Statement <br />Elegance</a>
-          <a routerLink="/polki">India’s <br />Finest</a>
+          <a routerLink="/gold">{{ page.themeGold || 'Timeless\nClassics' }}</a>
+          <a routerLink="/collections">{{ page.themeCollections || 'Personalised\nPerfection' }}</a>
+          <a routerLink="/diamond">{{ page.themeDiamond || 'Statement\nElegance' }}</a>
+          <a routerLink="/polki">{{ page.themePolki || 'India’s\nFinest' }}</a>
         </nav>
       </div>
     </section>

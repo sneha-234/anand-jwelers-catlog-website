@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 import { AboutPage } from './about';
 
 describe('AboutPage', () => {
-  it('renders the local About content without polling', () => {
+  it('renders the published About content without polling', () => {
     TestBed.configureTestingModule({
       imports: [AboutPage],
       providers: [provideHttpClient(), provideHttpClientTesting()]
@@ -19,7 +19,7 @@ describe('AboutPage', () => {
       milestones: [{ year: '2015', caption: 'First showroom', location: 'M.G. Road, Indore' }],
       stories: [{
         label: 'Indore - 2015', title: 'Our first showroom', body: 'Our story.',
-        image: '/assets/showroom.jpg', imageAlt: 'Showroom entrance',
+        image: '/api/banner-images/test/showroom.jpg', imageAlt: 'Showroom entrance',
         secondaryImage: '/assets/showroom-night.jpg', secondaryImageAlt: 'Showroom at night'
       }]
     };
@@ -28,17 +28,17 @@ describe('AboutPage', () => {
     const http = TestBed.inject(HttpTestingController);
     try {
       fixture.detectChanges();
-      http.expectOne('/content/about.json').flush(data);
+      http.expectOne('/api/about').flush(data);
       fixture.detectChanges();
       const page = fixture.nativeElement as HTMLElement;
       expect(page.querySelector('.about-overview h1')?.textContent).toBe('About us');
       expect(page.querySelectorAll('.about-overview-copy p').length).toBe(2);
       expect(page.querySelector('.growth-years b')?.textContent).toBe('M.G. Road, Indore');
       expect(page.querySelectorAll('#showrooms img').length).toBe(1);
-      expect(page.querySelector('#showrooms img')?.getAttribute('src')).toBe('/assets/showroom.jpg');
+      expect(page.querySelector('#showrooms img')?.getAttribute('src')).toBe(data.stories[0].image);
 
       vi.advanceTimersByTime(20000);
-      http.expectNone('/content/about.json');
+      http.expectNone('/api/about');
       http.verify();
     } finally {
       fixture.destroy();

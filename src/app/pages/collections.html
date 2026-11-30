@@ -21,12 +21,12 @@
               <p class="collection-feature-title">{{ feature.featureTitle }}</p>
             }
             <p>{{ feature.description }}</p>
-            <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">Explore {{ feature.category }} jewellery</a>
+            <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">{{ feature.featureLinkLabel || ('Explore ' + feature.category + ' jewellery') }}</a>
           </div>
           <img [src]="feature.image" alt="" />
         </section>
       }
-      <div class="collection-tagline"><p>Beautiful Jewels at Honest Prices</p></div>
+      <div class="collection-tagline"><p>{{ banner()?.tagline || 'Beautiful Jewels at Honest Prices' }}</p></div>
     </div>
   } @else if (artboardPieces().length) {
     <section class="collection-artboard-gallery" [attr.data-collection]="selectedCategory().toLowerCase()" [attr.aria-label]="selectedCategory() + ' collection highlights'">
