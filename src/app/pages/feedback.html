@@ -22,6 +22,41 @@
         </a>
       </section>
     } @else {
+      <section class="customer-reviews" aria-labelledby="customer-reviews-title">
+        <div class="customer-review-summary">
+          <h2 id="customer-reviews-title">Ratings and reviews</h2>
+          <div class="customer-review-score">
+            <div>
+              <strong>5.0</strong>
+              <span class="customer-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <span>{{ reviews.length }} reviews</span>
+            </div>
+            <ul class="customer-review-breakdown" aria-label="Rating breakdown">
+              @for (score of [5, 4, 3, 2, 1]; track score) {
+                <li>
+                  <span>{{ score }}</span>
+                  <meter min="0" [attr.max]="reviews.length" [attr.value]="score === 5 ? reviews.length : 0"
+                    [attr.aria-label]="score + '-star reviews'"></meter>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+        <div class="customer-review-slides" [attr.aria-live]="reviewsPlaying() ? 'off' : 'polite'">
+          @for (review of reviews; track review.name; let index = $index) {
+            <figure class="customer-review-card" [class.is-current]="index === activeReview()" [attr.aria-hidden]="index !== activeReview()">
+              <figcaption><strong>{{ review.name }}</strong><span>M.G. Road, Indore</span></figcaption>
+              <span class="customer-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote><p>{{ review.text }}</p></blockquote>
+            </figure>
+          }
+        </div>
+        <div class="customer-review-controls" role="group" aria-label="Review slider controls">
+          <button type="button" aria-label="Previous review" (click)="advanceReview(-1)">‹</button>
+          <span>{{ activeReview() + 1 }} / {{ reviews.length }}</span>
+          <button type="button" aria-label="Next review" (click)="advanceReview(1)">›</button>
+        </div>
+      </section>
       <section class="feedback-form-wrap" aria-labelledby="feedback-title">
         <p class="feedback-eyebrow">Your experience matters</p>
         <h1 id="feedback-title">A little feedback. A lot of value.</h1>

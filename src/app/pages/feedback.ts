@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -21,10 +21,28 @@ interface ContactContent {
   templateUrl: './feedback.html'
 })
 export class FeedbackPage implements OnInit {
+  protected readonly reviews = [
+    {
+      name: 'Mayank',
+      text: 'The sales executive was extremely polite, courteous, and very knowledgeable about the products. She treated us with great respect and made our experience truly pleasant. Her excellent customer service is the reason I am giving 5 stars. Keep up the great work'
+    },
+    { name: 'Gopal', text: 'Anand jewellers gold is very good' },
+    {
+      name: 'Shubham',
+      text: 'Had a wonderful experience at this jewellery store! They have an excellent collection of gold jewellery with beautiful designs and great quality. The staff was extremely polite, friendly, helpful, and welcoming. They made the entire shopping experience smooth and comfortable. Really impressed with their customer service and hospitality. A great place for gold jewellery shopping. Highly recommended! Excellent Staff, Great Quality & Outstanding Service! 💗'
+    },
+    { name: 'Padma', text: 'Excellent service, beautiful collection and trustworthy quality. A great place to buy gold jewellery.' },
+    {
+      name: 'Shradha ji',
+      text: 'I appreciate the person who is doing great job Ms. Varsha. She is so sweet nice, kind and well communicator. We were roaming from top floor to ground for more than 3 hrs but when she attended us after that we finished our shopping almost in 2 hrs for all jwellery items. Thank you for great service!'
+    }
+  ];
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
   private readonly sanitizer = inject(DomSanitizer);
   protected readonly feedbackOnly = inject(ActivatedRoute).snapshot.data['feedbackOnly'] === true;
+  protected readonly activeReview = signal(0);
+  protected readonly reviewsPlaying = signal(false);
   protected readonly content = signal<ContactContent | null>(null);
   protected readonly unavailable = signal(false);
   protected readonly feedbackPrepared = signal(false);
@@ -40,6 +58,21 @@ export class FeedbackPage implements OnInit {
   protected readonly mapEmbedUrl = computed(() => this.sanitizer.bypassSecurityTrustResourceUrl(
     `https://www.google.com/maps?q=${this.showroomQuery()}&output=embed`
   ));
+
+  constructor() {
+    afterNextRender(() => {
+      if (!this.feedbackOnly) return;
+      this.reviewsPlaying.set(true);
+      const timer = window.setInterval(() => {
+        this.advanceReview(1);
+      }, 6000);
+      this.destroyRef.onDestroy(() => window.clearInterval(timer));
+    });
+  }
+
+  protected advanceReview(offset: number): void {
+    this.activeReview.update((index) => (index + offset + this.reviews.length) % this.reviews.length);
+  }
 
   ngOnInit(): void {
     const content = this.feedbackOnly

@@ -6,9 +6,10 @@
       @if (heroSlides().length) {
         <div class="home-banner-media">
           @for (slide of heroSlides(); track $index; let index = $index) {
+            @let desktopImage = heroDesktopImage(slide.desktopImage);
             <picture class="home-banner-picture" [class.is-active]="index === activeHeroSlide()" [attr.aria-hidden]="index !== activeHeroSlide()">
-              <source [srcset]="slide.mobileImage" media="(max-width: 650px)" />
-              <img [src]="slide.desktopImage" [alt]="slide.alt" [attr.fetchpriority]="index === 0 ? 'high' : 'low'" />
+              <source [srcset]="desktopImage === slide.desktopImage ? slide.mobileImage : desktopImage" media="(max-width: 650px)" />
+              <img [src]="desktopImage" [alt]="slide.alt" [attr.fetchpriority]="index === 0 ? 'high' : 'low'" />
             </picture>
           }
           <div class="home-banner-overlay" aria-hidden="true"></div>
@@ -47,18 +48,19 @@
       }
       <div class="home-banner-copy">
         <div class="home-banner-title-block">
-          <h1 id="home-title">{{ page.headline }} {{ page.headlineAccent }}</h1>
+          @let heroTitle = page.headline + ' ' + page.headlineAccent;
+          <h1 id="home-title">{{ heroTitle === 'Beautiful jewels at honest prices' ? 'Beautiful Jewels at Honest Prices' : heroTitle }}</h1>
           @if (page.heroDescription) {
             <p class="home-banner-description">{{ page.heroDescription }}</p>
           }
           <!-- <a class="home-banner-cta" routerLink="/collections">{{ page.heroLinkLabel }}</a> -->
         </div>
-        <nav class="home-banner-themes" aria-label="Explore featured collections">
-          <a routerLink="/gold">{{ page.themeGold || 'Timeless\nClassics' }}</a>
-          <a routerLink="/collections">{{ page.themeCollections || 'Personalised\nPerfection' }}</a>
-          <a routerLink="/diamond">{{ page.themeDiamond || 'Statement\nElegance' }}</a>
-          <a routerLink="/polki">{{ page.themePolki || 'India’s\nFinest' }}</a>
-        </nav>
+        <div class="home-banner-themes">
+          <span>{{ page.themeGold || 'Timeless\nClassics' }}</span>
+          <span>{{ page.themeCollections || 'Personalised\nPerfection' }}</span>
+          <span>{{ page.themeDiamond || 'Statement\nElegance' }}</span>
+          <span>{{ page.themePolki || 'India’s\nFinest' }}</span>
+        </div>
       </div>
     </section>
 
@@ -83,7 +85,7 @@
       <section class="featured-collection" aria-labelledby="featured-collection-title">
         <header class="featured-collection-heading">
           <div>
-            <h2 id="featured-collection-title">{{ page.featuredHeading }}</h2>
+            <h2 id="featured-collection-title">{{ page.featuredHeading === 'Where Beauty meets with Style' ? 'Where\nBeauty\nmeets\u00a0with\nStyle' : page.featuredHeading }}</h2>
           </div>
         </header>
         <div class="featured-product-grid">

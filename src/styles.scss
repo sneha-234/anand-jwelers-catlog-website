@@ -121,7 +121,7 @@ img {
 .site-shell:has(aj-home-page .home-banner) > .site-header {
   position: absolute;
   inset: 0 0 auto;
-  background: rgb(55 21 16 / 54%);
+  background: rgb(63 30 21 / 61%);
 }
 
 .brand {
@@ -1695,23 +1695,6 @@ h2 em {
   margin-bottom: 30px;
 }
 
-.home-banner-themes a {
-  border-bottom: 1px solid rgba(241, 213, 159, 0.66);
-  padding: 0 0 6px;
-  color: #fffaf0;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  transition:
-    color 0.16s ease,
-    border-color 0.16s ease;
-}
-
-.home-banner-themes a:hover,
-.home-banner-themes a:focus-visible {
-  border-color: #fff;
-  color: #f1d59f;
-}
-
 .home-banner-cta {
   display: inline-flex;
   min-height: 46px;
@@ -1843,7 +1826,7 @@ h2 em {
 
 .home-stats {
   display: flex;
-  min-height: 158px;
+  min-height: clamp(122px, 11.7vw, 168px);
   align-items: center;
   justify-content: center;
   padding: 28px 24px;
@@ -1879,19 +1862,16 @@ h2 em {
 }
 
 .home-stats strong {
-  font-family:
-    Anand Montserrat,
-    Arial,
-    sans-serif;
-  font-size: clamp(48px, 5vw, 68px);
+  font-family: 'Anand NewYork', 'Anand Baskerville', Georgia, serif;
+  font-size: clamp(48px, 5.75vw, 80px);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   line-height: 1;
 }
 
 .home-stats span {
-  color: var(--maroon);
-  font-size: 13px;
+  color: #59030e;
+  font-size: clamp(12px, 1.2vw, 16px);
 }
 
 .featured-collection {
@@ -2105,7 +2085,8 @@ h2 em {
 .home-showroom-banner-copy h2 {
   margin: 0;
   color: inherit;
-  font-size: clamp(18px, 2.75vw, 45px);
+  font-family: 'Anand Montserrat', Arial, sans-serif;
+  font-size: clamp(18px, 2.9vw, 43px);
   font-weight: 400;
   line-height: 1.2;
   text-transform: uppercase;
@@ -2115,7 +2096,7 @@ h2 em {
   display: block;
   border: 1px solid currentColor;
   padding: 0.52em 0.72em;
-  background: rgb(28 0 0 / 22%);
+  background: rgb(28 0 0 / 12%);
   transition: background 160ms ease, color 160ms ease;
 }
 
@@ -2501,7 +2482,7 @@ h2 em {
 
 .home-quote {
   display: grid;
-  min-height: 150px;
+  min-height: clamp(150px, 14.8vw, 200px);
   align-content: center;
   justify-items: center;
   padding: 24px;
@@ -2513,16 +2494,19 @@ h2 em {
 .home-quote p {
   margin: 0;
   white-space: pre-line;
-  font-size: clamp(14px, 1.7vw, 20px);
-  line-height: 1.5;
+  font-size: clamp(13px, 2vw, 27px);
+  line-height: 1.18;
+  letter-spacing: 0.015em;
 }
 
 .home-quote > h2 {
-  margin: 8px 0 0;
+  margin: clamp(8px, 1.25vw, 17px) 0 0;
   color: inherit;
-  font-size: clamp(15px, 1.7vw, 22px);
+  font-family: 'Anand Baskerville', Georgia, serif;
+  font-size: clamp(15px, 2.3vw, 31px);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  line-height: 1.15;
+  letter-spacing: 0.21em;
 }
 
 .insights-page {
@@ -3614,10 +3598,6 @@ aj-policy-page .insight-article-body {
     margin-bottom: 24px;
   }
 
-  .home-banner-themes a {
-    font-size: 9px;
-  }
-
   .home-banner-controls {
     right: 20px;
     bottom: 26px;
@@ -4454,7 +4434,7 @@ aj-policy-page .insight-article-body {
 .footer-tagline {
   margin: 0;
   color: rgb(255 248 235 / 84%);
-  font-size: 12px;
+  font-size: clamp(16px, 1.5vw, 20px);
 }
 
 .site-footer :is(.footer-main-links, .footer-legal-links) {
@@ -5739,7 +5719,7 @@ aj-policy-page .insight-article-body {
 }
 
 .art-home .home-banner {
-  min-height: clamp(510px, 64vw, 820px);
+  min-height: clamp(510px, 67vw, 920px);
 }
 
 .home-banner-media {
@@ -5750,9 +5730,21 @@ aj-policy-page .insight-article-body {
   transform: none;
 }
 
+.art-home .home-banner-picture img[src$='/hero-slide-1-artwork.webp'] {
+  object-position: center top;
+}
+
+@media (width <= 650px) {
+  .art-home .home-banner-media:has(.home-banner-picture.is-active img[src$='/hero-slide-1-artwork.webp']) {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 1687 / 1130;
+  }
+}
+
 .art-home .home-banner-overlay {
-  background: linear-gradient(0deg, rgb(31 9 10 / 48%), transparent 42%),
-    linear-gradient(90deg, rgb(31 9 10 / 14%), transparent 38%, rgb(31 9 10 / 14%));
+  background: linear-gradient(0deg, rgb(39 17 8 / 36%), transparent 46%),
+    linear-gradient(90deg, rgb(39 17 8 / 15%), transparent 42%, rgb(39 17 8 / 12%));
 }
 
 .art-home .home-banner-copy {
@@ -5763,35 +5755,31 @@ aj-policy-page .insight-article-body {
   justify-content: end;
   align-self: stretch;
   margin: 0;
-  padding: 0 clamp(22px, 9vw, 136px) clamp(60px, 8vw, 106px);
+  padding: 0 clamp(22px, 9vw, 136px) clamp(65px, 9.1vw, 128px);
 }
 
 .art-home .home-banner-themes {
   position: absolute;
   top: 42%;
-  right: clamp(22px, 7vw, 104px);
+  right: clamp(22px, 5vw, 76px);
   left: clamp(22px, 9vw, 136px);
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr auto;
-  gap: 12px;
+  grid-template-columns: minmax(0, 20.75fr) minmax(0, 53.5fr) minmax(0, 25.75fr) auto;
+  gap: 0;
   margin: 0;
 }
 
-.art-home .home-banner-themes a {
+.art-home .home-banner-themes span {
   justify-self: start;
   white-space: pre-line;
   border: 0;
   padding: 0;
-  font-family: 'Anand Baskerville', Georgia, serif;
-  font-size: clamp(19px, 2.8vw, 39px);
+  color: #fff5e7;
+  font-family: 'Anand NewYork', 'Anand Baskerville', Georgia, serif;
+  font-size: clamp(18px, 2.55vw, 38px);
   letter-spacing: 0;
   line-height: 1;
   text-shadow: 0 1px 6px #321314;
-}
-
-.art-home .home-banner-themes a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .home-banner-title-block {
@@ -5799,7 +5787,9 @@ aj-policy-page .insight-article-body {
 }
 
 .art-home .home-banner h1 {
-  font-size: clamp(34px, 4.6vw, 73px);
+  color: #fff8ef;
+  font-family: 'Anand Garamond', Georgia, serif;
+  font-size: clamp(34px, 4.55vw, 65px);
   font-weight: 400;
   line-height: 1.03;
 }
@@ -5822,8 +5812,8 @@ aj-policy-page .insight-article-body {
   align-items: center;
   gap: clamp(16px, 3vw, 48px);
   padding: clamp(30px, 5vw, 74px) clamp(20px, 7vw, 100px);
-  background: #e6d9d1;
-  color: #32211b;
+  background: #e2d7ce;
+  color: #281710;
 }
 
 .art-home .featured-collection-heading {
@@ -5834,10 +5824,11 @@ aj-policy-page .insight-article-body {
 }
 
 .art-home .featured-collection-heading h2 {
-  max-width: 11ch;
   color: inherit;
-  font-size: clamp(31px, 4.5vw, 64px);
+  font-family: 'Anand NewYork', 'Anand Baskerville', Georgia, serif;
+  font-size: clamp(30px, 4.15vw, 58px);
   font-weight: 400;
+  white-space: pre-line;
 }
 
 .art-home .featured-product-grid {
@@ -5879,7 +5870,8 @@ aj-policy-page .insight-article-body {
 }
 
 .art-home .home-quote {
-  background: #fffbd6;
+  background: #fffad6;
+  color: #681a22;
 }
 
 .art-about .about-overview {
@@ -5887,7 +5879,7 @@ aj-policy-page .insight-article-body {
 }
 
 .art-about .about-overview-copy {
-  font-size: clamp(11px, .92vw, 14px);
+  font-size: clamp(12px, 1.03vw, 16px);
   line-height: 1.5;
 }
 
@@ -5959,7 +5951,7 @@ aj-policy-page .insight-article-body {
 
 .art-about .journey-cards p {
   grid-area: body;
-  font-size: clamp(10px, .94vw, 14px);
+  font-size: clamp(13px, calc(1.05vw + 1px), 16px);
   line-height: 1.37;
 }
 
@@ -5992,7 +5984,7 @@ aj-policy-page .insight-article-body {
   }
 
   .art-about .journey-cards p {
-    font-size: clamp(8.5px, .89vw, 11px);
+    font-size: clamp(11px, calc(.99vw + 1px), 14px);
     line-height: 1.38;
   }
 
@@ -6444,6 +6436,148 @@ aj-policy-page .insight-article-body {
   margin-bottom: 28px;
 }
 
+.customer-reviews {
+  max-width: 1040px;
+  margin: 0 auto clamp(28px, 5vw, 52px);
+  padding: clamp(12px, 2.5vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(115deg, #e4dcd4, #f6f2ee);
+}
+
+.customer-review-summary,
+.customer-review-card {
+  border: 1px solid #ded2c7;
+  border-radius: 16px;
+  background: #fffdf9;
+}
+
+.customer-review-summary {
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.customer-review-summary h2 {
+  margin: 0 0 18px;
+  color: #59030e;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.customer-review-score {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 4vw, 48px);
+}
+
+.customer-review-score > div,
+.customer-review-card figcaption {
+  display: grid;
+  gap: 4px;
+}
+
+.customer-review-score strong {
+  color: #59030e;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.customer-review-stars {
+  color: #8a611c;
+  letter-spacing: .08em;
+}
+
+.customer-review-breakdown {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.customer-review-breakdown li {
+  display: grid;
+  grid-template-columns: 1ch minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.customer-review-breakdown meter {
+  width: 100%;
+  height: 12px;
+}
+
+.customer-review-breakdown meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 9px;
+  background: #eae4dd;
+}
+
+.customer-review-breakdown meter::-webkit-meter-optimum-value {
+  border-radius: 9px;
+  background: #59030e;
+}
+
+.customer-review-slides {
+  display: grid;
+  margin-top: 14px;
+}
+
+.customer-review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #59030e;
+  font-size: 13px;
+}
+
+.customer-review-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #b99a95;
+  border-radius: 8px;
+  padding: 4px 12px;
+  background: #fffdf9;
+  color: inherit;
+  cursor: pointer;
+}
+
+.customer-review-controls button:focus-visible {
+  outline: 2px solid #59030e;
+  outline-offset: 2px;
+}
+
+.customer-review-card {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(15px, 2vw, 22px);
+  visibility: hidden;
+}
+
+.customer-review-card.is-current { visibility: visible; }
+
+.customer-review-card figcaption {
+  margin-bottom: 10px;
+  color: #59030e;
+}
+
+.customer-review-card figcaption span {
+  color: #675750;
+  font-size: 12px;
+}
+
+.customer-review-card blockquote {
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.customer-review-card p { margin: 0; }
+
 .feedback-only .feedback-form-wrap {
   max-width: 680px;
   margin-bottom: 0;
@@ -6594,6 +6728,7 @@ aj-policy-page .insight-article-body {
 
   .art-home .featured-collection-heading h2 {
     max-width: none;
+    white-space: normal;
   }
 }
 
@@ -6666,7 +6801,7 @@ aj-policy-page .insight-article-body {
     border-top: 1px solid rgb(255 250 240 / 22%);
   }
 
-  .art-home .home-banner-themes a {
+  .art-home .home-banner-themes span {
     display: grid;
     white-space: normal;
     min-height: 44px;
@@ -6689,7 +6824,7 @@ aj-policy-page .insight-article-body {
 
 @media (width <= 650px) {
   .art-about .about-overview-copy {
-    font-size: 13px;
+    font-size: 14px;
   }
   .art-home .home-banner-picture img[src$='/hero-slide-2.webp'] {
     object-position: right center;
@@ -6784,7 +6919,7 @@ aj-policy-page .insight-article-body {
     padding-block: 20px 15px;
   }
 
-  .art-home .home-banner-themes a {
+  .art-home .home-banner-themes span {
     font-size: 14px;
     line-height: 1.15;
   }

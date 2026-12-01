@@ -101,6 +101,14 @@ const TRUST_COUNT_DURATION_MS = 1300;
   templateUrl: './home.html'
 })
 export class HomePage implements OnInit {
+  protected heroDesktopImage(source: string): string {
+    if (source === '/assets/site/hero/hero-slide-1.webp' ||
+        source === '/api/banner-images/49ea4b3456e510e830b0e35c659763d4971f7044c190805cc296e2d0d40bafd9/hero-slide-1.webp') {
+      return '/assets/site/hero/hero-slide-1-artwork.webp';
+    }
+    return source;
+  }
+
   protected readonly defaultInsightQuote = "Jewellery is a celebration of life's most meaningful moments.\nOur purpose is to make them brighter, with honesty, care and trust.";
   protected readonly homepage = signal<HomepageResponse | null>(null);
   protected readonly homepageError = signal(false);
