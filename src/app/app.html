@@ -17,7 +17,7 @@
     <nav class="main-nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
       <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
-      <div class="collection-menu" routerLinkActive="active">
+      <div class="collection-menu" routerLinkActive="active" #collectionNavigation="routerLinkActive">
         <a routerLink="/collections" (click)="collectionToggle.open = false; closeMenu()">Collection</a>
         <details #collectionToggle class="collection-menu-disclosure" (keydown.escape)="closeCollectionMenu(collectionToggle)">
           <summary class="collection-menu-toggle" aria-label="Collection categories">
@@ -63,10 +63,10 @@
       <div class="footer-content">
         <div class="footer-navigation">
           <nav class="footer-main-links" aria-label="Quick links">
-            <a routerLink="/">Home</a>
-            <a routerLink="/about">About Us</a>
-            <a routerLink="/collections">Collection</a>
-            <a routerLink="/contact">Contact Us</a>
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
+            <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About Us</a>
+            <a routerLink="/collections" [class.active]="collectionNavigation.isActive" routerLinkActive ariaCurrentWhenActive="page">Collection</a>
+            <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">Contact Us</a>
           </nav>
         </div>
 
@@ -90,7 +90,7 @@
         </div>
 
         <nav class="footer-legal-links" aria-label="Policies and feedback">
-          <a routerLink="/feedback.html">Customer Feedback</a>
+          <a routerLink="/feedback.html" routerLinkActive="active" ariaCurrentWhenActive="page">Customer Feedback</a>
           <a href="https://www.anandjewels.com/terms-and-conditions.html">Terms &amp; Conditions</a>
           <a href="https://www.anandjewels.com/privacy-policy.html">Privacy Policy</a>
           <a href="https://www.anandjewels.com/refund-policy.html">Refund Policy</a>

@@ -105,7 +105,9 @@
         </p>
       }
     }
+  } @else if (unavailable()) {
+    <p class="contact-form-note" role="status">Contact details temporarily unavailable.</p>
   } @else {
-    <p class="contact-form-note" role="status">{{ unavailable() ? 'Contact details temporarily unavailable.' : 'Loading contact details…' }}</p>
+    <aj-content-loader label="Loading contact details…" />
   }
 </div>

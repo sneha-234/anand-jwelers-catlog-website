@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -16,7 +17,7 @@ interface ContactContent {
 
 @Component({
   selector: 'aj-feedback-page',
-  imports: [RouterLink],
+  imports: [ContentLoader, RouterLink],
   templateUrl: './feedback.html'
 })
 export class FeedbackPage implements OnInit {

@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -8,7 +9,7 @@ import { Showroom, SHOWROOMS, SHOWROOM_EMAIL, SHOWROOM_HOURS, SHOWROOM_PHONE, SH
 
 @Component({
   selector: 'aj-store-locator-page',
-  imports: [FormsModule, RouterLink],
+  imports: [ContentLoader, FormsModule, RouterLink],
   templateUrl: './store-locator.html'
 })
 export class StoreLocatorPage {
@@ -19,15 +20,16 @@ export class StoreLocatorPage {
   protected readonly showrooms = toSignal(inject(HttpClient).get<readonly Showroom[]>('/api/showrooms').pipe(
     timeout(4000),
     catchError(() => of(SHOWROOMS))
-  ), { initialValue: [] });
+  ), { initialValue: null });
   private readonly queryParams = toSignal(inject(ActivatedRoute).queryParamMap);
   protected readonly selectedCity = computed(() => {
     const city = this.queryParams()?.get('city')?.trim().toLowerCase();
-    return this.showrooms().find((showroom) => showroom.city.toLowerCase() === city)?.city;
+    return this.showrooms()?.find((showroom) => showroom.city.toLowerCase() === city)?.city;
   });
   protected readonly visibleShowrooms = computed(() => {
     const city = this.selectedCity();
-    return city ? this.showrooms().filter((showroom) => showroom.city === city) : this.showrooms();
+    const showrooms = this.showrooms() ?? [];
+    return city ? showrooms.filter((showroom) => showroom.city === city) : showrooms;
   });
   protected requestPrepared = false;
 

@@ -68,14 +68,14 @@
       <div><strong>{{ trustCount(page.trustTeam) }}</strong><span>{{ page.trustTeamLabel }}</span></div>
     </section>
   } @else {
-    <div class="home-content-status" role="status">
-      @if (homepageError()) {
+    @if (homepageError()) {
+      <div class="home-content-status" role="status">
         <p>Homepage content is temporarily unavailable.</p>
         <button type="button" (click)="loadHomepage()">Try again</button>
-      } @else {
-        <p>Loading Anand Jewels…</p>
-      }
-    </div>
+      </div>
+    } @else {
+      <aj-content-loader />
+    }
   }
   @if (content) {
     @let page = content.page;

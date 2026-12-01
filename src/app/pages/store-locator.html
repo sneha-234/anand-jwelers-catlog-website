@@ -8,6 +8,10 @@
     }
   </header>
 
+  @if (showrooms() === null) {
+    <aj-content-loader label="Loading showrooms…" />
+  }
+
   <section class="store-locator-grid" [attr.aria-label]="selectedCity() ? 'Showrooms in ' + selectedCity() : 'All showrooms'">
     @for (showroom of visibleShowrooms(); track showroom.name) {
       <article class="store-locator-card">

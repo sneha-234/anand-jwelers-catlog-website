@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -21,7 +22,7 @@ function isCollectionCategory(value: unknown): value is CollectionCategory {
 
 @Component({
   selector: 'aj-collections-page',
-  imports: [RouterLink],
+  imports: [ContentLoader, RouterLink],
   templateUrl: './collections.html'
 })
 export class CollectionsPage implements OnInit {

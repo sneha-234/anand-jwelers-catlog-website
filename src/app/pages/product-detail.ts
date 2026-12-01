@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -13,7 +14,7 @@ const sampleSpecifications: Record<CollectionCategory, Required<ProductSpecifica
 
 @Component({
   selector: 'aj-product-detail-page',
-  imports: [RouterLink],
+  imports: [ContentLoader, RouterLink],
   templateUrl: './product-detail.html'
 })
 export class ProductDetailPage implements OnInit {

@@ -39,14 +39,12 @@
         }
       </div>
     </section>
-  } @else {
+  } @else if (unavailable()) {
     <section class="about-overview" role="status">
-      @if (unavailable()) {
-        <p>About page content is temporarily unavailable.</p>
-        <button type="button" (click)="retry()">Try again</button>
-      } @else {
-        <p>Loading About Anand Jewels…</p>
-      }
+      <p>About page content is temporarily unavailable.</p>
+      <button type="button" (click)="retry()">Try again</button>
     </section>
+  } @else {
+    <aj-content-loader label="Loading our story…" />
   }
 </div>

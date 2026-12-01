@@ -13,7 +13,13 @@
     </header>
   }
 
-  @if (selectedCategory() === 'All' && collectionFeatures().length) {
+  @if (!catalogue()) {
+    @if (unavailable()) {
+      <p class="collection-empty-state" role="status">Catalogue temporarily unavailable.</p>
+    } @else {
+      <aj-content-loader label="Loading jewellery…" />
+    }
+  } @else if (selectedCategory() === 'All' && collectionFeatures().length) {
     <div class="collection-artboard-features" aria-label="Explore the collections">
       @for (feature of collectionFeatures(); track feature.category) {
         <section class="collection-artboard-feature" [attr.data-collection]="feature.category.toLowerCase()">
@@ -50,7 +56,7 @@
     <h1 class="collection-showcase-title">Diamond</h1>
   }
 
-  @if (showProductGrid && selectedCategory() !== 'All') {
+  @if (showProductGrid && selectedCategory() !== 'All' && catalogue()) {
     <section class="collection-results" aria-label="Jewellery products">
       <div class="collection-results-toolbar">
         <p aria-live="polite">{{ filteredAssets().length }} {{ filteredAssets().length === 1 ? 'style' : 'styles' }}</p>
@@ -77,11 +83,7 @@
         </div>
       </div>
 
-      @if (!catalogue()) {
-        <p class="collection-empty-state" role="status">
-          {{ unavailable() ? 'Catalogue temporarily unavailable.' : 'Loading jewellery…' }}
-        </p>
-      } @else if (visibleAssets().length > 0) {
+      @if (visibleAssets().length > 0) {
         <div class="collection-product-grid">
           @for (asset of visibleAssets(); track asset.slug; let index = $index) {
             <article class="collection-product-card">

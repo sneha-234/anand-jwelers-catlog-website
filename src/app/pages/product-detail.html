@@ -120,10 +120,12 @@
       }
     </dialog>
   </div>
-} @else if (loading()) {
+} @else if (unavailable()) {
   <section class="product-not-found" role="status">
-    <p>{{ unavailable() ? 'Product details temporarily unavailable.' : 'Loading product details…' }}</p>
+    <p>Product details temporarily unavailable.</p>
   </section>
+} @else if (loading()) {
+  <aj-content-loader label="Loading product details…" />
 } @else {
   <section class="product-not-found">
     <p class="eyebrow">ANAND JEWELS</p>

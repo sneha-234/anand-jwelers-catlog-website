@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, ElementRef, OnInit, PLATFORM_ID, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -96,7 +97,7 @@ const TRUST_COUNT_DURATION_MS = 1300;
 
 @Component({
   selector: 'aj-home-page',
-  imports: [RouterLink],
+  imports: [ContentLoader, RouterLink],
   templateUrl: './home.html'
 })
 export class HomePage implements OnInit {

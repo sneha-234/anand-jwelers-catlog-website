@@ -148,6 +148,64 @@ img {
   filter: url('#brand-logo-transparency') brightness(0) invert(1);
 }
 
+aj-content-loader {
+  display: block;
+  min-height: clamp(190px, 26vw, 320px);
+}
+
+.content-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 15px;
+  padding: 24px;
+  background: rgb(255 248 235 / 56%);
+  backdrop-filter: blur(7px);
+  color: #59030e;
+  font-size: 13px;
+  text-align: center;
+  animation: content-loader-appear 180ms ease 250ms both;
+}
+
+.content-loader-mark {
+  position: relative;
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  border-radius: 50%;
+  background: #59030e;
+}
+
+.content-loader-mark::after {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(231 198 140 / 32%);
+  border-top-color: #e7c68c;
+  border-radius: 50%;
+  animation: content-loader-spin 1.25s linear infinite;
+  content: '';
+}
+
+@keyframes content-loader-appear {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes content-loader-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-loader,
+  .content-loader-mark::after {
+    animation: none;
+  }
+}
+
 .brand-emblem {
   display: grid;
   width: 35px;
@@ -4416,6 +4474,12 @@ aj-policy-page .insight-article-body {
 .site-footer .footer-main-links a {
   letter-spacing: 0.07em;
   text-transform: uppercase;
+}
+
+.site-footer :is(.footer-main-links, .footer-legal-links) a.active {
+  color: #f3d28d;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .site-footer .footer-legal-links { padding-top: 2px; }

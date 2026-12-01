@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, exhaustMap, startWith } from 'rxjs';
@@ -26,6 +27,7 @@ const transparentShowroomImages = new Map([
 
 @Component({
   selector: 'aj-about-page',
+  imports: [ContentLoader],
   templateUrl: './about.html'
 })
 export class AboutPage implements OnInit {
