@@ -12,7 +12,7 @@ const publishedHomepage = {
     trustYears: '15+', trustYearsLabel: 'Years of Trust',
     trustShowrooms: '5', trustShowroomsLabel: 'Showrooms',
     trustTeam: '400+', trustTeamLabel: 'Team',
-    featuredHeading: 'Selected pieces', featuredLinkLabel: 'View all jewellery',
+    featuredHeading: 'Selected pieces',
     showroomHeading: 'Visit Anand Jewels', showroomImage: '/assets/showroom.jpg',
     showroomImageAlt: 'Showroom', showroomLinkLabel: 'Find a showroom',
     insightHeading: 'The Anand Insights', insightQuote: 'A line from the CMS.\nA second line.', insightLinkLabel: 'Read the guide'
@@ -86,7 +86,7 @@ describe('HomePage', () => {
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(publishedHomepage.page.headline);
   });
 
-  it('shows live rates directly below the trust figures', () => {
+  it('shows live rates as the last homepage section', () => {
     http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({
       gold_rates: {
         '18K': { selling_rate: 9461 },
@@ -110,7 +110,7 @@ describe('HomePage', () => {
     expect(strip.textContent).toContain('Showrooms');
     expect(strip.textContent).toContain('400+');
     expect(strip.querySelector('a')?.getAttribute('href')).toBe('/store-locator');
-    const rates = strip.nextElementSibling;
+    const rates = fixture.nativeElement.querySelector('.art-home')?.lastElementChild;
     expect(rates?.classList.contains('home-live-rates')).toBe(true);
     expect(Array.from(rates?.querySelectorAll('dd') ?? [], (rate) => rate.textContent)).toEqual([
       '₹94,610', '₹1,15,550', '₹1,26,133', '₹1,250', '₹1,445', '₹1,546'
@@ -141,8 +141,10 @@ describe('HomePage', () => {
     expect(fixture.nativeElement.querySelector('.home-spacer')).toBeNull();
     expect(fixture.nativeElement.querySelector('.home-showroom-banner a')?.getAttribute('href')).toBe('/store-locator');
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Jewellery from the CMS');
-    expect(fixture.nativeElement.querySelector('.home-quote a')?.getAttribute('href')).toBe('/insights/choosing-jewellery-with-confidence');
-    expect(fixture.nativeElement.querySelector('.home-quote p')?.textContent).toBe(publishedHomepage.page.insightQuote);
+    const quote = fixture.nativeElement.querySelector('.home-quote') as HTMLElement;
+    expect(quote.querySelector('p')?.textContent).toContain('A line from the CMS.');
+    expect(quote.querySelector('h2')?.textContent).toBe('The Anand Insights');
+    expect(quote.querySelector('a')).toBeNull();
     (fixture.nativeElement.querySelector('.featured-product-card button') as HTMLButtonElement).click();
     fixture.detectChanges();
 

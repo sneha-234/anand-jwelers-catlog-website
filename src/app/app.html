@@ -17,7 +17,20 @@
     <nav class="main-nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
       <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
-      <a routerLink="/collections" routerLinkActive="active" (click)="closeMenu()">Collection</a>
+      <details #headerCollection class="collection-menu" routerLinkActive="active"
+        (keydown.escape)="closeCollectionMenu(headerCollection)">
+        <summary>
+          Collection
+          <svg class="collection-menu-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <div class="collection-menu-links">
+          @for (link of collectionLinks; track link.route) {
+            <a [routerLink]="link.route" (click)="headerCollection.open = false; closeMenu()">{{ link.label }}</a>
+          }
+        </div>
+      </details>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact Us</a>
     </nav>
 
@@ -44,109 +57,52 @@
         <a class="footer-brand" routerLink="/" aria-label="Anand Jewels home">
           <img [src]="brandLogoSource" alt="Anand Jewels" />
         </a>
-        <p class="footer-tagline">Beautiful Jewels at Honest Prices</p>
-        <nav class="footer-social" aria-label="Follow Anand Jewels">
-          <a href="https://facebook.com/anandjewelsindore" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.3-1.3 1.4-1.3h1.5V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v1.8H8v2.8h2.3v7h3.2Z"></path></svg>
-          </a>
-          <a href="https://instagram.com/anandjewels" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle class="footer-social-dot" cx="17.5" cy="6.8" r="1"></circle>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/company/anand-jewels/" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.5 10h3v10h-3V10Zm5.1 0h2.9v1.4h.1c.4-.8 1.4-1.7 2.9-1.7 3.1 0 3.7 2 3.7 4.6V20h-3v-5.1c0-1.2 0-2.8-1.8-2.8s-2 1.3-2 2.7V20h-3V10Z"></path></svg>
-          </a>
-        </nav>
       </section>
 
-      <nav class="footer-column" aria-label="Quick links">
-        <h2>
-          <span class="footer-heading-label">Quick links</span>
-          <button type="button" class="footer-section-toggle" aria-controls="footer-quick-links"
-            [attr.aria-expanded]="openFooterSection() === 'quick-links'"
-            (click)="toggleFooterSection('quick-links')">
-            Quick links
-            <span aria-hidden="true">{{ openFooterSection() === 'quick-links' ? '-' : '+' }}</span>
-          </button>
-        </h2>
-        <div id="footer-quick-links" class="footer-section-links" [class.is-open]="openFooterSection() === 'quick-links'">
-          <a routerLink="/">Home</a>
-          <a routerLink="/about">About Us</a>
-          <a routerLink="/collections">Collection</a>
-          <a routerLink="/contact">Contact Us</a>
+      <div class="footer-content">
+        <div class="footer-navigation">
+          <nav class="footer-main-links" aria-label="Quick links">
+            <a routerLink="/">Home</a>
+            <a routerLink="/about">About Us</a>
+            <a routerLink="/collections">Collection</a>
+            <a routerLink="/contact">Contact Us</a>
+          </nav>
+          <div class="footer-app-links" role="group" aria-label="Download the Anand Jewels app">
+            <a href="https://play.google.com/store/apps/details?id=com.syscraft.anandjewels&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get the app on Google Play" title="Google Play">
+              <img src="/assets/site/google-play-icon.png" alt="" width="18" height="18" />
+            </a>
+            <a href="https://apps.apple.com/in/app/anand-jewels/id6753678535" target="_blank" rel="noopener noreferrer" aria-label="Get the app on the App Store" title="App Store">
+              <img src="/assets/site/app-store-icon.png" alt="" width="18" height="18" />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-details">
+          <nav class="footer-social" aria-label="Follow Anand Jewels">
+            <a href="https://facebook.com/anandjewelsindore" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.3-1.3 1.4-1.3h1.5V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v1.8H8v2.8h2.3v7h3.2Z"></path></svg>
+            </a>
+            <a href="https://instagram.com/anandjewels" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle class="footer-social-dot" cx="17.5" cy="6.8" r="1"></circle>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/anand-jewels/" target="_blank" rel="noopener noreferrer" aria-label="Anand Jewels on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.5 10h3v10h-3V10Zm5.1 0h2.9v1.4h.1c.4-.8 1.4-1.7 2.9-1.7 3.1 0 3.7 2 3.7 4.6V20h-3v-5.1c0-1.2 0-2.8-1.8-2.8s-2 1.3-2 2.7V20h-3V10Z"></path></svg>
+            </a>
+          </nav>
+          <p class="footer-tagline">Beautiful Jewels at Honest Prices</p>
+        </div>
+
+        <nav class="footer-legal-links" aria-label="Policies and feedback">
           <a routerLink="/feedback.html">Customer Feedback</a>
-          <a routerLink="/insights">The Anand Insights</a>
-        </div>
-      </nav>
-
-      <nav class="footer-column" aria-label="Jewellery collections">
-        <h2>
-          <span class="footer-heading-label">Collections</span>
-          <button type="button" class="footer-section-toggle" aria-controls="footer-collections"
-            [attr.aria-expanded]="openFooterSection() === 'collections'"
-            (click)="toggleFooterSection('collections')">
-            Collections
-            <span aria-hidden="true">{{ openFooterSection() === 'collections' ? '-' : '+' }}</span>
-          </button>
-        </h2>
-        <div id="footer-collections" class="footer-section-links" [class.is-open]="openFooterSection() === 'collections'">
-          <a routerLink="/diamond">Diamond</a>
-          <a routerLink="/polki">Polki</a>
-          <a routerLink="/gold">Gold</a>
-        </div>
-      </nav>
-
-      <section class="footer-column footer-showrooms">
-        <h2>
-          <span class="footer-heading-label">Our showrooms</span>
-          <button type="button" class="footer-section-toggle" aria-controls="footer-our-showrooms"
-            [attr.aria-expanded]="openFooterSection() === 'our-showrooms'"
-            (click)="toggleFooterSection('our-showrooms')">
-            Our showrooms
-            <span aria-hidden="true">{{ openFooterSection() === 'our-showrooms' ? '-' : '+' }}</span>
-          </button>
-        </h2>
-        <div id="footer-our-showrooms" class="footer-section-links" [class.is-open]="openFooterSection() === 'our-showrooms'">
-          <ul>
-            @for (city of showroomCities; track city) {
-              <li>
-                <a routerLink="/store-locator" [queryParams]="{ city: city.toLowerCase() }">{{ city }}</a>
-              </li>
-            }
-          </ul>
-        </div>
-      </section>
-
-      <nav class="footer-column" aria-label="Policies">
-        <h2>
-          <span class="footer-heading-label">Policies</span>
-          <button type="button" class="footer-section-toggle" aria-controls="footer-policies"
-            [attr.aria-expanded]="openFooterSection() === 'policies'"
-            (click)="toggleFooterSection('policies')">
-            Policies
-            <span aria-hidden="true">{{ openFooterSection() === 'policies' ? '-' : '+' }}</span>
-          </button>
-        </h2>
-        <div id="footer-policies" class="footer-section-links" [class.is-open]="openFooterSection() === 'policies'">
-          <a routerLink="/privacy-policy.html">Privacy Policy</a>
-          <a routerLink="/terms-and-conditions.html">Terms &amp; Conditions</a>
-          <a routerLink="/refund-policy.html">Refund Policy</a>
-          <a routerLink="/cancellation-policy.html">Cancellation Policy</a>
-        </div>
-      </nav>
-
-      <div id="footer-app-title" class="footer-app-stores" role="group" aria-label="Download the Anand Jewels app">
-        <a class="footer-app-qr" href="https://www.anandjewels.com/download.html">
-          <img src="/assets/site/app-download-qr.png" alt="" width="128" height="128" loading="lazy" />
-          <span>Scan to download</span>
-        </a>
-        <div class="footer-app-links">
-          <a class="footer-google-play" href="https://play.google.com/store/apps/details?id=com.syscraft.anandjewels&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get the app on Google Play" title="Google Play"></a>
-          <a class="footer-apple-store" href="https://apps.apple.com/in/app/anand-jewels/id6753678535" target="_blank" rel="noopener noreferrer" aria-label="Get the app on the App Store" title="App Store"></a>
-        </div>
+          <a href="https://www.anandjewels.com/terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="https://www.anandjewels.com/privacy-policy.html">Privacy Policy</a>
+          <a href="https://www.anandjewels.com/refund-policy.html">Refund Policy</a>
+          <a href="https://www.anandjewels.com/cancellation-policy.html">Cancellation Policy</a>
+        </nav>
       </div>
     </div>
     <div class="footer-bottom">

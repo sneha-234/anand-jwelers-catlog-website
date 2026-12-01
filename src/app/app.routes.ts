@@ -3,7 +3,7 @@ import { AboutPage } from './pages/about';
 import { CollectionsPage } from './pages/collections';
 import { FeedbackPage } from './pages/feedback';
 import { HomePage } from './pages/home';
-import { InsightsPage } from './pages/insights';
+// import { InsightsPage } from './pages/insights';
 import { policyRoutes } from './pages/policy';
 import { ProductDetailPage } from './pages/product-detail';
 import { StoreLocatorPage } from './pages/store-locator';
@@ -19,8 +19,8 @@ export const routes: Routes = [
   { path: 'contact', component: FeedbackPage, title: 'Contact Us | Anand Jewels' },
   { path: 'feedback.html', component: FeedbackPage, title: 'Customer Feedback | Anand Jewels', data: { feedbackOnly: true } },
   { path: 'store-locator', component: StoreLocatorPage, title: 'Showrooms | Anand Jewels' },
-  { path: 'insights', component: InsightsPage, title: 'The Anand Insights | Anand Jewels' },
-  { path: 'insights/:slug', component: InsightsPage, title: 'The Anand Insights | Anand Jewels' },
+  // { path: 'insights', component: InsightsPage, title: 'The Anand Insights | Anand Jewels' },
+  // { path: 'insights/:slug', component: InsightsPage, title: 'The Anand Insights | Anand Jewels' },
   {
     path: 'diamond',
     component: CollectionsPage,

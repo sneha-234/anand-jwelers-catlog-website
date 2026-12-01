@@ -11,7 +11,7 @@
     "trustTeam": "400+",
     "trustTeamLabel": "Team",
     "featuredHeading": "Where Beauty meets with Style",
-    "featuredSlugs": "diamond-necklace, polki-necklace-pearls-gemstones, gold-earrings-coloured-stones",
+    "featuredSlugs": "diamond-necklace-red-display, diamond-jewellery-set, diamond-necklace-floral-details",
     "featuredLinkLabel": "View all jewellery",
     "showroomHeading": "Visit our showroom",
     "showroomText": "Explore the collections in person at our showrooms in Indore, Bhopal and Raipur.",
@@ -45,37 +45,25 @@
   ],
   "featured": [
     {
-      "alt": "Diamond necklace",
-      "slug": "diamond-necklace",
+      "slug": "diamond-necklace-red-display",
       "category": "Diamond",
       "subcategory": "Necklaces",
-      "image": "/assets/links/diamond-naclace.jpg",
-      "metal": "Daimond",
-      "purity": "22k",
-      "grossWeight": "12.40 g",
-      "netWeight": "12.10 g",
-      "stoneDetails": "Diamonds, 1.50 ct total(sample)",
-      "hallmarkCertificateInfo": ""
+      "image": "/assets/links/rakhi-post-corusal-4.jpg",
+      "alt": "Diamond necklace on a red display"
     },
     {
-      "alt": "Polki necklace with pearls and gemstones",
-      "slug": "polki-necklace-pearls-gemstones",
-      "category": "Polki",
+      "slug": "diamond-jewellery-set",
+      "category": "Diamond",
+      "subcategory": "Jewellery Sets",
+      "image": "/assets/links/rakhi-post-corusal-3.jpg",
+      "alt": "Diamond jewellery set on a red display"
+    },
+    {
+      "slug": "diamond-necklace-floral-details",
+      "category": "Diamond",
       "subcategory": "Necklaces",
-      "image": "/assets/links/visual-polki.jpg",
-      "metal": "Polki",
-      "purity": "24K",
-      "grossWeight": "36.80 g",
-      "netWeight": "29.40 g",
-      "stoneDetails": "Uncut  pearls",
-      "hallmarkCertificateInfo": ""
-    },
-    {
-      "slug": "gold-earrings-coloured-stones",
-      "category": "Gold",
-      "subcategory": "Earrings",
-      "image": "/assets/links/dd85b724-3fcb-4d23-ae03-a4c7bf715522.jpg",
-      "alt": "Gold earrings with coloured stones"
+      "image": "/assets/links/rakhi-post-corusal-2.jpg",
+      "alt": "Diamond necklace with floral details"
     }
   ],
   "insight": {

@@ -2,10 +2,10 @@
   <header class="collection-listing-heading">
     <div class="collection-heading-copy">
       <h1>{{ heading() }}</h1>
-      @if (banner()?.subtitle; as subtitle) {
+      @if (headingBanner()?.subtitle; as subtitle) {
         <h2>{{ subtitle }}</h2>
       }
-      @if (banner()?.description; as description) {
+      @if (headingBanner()?.description; as description) {
         <p>{{ description }}</p>
       }
     </div>
@@ -36,23 +36,13 @@
           <img [src]="piece.image" alt="" [attr.loading]="$first ? 'eager' : 'lazy'" />
         </a>
       }
+      @if (selectedCategory() === 'Diamond' && artboardPieces().length >= 4) {
+        <p class="diamond-gallery-tagline">{{ headingBanner()?.tagline || 'Beautiful Jewels at Honest Prices' }}</p>
+      }
     </section>
   }
 
-  @if (selectedCategory() !== 'All') {
-    <nav class="collection-category-filters" aria-label="Filter by collection">
-      <a
-        [routerLink]="categoryRoute('All')"
-      >All jewellery</a>
-      @for (category of categories; track category) {
-        <a
-          [routerLink]="categoryRoute(category)"
-          [class.is-active]="selectedCategory() === category"
-          [attr.aria-current]="selectedCategory() === category ? 'page' : null"
-        >{{ category }}</a>
-      }
-    </nav>
-
+  @if (showProductGrid && selectedCategory() !== 'All') {
     <section class="collection-results" aria-label="Jewellery products">
       <div class="collection-results-toolbar">
         <p aria-live="polite">{{ filteredAssets().length }} {{ filteredAssets().length === 1 ? 'style' : 'styles' }}</p>
@@ -94,15 +84,6 @@
               >
                 <img [src]="asset.image" alt="" [attr.loading]="index === 0 ? 'eager' : 'lazy'" decoding="async" />
               </a>
-              <div class="collection-product-copy">
-                <p>{{ asset.category }}</p>
-                <h2><a [routerLink]="productRoute(asset.slug)">{{ asset.alt }}</a></h2>
-                @if (asset.subcategory) {
-                  <a class="collection-product-subcategory" [routerLink]="subcategoryRoute(asset.category, asset.subcategory)">
-                    {{ asset.subcategory }}
-                  </a>
-                }
-              </div>
             </article>
           }
         </div>

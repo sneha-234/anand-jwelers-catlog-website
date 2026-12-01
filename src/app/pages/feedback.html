@@ -21,47 +21,43 @@
           <span>{{ contact.details.emailNote }}</span>
         </a>
       </section>
-    }
-
-    <section class="feedback-form-wrap" aria-labelledby="feedback-title">
-      @if (feedbackOnly) {
+    } @else {
+      <section class="feedback-form-wrap" aria-labelledby="feedback-title">
         <p class="feedback-eyebrow">Your experience matters</p>
         <h1 id="feedback-title">A little feedback. A lot of value.</h1>
         <p class="feedback-intro">Thank you for visiting Anand Jewels. Tell us about your showroom experience so we can make your next visit even more special.</p>
-      } @else {
-        <h2 id="feedback-title">Feedback Form</h2>
-      }
-      <form (submit)="prepareFeedback($event)">
-        <label>Name <input name="name" autocomplete="name" maxlength="100" /></label>
-        <label>Mobile number <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
-        <fieldset class="feedback-rating">
-          <legend>How would you rate your showroom experience? *</legend>
-          <div class="feedback-stars">
-            @for (score of [1, 2, 3, 4, 5]; track score) {
-              <label>
-                <input type="radio" name="rating" [value]="score" [attr.aria-label]="score + (score === 1 ? ' star' : ' stars')" required (change)="rating.set(score)" />
-                <span [class.is-filled]="score <= rating()" aria-hidden="true">★</span>
-              </label>
-            }
+        <form (submit)="prepareFeedback($event)">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" /></label>
+          <label>Mobile number <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
+          <fieldset class="feedback-rating">
+            <legend>How would you rate your showroom experience? *</legend>
+            <div class="feedback-stars">
+              @for (score of [1, 2, 3, 4, 5]; track score) {
+                <label>
+                  <input type="radio" name="rating" [value]="score" [attr.aria-label]="score + (score === 1 ? ' star' : ' stars')" required (change)="rating.set(score)" />
+                  <span [class.is-filled]="score <= rating()" aria-hidden="true">★</span>
+                </label>
+              }
+            </div>
+            <div class="feedback-rating-scale"><span>Needs improvement</span><span>Exceptional</span></div>
+          </fieldset>
+          <label>
+            Share your feedback *
+            <textarea name="message" rows="4" required aria-describedby="feedback-word-limit"
+              placeholder="What did you love about your visit? What could we do better?"
+              (input)="updateFeedbackWords($event)"></textarea>
+          </label>
+          <div class="feedback-word-limit" id="feedback-word-limit">
+            <span>A few words are enough. Maximum 500 words.</span>
+            <span [class.feedback-over-limit]="feedbackWords() > 500">{{ feedbackWords() }} / 500 words</span>
           </div>
-          <div class="feedback-rating-scale"><span>Needs improvement</span><span>Exceptional</span></div>
-        </fieldset>
-        <label>
-          Share your feedback *
-          <textarea name="message" rows="4" required aria-describedby="feedback-word-limit"
-            placeholder="What did you love about your visit? What could we do better?"
-            (input)="updateFeedbackWords($event)"></textarea>
-        </label>
-        <div class="feedback-word-limit" id="feedback-word-limit">
-          <span>A few words are enough. Maximum 500 words.</span>
-          <span [class.feedback-over-limit]="feedbackWords() > 500">{{ feedbackWords() }} / 500 words</span>
-        </div>
-        <button class="feedback-submit" type="submit">Submit feedback</button>
-      </form>
-      @if (feedbackPrepared()) {
-        <p class="feedback-status" role="status">Review and send the draft in your email app.</p>
-      }
-    </section>
+          <button class="feedback-submit" type="submit">Submit feedback</button>
+        </form>
+        @if (feedbackPrepared()) {
+          <p class="feedback-status" role="status">Review and send the draft in your email app.</p>
+        }
+      </section>
+    }
 
     @if (!feedbackOnly) {
       <section class="contact-departments" aria-labelledby="contact-departments-title">

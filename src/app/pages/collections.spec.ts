@@ -25,6 +25,11 @@ describe('CollectionsPage', () => {
   function sendCatalogue(products = collectionAssets) {
     TestBed.inject(HttpTestingController).expectOne('/api/catalogue').flush({
       pages: [{
+        category: 'All',
+        title: 'Our Collection',
+        subtitle: 'Crafted for Every Story',
+        description: 'From timeless traditions to contemporary expressions'
+      }, {
         category: 'Gold',
         title: 'Gold Jewellery from the CMS',
         image: '/assets/gold.jpg',
@@ -45,8 +50,6 @@ describe('CollectionsPage', () => {
     expect(page.querySelector('h1')?.textContent).toContain('Diamond Necklaces');
     expect(page.querySelectorAll('.collection-product-card').length).toBe(4);
     expect((page.querySelector('#collection-subcategory') as HTMLSelectElement).value).toBe('necklaces');
-    expect(Array.from(page.querySelectorAll('.collection-product-copy > p')).every((item) => item.textContent?.trim() === 'Diamond')).toBe(true);
-    expect(page.querySelector('.collection-category-filters [aria-current="page"]')?.textContent?.trim()).toBe('Diamond');
   });
 
   it('uses the collection listing for existing category URLs', async () => {
@@ -56,12 +59,13 @@ describe('CollectionsPage', () => {
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
-    expect(page.querySelector('h1')?.textContent).toContain('Gold Jewellery from the CMS');
+    expect(page.querySelector('h1')?.textContent).toBe('Our Collection');
+    expect(page.querySelector('.collection-heading-copy h2')?.textContent).toBe('Crafted for Every Story');
     expect(Array.from(page.querySelectorAll('.collection-artboard-piece'), (piece) => piece.getAttribute('href'))).toEqual([
       '/product/gold-earrings-coloured-stones', '/product/traditional-gold-bangles'
     ]);
-    expect(page.querySelectorAll('.collection-product-card').length).toBeGreaterThan(0);
-    expect(Array.from(page.querySelectorAll('.collection-product-copy > p')).every((item) => item.textContent?.trim() === 'Gold')).toBe(true);
+    expect(page.querySelector('.collection-results')).toBeNull();
+    expect(page.querySelector('.collection-category-filters')).toBeNull();
   });
 
   it('shows collection showcases without the product grid or filters on the main page', async () => {
@@ -79,20 +83,19 @@ describe('CollectionsPage', () => {
 
   it('sorts a category and paginates through its available products', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/diamond', CollectionsPage);
+    await harness.navigateByUrl('/collections/diamond', CollectionsPage);
     sendCatalogue([...collectionAssets, { ...collectionAssets[0], slug: 'extra-diamond-piece', alt: 'Extra diamond piece' }]);
     const page = harness.routeNativeElement as HTMLElement;
     harness.fixture.detectChanges();
 
     expect(page.querySelectorAll('.collection-product-card').length).toBe(8);
     expect(page.textContent).toContain('Page 1 of 2');
-    expect(page.querySelector('.collection-product-subcategory')?.getAttribute('href')).toBe('/collections/diamond/necklaces');
 
     const sort = page.querySelector('#collection-sort') as HTMLSelectElement;
     sort.value = 'name-asc';
     sort.dispatchEvent(new Event('change'));
     harness.fixture.detectChanges();
-    expect(page.querySelector('.collection-product-copy h2')?.textContent).toBe('Diamond and gold earrings on a red display');
+    expect(page.querySelector('.collection-product-image-link')?.getAttribute('aria-label')).toBe('View product: Diamond and gold earrings on a red display');
 
     const next = Array.from(page.querySelectorAll<HTMLButtonElement>('.collection-pagination button'))
       .find((button) => button.textContent?.trim() === 'Next');

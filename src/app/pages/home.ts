@@ -43,7 +43,6 @@ interface HomepageResponse {
     trustTeam: string;
     trustTeamLabel: string;
     featuredHeading: string;
-    featuredLinkLabel: string;
     showroomHeading: string;
     showroomText: string;
     showroomImage: string;
@@ -101,6 +100,7 @@ const TRUST_COUNT_DURATION_MS = 1300;
   templateUrl: './home.html'
 })
 export class HomePage implements OnInit {
+  protected readonly defaultInsightQuote = "Jewellery is a celebration of life's most meaningful moments.\nOur purpose is to make them brighter, with honesty, care and trust.";
   protected readonly homepage = signal<HomepageResponse | null>(null);
   protected readonly homepageError = signal(false);
   protected readonly heroSlides = computed(() => this.homepage()?.banners ?? []);

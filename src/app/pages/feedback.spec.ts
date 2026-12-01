@@ -39,7 +39,7 @@ describe('FeedbackPage contact page', () => {
     vi.useRealTimers();
   });
 
-  it('shows contact details, a showroom map, department contacts and the feedback draft form', () => {
+  it('shows contact details, a showroom map and department contacts', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelector('h1')?.textContent).toContain('Contact Us');
@@ -48,9 +48,7 @@ describe('FeedbackPage contact page', () => {
     expect(page.querySelectorAll('.contact-department-card').length).toBe(3);
     expect(page.querySelectorAll('.contact-department-card[href^="mailto:info@anandjewels.com"]').length).toBe(3);
     expect(page.querySelector('.contact-map iframe')?.getAttribute('title')).toContain('M.G. Road');
-    expect(page.querySelector('.feedback-form-wrap form textarea[name="message"]')).toBeTruthy();
-    expect(page.querySelector('#feedback-title')?.textContent).toBe('Feedback Form');
-    expect(page.querySelector('.feedback-submit')?.textContent).toBe('Submit feedback');
+    expect(page.querySelector('.feedback-form-wrap')).toBeNull();
     expect(page.textContent).toContain('online enquiry form is not set up yet');
   });
 

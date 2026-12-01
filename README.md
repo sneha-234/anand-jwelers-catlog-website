@@ -21,7 +21,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200/`. The Angular development server renders pages on each request and proxies API calls to port 3000. Start the CMS on port 4300 to use its published content.
+Open `http://localhost:4200/`. Angular proxies storefront API calls to the local Node server on port 3000, which fetches published content from the live CMS configured in `cms-public.json`. To use a local CMS instead, set `CMS_API_ORIGIN=http://127.0.0.1:4300` in `.env` and restart the development server.
 
 ## Production deployment
 

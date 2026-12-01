@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { SHOWROOM_CITIES } from './data/showrooms';
 
 @Component({
   selector: 'aj-root',
@@ -10,12 +9,17 @@ import { SHOWROOM_CITIES } from './data/showrooms';
 })
 export class App {
   protected readonly brandLogoSource = '/assets/site/anandlogo.jpg';
-  protected readonly showroomCities = SHOWROOM_CITIES;
   protected readonly menuOpen = signal(false);
-  protected readonly openFooterSection = signal<string | null>(null);
+  protected readonly collectionLinks = [
+    { label: 'Gold', route: '/gold' },
+    { label: 'Diamond', route: '/diamond' },
+    { label: 'Polki', route: '/polki' }
+  ];
 
-  protected toggleFooterSection(section: string): void {
-    this.openFooterSection.update(current => current === section ? null : section);
+  protected closeCollectionMenu(menu: HTMLDetailsElement): void {
+    if (!menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
   }
 
   protected closeMenu(): void {

@@ -77,6 +77,64 @@
       }
     </div>
   }
+  @if (content) {
+    @let page = content.page;
+    @if (content.featured.length) {
+      <section class="featured-collection" aria-labelledby="featured-collection-title">
+        <header class="featured-collection-heading">
+          <div>
+            <h2 id="featured-collection-title">{{ page.featuredHeading }}</h2>
+          </div>
+        </header>
+        <div class="featured-product-grid">
+          @for (product of content.featured; track product.slug) {
+            <article class="featured-product-card" [attr.data-product]="product.slug">
+              <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
+              <div class="featured-product-caption">
+                <p>{{ product.category }} collection</p>
+                <h3><a [routerLink]="['/product', product.slug]">{{ product.alt }}</a></h3>
+                <button type="button" (click)="openQuickView(product)">Quick view</button>
+              </div>
+            </article>
+          }
+        </div>
+        <dialog
+          #quickViewDialog
+          class="product-quick-view"
+          aria-labelledby="quick-view-title"
+          (click)="closeQuickViewOnBackdrop($event)"
+          (close)="selectedProduct.set(null)"
+        >
+          @if (selectedProduct(); as product) {
+            <div class="product-quick-view-content">
+              <img [src]="product.image" [alt]="product.alt" />
+              <div class="product-quick-view-copy">
+                <button class="product-quick-view-close" type="button" aria-label="Close quick view" (click)="closeQuickView()">×</button>
+                <p class="eyebrow">{{ product.category }}</p>
+                <h2 id="quick-view-title">{{ product.alt }}</h2>
+                @if (product.subcategory) {
+                  <p>{{ product.subcategory }}</p>
+                }
+                <a [routerLink]="['/product', product.slug]" (click)="closeQuickView()">View product details</a>
+              </div>
+            </div>
+          }
+        </dialog>
+      </section>
+    }
+
+    <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
+      <img [src]="page.showroomImage" [alt]="page.showroomImageAlt" loading="lazy" decoding="async" />
+      <div class="home-showroom-banner-copy">
+        <h2 id="home-showroom-title"><a routerLink="/store-locator">{{ page.showroomHeading }}</a></h2>
+      </div>
+    </section>
+
+    <section class="home-quote" aria-labelledby="home-quote-title">
+      <p>{{ page.insightQuote || defaultInsightQuote }}</p>
+      <h2 id="home-quote-title">{{ page.insightHeading || 'The Anand Insights' }}</h2>
+    </section>
+  }
   <section class="home-live-rates" aria-labelledby="home-live-rates-title">
     <div class="home-live-rates-heading">
       <h2 id="home-live-rates-title">Live Gold &amp; Silver Rates</h2>
@@ -118,70 +176,4 @@
       }
     </div>
   </section>
-  @if (content) {
-    @let page = content.page;
-    @if (content.featured.length) {
-      <section class="featured-collection" aria-labelledby="featured-collection-title">
-        <header class="featured-collection-heading">
-          <div>
-            <h2 id="featured-collection-title">{{ page.featuredHeading }}</h2>
-          </div>
-          <a routerLink="/collections">{{ page.featuredLinkLabel }}</a>
-        </header>
-        <div class="featured-product-grid">
-          @for (product of content.featured; track product.slug) {
-            <article class="featured-product-card">
-              <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
-              <div class="featured-product-caption">
-                <p>{{ product.category }} collection</p>
-                <h3><a [routerLink]="['/product', product.slug]">{{ product.alt }}</a></h3>
-                <button type="button" (click)="openQuickView(product)">Quick view</button>
-              </div>
-            </article>
-          }
-        </div>
-        <dialog
-          #quickViewDialog
-          class="product-quick-view"
-          aria-labelledby="quick-view-title"
-          (click)="closeQuickViewOnBackdrop($event)"
-          (close)="selectedProduct.set(null)"
-        >
-          @if (selectedProduct(); as product) {
-            <div class="product-quick-view-content">
-              <img [src]="product.image" [alt]="product.alt" />
-              <div class="product-quick-view-copy">
-                <button class="product-quick-view-close" type="button" aria-label="Close quick view" (click)="closeQuickView()">×</button>
-                <p class="eyebrow">{{ product.category }}</p>
-                <h2 id="quick-view-title">{{ product.alt }}</h2>
-                @if (product.subcategory) {
-                  <p>{{ product.subcategory }}</p>
-                }
-                <a [routerLink]="['/product', product.slug]" (click)="closeQuickView()">View product details</a>
-              </div>
-            </div>
-          }
-        </dialog>
-      </section>
-    }
-
-    <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
-      <img [src]="page.showroomImage" [alt]="page.showroomImageAlt" loading="lazy" decoding="async" />
-      <div class="home-showroom-banner-overlay" aria-hidden="true"></div>
-      <div class="home-showroom-banner-copy">
-        @if (page.showroomText) {
-          <p class="eyebrow">{{ page.showroomText }}</p>
-        }
-        <h2 id="home-showroom-title">{{ page.showroomHeading }}</h2>
-        <a routerLink="/store-locator">{{ page.showroomLinkLabel }} <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    @if (content.insight; as insight) {
-      <section class="home-quote" [attr.aria-label]="page.insightHeading">
-        <p>{{ page.insightQuote || insight.summary || insight.title }}</p>
-        <a [routerLink]="['/insights', insight.slug]">{{ page.insightLinkLabel }} <span aria-hidden="true">→</span></a>
-      </section>
-    }
-  }
 </div>

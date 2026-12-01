@@ -26,28 +26,27 @@ describe('App', () => {
     expect(compiled.querySelector('.site-header [aria-label="Shopping and account"]')).toBeNull();
   });
 
-  it('should render the expanded footer with accessible links and all showrooms', () => {
+  it('renders footer navigation, official policies, and app download links', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const footer = fixture.nativeElement.querySelector('.site-footer') as HTMLElement;
 
-    expect(footer.querySelectorAll('.footer-column[aria-label="Quick links"] a').length).toBe(6);
-    expect(footer.querySelector('.footer-column[aria-label="Quick links"] a[href="/store-locator"]')).toBeNull();
-    expect(footer.querySelector('.footer-column[aria-label="Quick links"] a[href="/feedback.html"]')?.textContent).toBe('Customer Feedback');
-    expect(footer.querySelectorAll('.footer-column[aria-label="Jewellery collections"] a').length).toBe(3);
-    const showroomLinks = Array.from(footer.querySelectorAll('.footer-showrooms a'));
-    expect(showroomLinks.map((link) => link.textContent?.trim())).toEqual(['Indore', 'Bhopal', 'Raipur']);
-    expect(showroomLinks.map((link) => link.getAttribute('href'))).toEqual([
-      '/store-locator?city=indore', '/store-locator?city=bhopal', '/store-locator?city=raipur'
+    expect(footer.querySelectorAll('.footer-main-links > a').length).toBe(4);
+    expect(footer.querySelector('.footer-main-links > a[href="/collections"]')?.textContent).toBe('Collection');
+    expect(footer.querySelector('.collection-menu')).toBeNull();
+    expect(footer.querySelector('a[href="/insights"]')).toBeNull();
+    expect(footer.querySelector('.footer-legal-links a[href="/feedback.html"]')?.textContent).toBe('Customer Feedback');
+    expect(Array.from(footer.querySelectorAll('.footer-legal-links a[href^="https://"]'), (link) => link.getAttribute('href'))).toEqual([
+      'https://www.anandjewels.com/terms-and-conditions.html',
+      'https://www.anandjewels.com/privacy-policy.html',
+      'https://www.anandjewels.com/refund-policy.html',
+      'https://www.anandjewels.com/cancellation-policy.html'
     ]);
     expect(footer.querySelectorAll('.footer-social a[aria-label]').length).toBe(3);
-    expect(footer.querySelector('.footer-app-stores a[href^="https://play.google.com/"]')).toBeTruthy();
-    expect(footer.querySelector('.footer-app-stores a[href="https://apps.apple.com/in/app/anand-jewels/id6753678535"]')).toBeTruthy();
-    expect(footer.querySelector('.footer-app-qr img')?.getAttribute('src')).toBe('/assets/site/app-download-qr.png');
-    expect(footer.querySelector('.footer-app-qr')?.closest('details')).toBeNull();
+    expect(footer.querySelector('.footer-app-links a[href^="https://play.google.com/"]')).toBeTruthy();
+    expect(footer.querySelector('.footer-app-links a[href="https://apps.apple.com/in/app/anand-jewels/id6753678535"]')).toBeTruthy();
+    expect(footer.querySelector('.footer-app-qr')).toBeNull();
     expect(footer.querySelector('[aria-label="Shopping and account"]')).toBeNull();
-    expect(footer.querySelectorAll('.footer-column[aria-label="Policies"] a').length).toBe(4);
-    expect(footer.querySelector('.footer-grid > .footer-app-stores')).toBeTruthy();
     expect(footer.textContent).not.toContain('Stay in the know');
     expect(footer.textContent).toContain('Beautiful Jewels at Honest Prices');
     expect(footer.textContent).toContain('All rights reserved.');

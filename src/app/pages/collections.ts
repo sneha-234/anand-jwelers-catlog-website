@@ -25,12 +25,14 @@ function isCollectionCategory(value: unknown): value is CollectionCategory {
   templateUrl: './collections.html'
 })
 export class CollectionsPage implements OnInit {
-  protected readonly categories = COLLECTION_CATEGORIES;
   protected readonly catalogue = signal<PublishedCatalogue | null>(null);
   protected readonly unavailable = signal(false);
   protected readonly selectedCategory = signal<CategoryFilter>('All');
   protected readonly banner = computed(() =>
     this.catalogue()?.pages.find((page) => page.category === this.selectedCategory())
+  );
+  protected readonly headingBanner = computed(() =>
+    this.showProductGrid ? this.banner() : this.catalogue()?.pages.find((page) => page.category === 'All')
   );
   protected readonly collectionFeatures = computed(() => {
     const pages = this.catalogue()?.pages ?? [];
@@ -92,10 +94,11 @@ export class CollectionsPage implements OnInit {
     if (subcategory) {
       return category === 'All' ? subcategory : `${category} ${subcategory}`;
     }
-    return this.banner()?.title ?? (category === 'All' ? 'Our Collection' : `${category} Jewellery`);
+    return this.headingBanner()?.title ?? (this.showProductGrid && category !== 'All' ? `${category} Jewellery` : 'Our Collection');
   });
 
   private readonly route = inject(ActivatedRoute);
+  protected readonly showProductGrid = this.route.snapshot.paramMap.has('category');
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly http = inject(HttpClient);
@@ -130,11 +133,6 @@ export class CollectionsPage implements OnInit {
 
   protected categoryRoute(category: CategoryFilter): string {
     return category === 'All' ? '/collections' : `/${category.toLowerCase()}`;
-  }
-
-  protected subcategoryRoute(category: CollectionCategory, subcategory: CollectionSubcategory): string[] {
-    const slug = collectionSubcategories.find((item) => item.label === subcategory)?.slug ?? '';
-    return ['/collections', category.toLowerCase(), slug];
   }
 
   protected productRoute(slug: string): string[] {
