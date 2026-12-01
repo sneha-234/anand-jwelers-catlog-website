@@ -1,15 +1,17 @@
-<div class="collection-listing-page">
-  <header class="collection-listing-heading">
-    <div class="collection-heading-copy">
-      <h1>{{ heading() }}</h1>
-      @if (headingBanner()?.subtitle; as subtitle) {
-        <h2>{{ subtitle }}</h2>
-      }
-      @if (headingBanner()?.description; as description) {
-        <p>{{ description }}</p>
-      }
-    </div>
-  </header>
+<div class="collection-listing-page" [class.collection-showcase-page]="!showProductGrid && selectedCategory() !== 'All'">
+  @if (showProductGrid || selectedCategory() !== 'Diamond') {
+    <header class="collection-listing-heading">
+      <div class="collection-heading-copy">
+        <h1>{{ heading() }}</h1>
+        @if (headingBanner()?.subtitle; as subtitle) {
+          <h2>{{ subtitle }}</h2>
+        }
+        @if (headingBanner()?.description; as description) {
+          <p>{{ description }}</p>
+        }
+      </div>
+    </header>
+  }
 
   @if (selectedCategory() === 'All' && collectionFeatures().length) {
     <div class="collection-artboard-features" aria-label="Explore the collections">
@@ -18,7 +20,7 @@
           <div class="collection-feature-copy">
             <h2>{{ feature.category }}</h2>
             @if (feature.featureTitle) {
-              <p class="collection-feature-title">{{ feature.featureTitle }}</p>
+              <p class="collection-feature-title">{{ feature.featureTitle === 'Tradition, Reimagined.' ? 'Tradition,\nReimagined.' : feature.featureTitle }}</p>
             }
             <p>{{ feature.description }}</p>
             <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">{{ feature.featureLinkLabel || ('Explore ' + feature.category + ' jewellery') }}</a>
@@ -30,16 +32,22 @@
     </div>
   } @else if (artboardPieces().length) {
     <section class="collection-artboard-gallery" [attr.data-collection]="selectedCategory().toLowerCase()" [attr.aria-label]="selectedCategory() + ' collection highlights'">
-      <h2>{{ selectedCategory() }}</h2>
+      @if (!showProductGrid && selectedCategory() === 'Diamond') {
+        <h1>Diamond</h1>
+      } @else {
+        <h2>{{ selectedCategory() }}</h2>
+      }
       @for (piece of artboardPieces(); track piece.slug) {
         <a class="collection-artboard-piece" [routerLink]="productRoute(piece.slug)" [attr.aria-label]="piece.alt">
           <img [src]="piece.image" alt="" [attr.loading]="$first ? 'eager' : 'lazy'" />
         </a>
       }
       @if (selectedCategory() === 'Diamond' && artboardPieces().length >= 4) {
-        <p class="diamond-gallery-tagline">{{ headingBanner()?.tagline || 'Beautiful Jewels at Honest Prices' }}</p>
+        <p class="diamond-gallery-tagline">{{ (headingBanner()?.tagline || 'Beautiful Jewels at Honest Prices').replace('Jewels at Honest', 'Jewels\nat Honest') }}</p>
       }
     </section>
+  } @else if (!showProductGrid && selectedCategory() === 'Diamond') {
+    <h1 class="collection-showcase-title">Diamond</h1>
   }
 
   @if (showProductGrid && selectedCategory() !== 'All') {

@@ -11,6 +11,19 @@ interface AboutContent {
   stories: { label: string; title: string; image: string; imageAlt: string; body: string }[];
 }
 
+const journeyTitleBreaks = new Map([
+  ['Where the Anand Jewels Story Began', 'Where the Anand Jewels\nStory Began'],
+  ['Taking the Anand Experience Forward', 'Taking the Anand\nExperience Forward'],
+  ['A New Chapter in a Growing Legacy', 'A New Chapter in a\nGrowing Legacy'],
+  ['A Modern Expression of Fine Jewellery', 'A Modern Expression\nof Fine Jewellery']
+]);
+
+const transparentShowroomImages = new Map([
+  ['indore-building', '5f8fd431c8907c81af7f587d076b6a772d3015c93a5cfc589c0e64ecd05bbb26'],
+  ['raipur-building', 'e04ef2f57ddc28189e5ac3dd518f16a21d5b6f8fcc578647f1dce15ebaf7706e'],
+  ['bhopal-flagship-building', 'be1f5d58f6a400170a7502ade12e5ccc0b27ec82caae0fa0beb23eeb4db99a05']
+]);
+
 @Component({
   selector: 'aj-about-page',
   templateUrl: './about.html'
@@ -41,5 +54,18 @@ export class AboutPage implements OnInit {
   protected retry(): void {
     this.unavailable.set(false);
     this.refresh.next();
+  }
+
+  protected journeyTitle(title: string): string {
+    return journeyTitleBreaks.get(title) ?? title;
+  }
+
+  protected journeyImage(image: string): string {
+    for (const [name, hash] of transparentShowroomImages) {
+      if (image === `/assets/links/${name}.jpg` || image === `/api/banner-images/${hash}/${name}.jpg`) {
+        return `/assets/links/${name}.webp`;
+      }
+    }
+    return image;
   }
 }

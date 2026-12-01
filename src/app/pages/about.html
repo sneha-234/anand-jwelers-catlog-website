@@ -29,10 +29,10 @@
       <div class="journey-cards">
         @for (story of about.stories; track $index) {
           <article>
-            <img [src]="story.image" [alt]="story.imageAlt" />
+            <img [src]="journeyImage(story.image)" [alt]="story.imageAlt" />
             <header class="journey-story-heading">
               <span>{{ story.label }}</span>
-              <h3>{{ story.title }}</h3>
+              <h3>{{ journeyTitle(story.title) }}</h3>
             </header>
             <p>{{ story.body }}</p>
           </article>
