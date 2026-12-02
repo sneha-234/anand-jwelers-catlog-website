@@ -39,7 +39,13 @@ export class CollectionsPage implements OnInit {
     const pages = this.catalogue()?.pages ?? [];
     return COLLECTION_CATEGORIES.flatMap((category) => {
       const page = pages.find((item) => item.category === category);
-      return page ? [{ ...page, category }] : [];
+      if (!page) return [];
+      const image = category === 'Diamond' &&
+        (page.image === '/assets/site/hero/hero-slide-2.webp' ||
+          page.image === '/api/banner-images/d679ad8efafe9ff89f78f63ebf4b2df78ce577e9f454699df1fabb3fa8a36633/hero-slide-2.webp')
+        ? '/assets/links/diamond-image-copy.jpg'
+        : page.image;
+      return [{ ...page, category, image }];
     });
   });
   protected readonly artboardPieces = computed(() => {
@@ -47,7 +53,10 @@ export class CollectionsPage implements OnInit {
     if (category === 'All' || this.selectedSubcategory()) return [];
     const products = this.catalogue()?.products ?? [];
     const selectedSlugs = this.banner()?.gallerySlugs?.split(',').map((slug) => slug.trim()).filter(Boolean) ?? [];
-    return [...new Set(selectedSlugs)].flatMap((slug) => {
+    const gallerySlugs = category === 'Polki' && products.some((item) => item.slug === 'traditional-necklace-red-fabric')
+      ? selectedSlugs.map((slug) => slug === 'polki-necklace-pearls-gemstones' ? 'traditional-necklace-red-fabric' : slug)
+      : selectedSlugs;
+    return [...new Set(gallerySlugs)].flatMap((slug) => {
       const product = products.find((item) => item.slug === slug);
       return product ? [product] : [];
     });
@@ -138,6 +147,10 @@ export class CollectionsPage implements OnInit {
 
   protected productRoute(slug: string): string[] {
     return ['/product', slug];
+  }
+
+  protected diamondFeatureParagraphs(description: string): string[] {
+    return description.split(/\r?\n\s*(?=From understated everyday pieces)/);
   }
 
   protected onSubcategoryChange(event: Event): void {

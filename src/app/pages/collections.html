@@ -28,7 +28,13 @@
             @if (feature.featureTitle) {
               <p class="collection-feature-title">{{ feature.featureTitle === 'Tradition, Reimagined.' ? 'Tradition,\nReimagined.' : feature.featureTitle }}</p>
             }
-            <p>{{ feature.description }}</p>
+            @if (feature.category === 'Diamond') {
+              @for (paragraph of diamondFeatureParagraphs(feature.description); track $index) {
+                <p>{{ paragraph }}</p>
+              }
+            } @else {
+              <p>{{ feature.description }}</p>
+            }
             <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">{{ feature.featureLinkLabel || ('Explore ' + feature.category + ' jewellery') }}</a>
           </div>
           <img [src]="feature.image" alt="" />

@@ -26,7 +26,7 @@ describe('App', () => {
     expect(compiled.querySelector('.site-header [aria-label="Shopping and account"]')).toBeNull();
   });
 
-  it('renders footer navigation, official policies, and app download links', () => {
+  it('renders footer navigation, local policies, and app download links', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const footer = fixture.nativeElement.querySelector('.site-footer') as HTMLElement;
@@ -36,11 +36,12 @@ describe('App', () => {
     expect(footer.querySelector('.collection-menu')).toBeNull();
     expect(footer.querySelector('a[href="/insights"]')).toBeNull();
     expect(footer.querySelector('.footer-legal-links a[href="/feedback.html"]')?.textContent).toBe('Customer Feedback');
-    expect(Array.from(footer.querySelectorAll('.footer-legal-links a[href^="https://"]'), (link) => link.getAttribute('href'))).toEqual([
-      'https://www.anandjewels.com/terms-and-conditions.html',
-      'https://www.anandjewels.com/privacy-policy.html',
-      'https://www.anandjewels.com/refund-policy.html',
-      'https://www.anandjewels.com/cancellation-policy.html'
+    expect(Array.from(footer.querySelectorAll('.footer-legal-links a'), (link) => link.getAttribute('href'))).toEqual([
+      '/feedback.html',
+      '/terms-and-conditions.html',
+      '/privacy-policy.html',
+      '/refund-policy.html',
+      '/cancellation-policy.html'
     ]);
     expect(footer.querySelectorAll('.footer-social a[aria-label]').length).toBe(3);
     expect(footer.querySelector('.footer-app-links a[href^="https://play.google.com/"]')).toBeTruthy();

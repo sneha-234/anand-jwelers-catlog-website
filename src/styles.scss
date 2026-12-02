@@ -6114,11 +6114,40 @@ aj-policy-page .insight-article-body {
   color: #fff6ef;
 }
 
+.collection-artboard-feature[data-collection='diamond'] .collection-feature-copy > p:not(.collection-feature-title) + p {
+  margin-top: clamp(6px, .75vw, 11px);
+}
+
+@media (width > 650px) {
+  .collection-artboard-feature[data-collection='diamond'] {
+    grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  }
+
+  .collection-artboard-feature[data-collection='diamond'] .collection-feature-copy {
+    padding-inline-start: 9.5vw;
+  }
+
+  .collection-artboard-feature[data-collection='diamond'] .collection-feature-title {
+    margin-bottom: clamp(16px, 2.65vw, 36px);
+  }
+
+  .collection-artboard-feature[data-collection='diamond'] .collection-feature-copy > p:not(.collection-feature-title) {
+    margin-bottom: 0;
+  }
+
+  .collection-artboard-feature[data-collection='diamond'] .collection-cta {
+    margin-top: clamp(24px, 3.65vw, 50px);
+    padding: .45em .7em;
+    font-size: clamp(14px, 1.85vw, 25px);
+    letter-spacing: 0;
+  }
+}
+
 .collection-artboard-feature[data-collection='diamond']::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(76 4 14 / 82%), transparent 76%);
+  background: linear-gradient(90deg, rgb(76 4 14 / 40%), transparent 76%);
   content: '';
 }
 
@@ -6135,7 +6164,7 @@ aj-policy-page .insight-article-body {
   inset: 0;
   z-index: -2;
   max-height: none;
-  object-position: right center;
+  object-position: right top;
 }
 
 .collection-artboard-feature[data-collection='polki'] {
@@ -6373,6 +6402,43 @@ aj-policy-page .insight-article-body {
 
 .collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece:nth-of-type(4) img {
   aspect-ratio: 96 / 115;
+}
+
+.collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece:has(img:is([src$='/bengal-red-background-copy.jpg'], [src$='/2nd-visual-copy.jpg'], [src$='/magnific-enhance-and-upscale-this-exact-img1-photograph-to-57855.jpg'])) {
+  position: relative;
+  align-self: start;
+  aspect-ratio: var(--polki-photo-crop);
+}
+
+.collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece:has(img[src$='/bengal-red-background-copy.jpg']) {
+  --polki-photo-crop: 461 / 418;
+  --polki-photo-width: 207%;
+  --polki-photo-left: -92%;
+  --polki-photo-top: -7%;
+}
+
+.collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece:has(img[src$='/2nd-visual-copy.jpg']) {
+  --polki-photo-crop: 345 / 412;
+  --polki-photo-width: 202%;
+  --polki-photo-left: -49%;
+  --polki-photo-top: -76%;
+}
+
+.collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece:has(img[src$='/magnific-enhance-and-upscale-this-exact-img1-photograph-to-57855.jpg']) {
+  --polki-photo-crop: 608 / 559;
+  --polki-photo-width: 203%;
+  --polki-photo-left: -67%;
+  --polki-photo-top: -83%;
+}
+
+.collection-artboard-gallery[data-collection='polki'] .collection-artboard-piece img:is([src$='/bengal-red-background-copy.jpg'], [src$='/2nd-visual-copy.jpg'], [src$='/magnific-enhance-and-upscale-this-exact-img1-photograph-to-57855.jpg']) {
+  position: absolute;
+  top: var(--polki-photo-top);
+  left: var(--polki-photo-left);
+  width: var(--polki-photo-width);
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
 }
 
 .collection-artboard-gallery[data-collection='gold'] {
