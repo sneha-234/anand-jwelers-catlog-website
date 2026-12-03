@@ -2175,7 +2175,8 @@ h2 em {
   display: block;
   width: 100%;
   height: clamp(170px, 20vw, 240px);
-  object-fit: cover;
+  object-fit: contain;
+  background: linear-gradient(135deg, #710813, #120306 82%, #050405);
 }
 
 .store-locator-card-content {

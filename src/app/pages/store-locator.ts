@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of, timeout } from 'rxjs';
+import { showroomImage } from '../data/showroom-image';
 import { Showroom, SHOWROOMS, SHOWROOM_EMAIL, SHOWROOM_HOURS, SHOWROOM_PHONE, SHOWROOM_PHONE_HREF } from '../data/showrooms';
 
 @Component({
@@ -13,6 +14,7 @@ import { Showroom, SHOWROOMS, SHOWROOM_EMAIL, SHOWROOM_HOURS, SHOWROOM_PHONE, SH
   templateUrl: './store-locator.html'
 })
 export class StoreLocatorPage {
+  protected readonly showroomImage = showroomImage;
   protected readonly showroomPhone = SHOWROOM_PHONE;
   protected readonly showroomPhoneLink = SHOWROOM_PHONE_HREF;
   protected readonly showroomEmail = SHOWROOM_EMAIL;

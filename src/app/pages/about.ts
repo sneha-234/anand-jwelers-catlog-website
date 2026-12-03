@@ -4,6 +4,7 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, exhaustMap, startWith } from 'rxjs';
 import { loadPublishedContent } from '../data/static-content';
+import { showroomImage } from '../data/showroom-image';
 
 interface AboutContent {
   headings: { title: string; growthTitle: string; showroomEyebrow: string; showroomTitle: string };
@@ -17,12 +18,6 @@ const journeyTitleBreaks = new Map([
   ['Taking the Anand Experience Forward', 'Taking the Anand\nExperience Forward'],
   ['A New Chapter in a Growing Legacy', 'A New Chapter in a\nGrowing Legacy'],
   ['A Modern Expression of Fine Jewellery', 'A Modern Expression\nof Fine Jewellery']
-]);
-
-const transparentShowroomImages = new Map([
-  ['indore-building', '5f8fd431c8907c81af7f587d076b6a772d3015c93a5cfc589c0e64ecd05bbb26'],
-  ['raipur-building', 'e04ef2f57ddc28189e5ac3dd518f16a21d5b6f8fcc578647f1dce15ebaf7706e'],
-  ['bhopal-flagship-building', 'be1f5d58f6a400170a7502ade12e5ccc0b27ec82caae0fa0beb23eeb4db99a05']
 ]);
 
 @Component({
@@ -62,12 +57,5 @@ export class AboutPage implements OnInit {
     return journeyTitleBreaks.get(title) ?? title;
   }
 
-  protected journeyImage(image: string): string {
-    for (const [name, hash] of transparentShowroomImages) {
-      if (image === `/assets/links/${name}.jpg` || image === `/api/banner-images/${hash}/${name}.jpg`) {
-        return `/assets/links/${name}.webp`;
-      }
-    }
-    return image;
-  }
+  protected readonly journeyImage = showroomImage;
 }

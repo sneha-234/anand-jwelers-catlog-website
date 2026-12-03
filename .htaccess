@@ -22,4 +22,4 @@
 # Anand Jewels development storefront
 RewriteEngine On
 RewriteRule ^\.well-known(?:/|$) - [L]
-RewriteRule ^(.*)$ http://127.0.0.1:8544/$1 [P,L]
+RewriteRule ^(.*)$ http://127.0.0.1:4260/$1 [P,L]
