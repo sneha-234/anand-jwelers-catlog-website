@@ -15,7 +15,9 @@
   <section class="store-locator-grid" [attr.aria-label]="selectedCity() ? 'Showrooms in ' + selectedCity() : 'All showrooms'">
     @for (showroom of visibleShowrooms(); track showroom.name) {
       <article class="store-locator-card">
-        <img [src]="showroomImage(showroom.image)" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
+        <div class="store-locator-photo">
+          <img [src]="showroomImage(showroom.image)" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
+        </div>
         <div class="store-locator-card-content">
           <h2>{{ showroom.name }}</h2>
           <address>{{ showroom.address }}<br />{{ showroom.city }}</address>

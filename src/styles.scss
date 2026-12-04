@@ -2171,12 +2171,25 @@ h2 em {
   box-shadow: 0 12px 34px rgb(57 8 18 / 8%);
 }
 
-.store-locator-card > img {
+.store-locator-photo {
+  height: clamp(170px, 20vw, 240px);
+  background: linear-gradient(135deg, #710813, #120306 82%, #050405);
+}
+
+.store-locator-photo > img {
   display: block;
   width: 100%;
-  height: clamp(170px, 20vw, 240px);
+  height: 100%;
   object-fit: contain;
-  background: linear-gradient(135deg, #710813, #120306 82%, #050405);
+}
+
+.store-locator-photo > img[src$='/malviya-nagar-showroom.jpeg'] {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 950 / 1140;
+  object-fit: cover;
+  object-position: center top;
+  margin-inline: auto;
 }
 
 .store-locator-card-content {
