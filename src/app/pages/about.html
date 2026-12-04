@@ -29,7 +29,6 @@
       <div class="journey-cards">
         @for (story of about.stories; track $index) {
           <article>
-            <img [src]="journeyImage(story.image)" [alt]="story.imageAlt" />
             <header class="journey-story-heading">
               <span>{{ story.label }}</span>
               <h3>{{ journeyTitle(story.title) }}</h3>

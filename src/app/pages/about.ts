@@ -4,17 +4,16 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, exhaustMap, startWith } from 'rxjs';
 import { loadPublishedContent } from '../data/static-content';
-import { showroomImage } from '../data/showroom-image';
 
 interface AboutContent {
   headings: { title: string; growthTitle: string; showroomEyebrow: string; showroomTitle: string };
   intro: { body: string };
   milestones: { year: string; caption: string; location: string }[];
-  stories: { label: string; title: string; image: string; imageAlt: string; body: string }[];
+  stories: { label: string; title: string; body: string }[];
 }
 
 const journeyTitleBreaks = new Map([
-  ['Where the Anand Jewels Story Began', 'Where the Anand Jewels\nStory Began'],
+  ['Where the Anand Jewels Story Began', 'Where the Anand\nJewels Story Began'],
   ['Taking the Anand Experience Forward', 'Taking the Anand\nExperience Forward'],
   ['A New Chapter in a Growing Legacy', 'A New Chapter in a\nGrowing Legacy'],
   ['A Modern Expression of Fine Jewellery', 'A Modern Expression\nof Fine Jewellery']
@@ -57,5 +56,4 @@ export class AboutPage implements OnInit {
     return journeyTitleBreaks.get(title) ?? title;
   }
 
-  protected readonly journeyImage = showroomImage;
 }

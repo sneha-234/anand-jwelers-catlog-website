@@ -2946,18 +2946,6 @@ aj-policy-page .insight-article-body {
   gap: 42px 28px;
 }
 
-.journey-cards article {
-  grid-column: span 2;
-}
-
-.journey-cards article:nth-child(4) {
-  grid-column: 1 / span 2;
-}
-
-.journey-cards article:nth-child(5) {
-  grid-column: 3 / span 4;
-}
-
 .journey-story-heading > span {
   font-size: 15px;
 }
@@ -2973,15 +2961,6 @@ aj-policy-page .insight-article-body {
   margin: 0;
   font-size: 9px;
   line-height: 1.45;
-}
-
-.journey-cards img {
-  width: 100%;
-  height: clamp(100px, 12vw, 160px);
-  margin-bottom: 8px;
-  border-radius: 12px;
-  box-shadow: 0 8px 22px rgb(57 8 18 / 12%);
-  object-fit: cover;
 }
 
 .art-collections {
@@ -3729,12 +3708,6 @@ aj-policy-page .insight-article-body {
   .journey-cards {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .journey-cards article,
-  .journey-cards article:nth-child(4),
-  .journey-cards article:nth-child(5) {
-    grid-column: 1;
   }
 
   .journey-cards p {
@@ -5895,131 +5868,62 @@ aj-policy-page .insight-article-body {
   font-family: 'Anand Montserrat', Arial, sans-serif;
 }
 
-.art-about .about-journey > h2 {
-  margin-bottom: clamp(28px, 3.4vw, 46px);
-  font-size: clamp(34px, 3.9vw, 54px);
-}
-
 .art-about .about-journey {
-  padding: clamp(30px, 3.4vw, 46px) 9% clamp(35px, 6vw, 76px);
+  padding: clamp(12px, 1.8vw, 26px) 0 clamp(32px, 5vw, 68px);
   background: #fff;
   color: #493e38;
 }
 
-.art-about .about-journey :is(h2, h3) {
+.art-about .about-journey > h2 {
+  margin: 0 0 clamp(24px, 3.4vw, 46px);
+  padding-inline: 20px;
   color: #543422;
+  font-size: clamp(32px, 6.15vw, 84px);
 }
 
 .art-about .journey-cards {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(30px, 3.3vw, 45px) clamp(18px, 1.85vw, 25px);
-}
-
-.art-about .journey-cards article {
-  display: grid;
-  grid-template-areas: 'heading' 'photo' 'body';
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
+  width: min(68%, 1040px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-}
-
-.art-about .journey-story-heading {
-  grid-area: heading;
+  gap: clamp(24px, 3.6vw, 52px) clamp(16px, 7vw, 96px);
+  margin-inline: auto;
 }
 
 .art-about .journey-story-heading > span {
   display: block;
   color: #655d57;
-  font-size: 11px;
+  font-size: clamp(10px, 1.15vw, 15px);
   font-weight: 500;
   line-height: 1.1;
 }
 
 .art-about .journey-story-heading > span::first-line {
   color: #241e1b;
-  font-size: clamp(17px, 2vw, 22px);
+  font-size: clamp(15px, 2vw, 27px);
   font-weight: 300;
 }
 
 .art-about .journey-cards h3 {
-  margin: 4px 0 8px;
+  margin: 5px 0 9px;
+  color: #543422;
   font-family: 'Anand NewYork', 'Anand Baskerville', Georgia, serif;
-  font-size: clamp(17px, 1.9vw, 22px);
-  font-weight: 400;
+  font-size: clamp(15px, 1.9vw, 26px);
   line-height: 1;
   white-space: pre-line;
 }
 
 .art-about .journey-cards p {
-  grid-area: body;
-  font-size: clamp(13px, calc(1.05vw + 1px), 16px);
-  line-height: 1.37;
+  font-size: clamp(10px, .9vw, 13px);
+  line-height: 1.45;
 }
 
-.art-about .journey-cards img {
-  grid-area: photo;
-  width: 100%;
-  height: auto;
-  margin-bottom: 7px;
-  border-radius: 0;
-  box-shadow: none;
-  object-fit: contain;
-}
-
-@media (width > 900px) {
-  .art-about .journey-cards article:nth-child(1),
-  .art-about .journey-cards article:nth-child(3) {
-    grid-template-areas: 'heading heading' 'body photo';
-    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 0 9px;
-  }
-
-  .art-about .journey-cards article:nth-child(1) img,
-  .art-about .journey-cards article:nth-child(3) img {
-    margin-top: 4px;
-  }
-
-  .art-about .journey-cards h3 {
-    margin: 3px 0 5px;
+@media (width <= 650px) {
+  .art-about .journey-cards {
+    width: min(86%, 420px);
   }
 
   .art-about .journey-cards p {
-    font-size: clamp(11px, calc(.99vw + 1px), 14px);
-    line-height: 1.38;
-  }
-
-  .art-about .journey-cards article:nth-child(2) img {
-    width: min(100%, 88%);
-  }
-
-  .art-about .journey-cards article:nth-child(4) {
-    grid-column: 1 / span 3;
-    grid-template-areas: 'heading heading' 'photo body';
-    grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 0 12px;
-  }
-
-  .art-about .journey-cards article:nth-child(5) {
-    display: flow-root;
-    grid-column: 4 / span 3;
-  }
-
-  .art-about .journey-cards article:nth-child(5) img {
-    float: right;
-    width: 49%;
-    margin: 0 0 7px 12px;
-  }
-}
-
-@media (width <= 900px) {
-  .art-about .journey-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .art-about .journey-cards article {
-    grid-column: auto;
+    font-size: 13px;
   }
 }
 

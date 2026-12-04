@@ -34,8 +34,7 @@ describe('AboutPage', () => {
       expect(page.querySelector('.about-overview h1')?.textContent).toBe('About us');
       expect(page.querySelectorAll('.about-overview-copy p').length).toBe(2);
       expect(page.querySelector('.growth-years b')?.textContent).toBe('M.G. Road, Indore');
-      expect(page.querySelectorAll('#showrooms img').length).toBe(1);
-      expect(page.querySelector('#showrooms img')?.getAttribute('src')).toBe(data.stories[0].image);
+      expect(page.querySelector('#showrooms img')).toBeNull();
 
       vi.advanceTimersByTime(20000);
       http.expectNone('/api/about');
