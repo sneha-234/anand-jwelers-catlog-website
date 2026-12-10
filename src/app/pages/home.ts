@@ -2,7 +2,7 @@ import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
-import { Component, DestroyRef, ElementRef, OnInit, PLATFORM_ID, ViewChild, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, PLATFORM_ID, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subject, exhaustMap, startWith, timeout } from 'rxjs';
@@ -23,7 +23,6 @@ interface HeroSlide {
 interface FeaturedProduct {
   slug: string;
   category: string;
-  subcategory?: string;
   image: string;
   alt: string;
 }
@@ -115,7 +114,6 @@ export class HomePage implements OnInit {
   protected readonly homepageError = signal(false);
   protected readonly heroSlides = computed(() => this.homepage()?.banners ?? []);
   protected readonly activeHeroSlide = signal(0);
-  protected readonly selectedProduct = signal<FeaturedProduct | null>(null);
   protected readonly goldRates = signal<RateQuote[]>([]);
   protected readonly silverRates = signal<RateQuote[]>([]);
   protected readonly goldDate = signal('');
@@ -131,7 +129,6 @@ export class HomePage implements OnInit {
   private readonly homepageRefresh = new Subject<void>();
   private readonly trustStrip = viewChild<ElementRef<HTMLElement>>('trustStrip');
   private readonly trustProgress = signal(1);
-  @ViewChild('quickViewDialog') private quickViewDialog?: ElementRef<HTMLDialogElement>;
   private heroTimer?: ReturnType<typeof setTimeout>;
   private heroAutoplay = false;
 
@@ -228,22 +225,6 @@ export class HomePage implements OnInit {
     clearTimeout(this.heroTimer);
     if (this.heroAutoplay && this.heroSlides().length > 1) {
       this.heroTimer = setTimeout(() => this.showHeroSlide(this.activeHeroSlide() + 1), HERO_SLIDE_DURATION_MS);
-    }
-  }
-
-  protected openQuickView(product: FeaturedProduct): void {
-    this.selectedProduct.set(product);
-    this.quickViewDialog?.nativeElement.showModal();
-  }
-
-  protected closeQuickView(): void {
-    this.quickViewDialog?.nativeElement.close();
-    this.selectedProduct.set(null);
-  }
-
-  protected closeQuickViewOnBackdrop(event: MouseEvent): void {
-    if (event.target === this.quickViewDialog?.nativeElement) {
-      this.closeQuickView();
     }
   }
 

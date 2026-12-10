@@ -58,8 +58,8 @@ describe('HomePage', () => {
   });
 
   it('rotates through the banner images and loops back to the first', () => {
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
+    http.expectOne('https://app.anandjewels.com/api/gold-rates/latest').flush({});
+    http.expectOne('https://app.anandjewels.com/api/silver-rates/latest').flush({});
     const banner = fixture.nativeElement.querySelector('.home-banner') as HTMLElement;
     const activeImage = () => banner.querySelector('.home-banner-picture.is-active img')?.getAttribute('src');
     const clickControl = (label: string) => {
@@ -77,8 +77,8 @@ describe('HomePage', () => {
   });
 
   it('loads the published homepage once per visit', () => {
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
+    http.expectOne('https://app.anandjewels.com/api/gold-rates/latest').flush({});
+    http.expectOne('https://app.anandjewels.com/api/silver-rates/latest').flush({});
     vi.advanceTimersByTime(20000);
     http.expectNone('/api/homepage');
     fixture.detectChanges();
@@ -87,14 +87,14 @@ describe('HomePage', () => {
   });
 
   it('shows live rates as the last homepage section', () => {
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({
+    http.expectOne('https://app.anandjewels.com/api/gold-rates/latest').flush({
       gold_rates: {
         '18K': { selling_rate: 9461 },
         '22K': { selling_rate: 11555 },
         '24K': { selling_rate: 12613.3 }
       }
     });
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({
+    http.expectOne('https://app.anandjewels.com/api/silver-rates/latest').flush({
       silver_rates: {
         '835': { selling_rate: 125 },
         '925': { selling_rate: 144.5 },
@@ -117,27 +117,14 @@ describe('HomePage', () => {
     ]);
   });
 
-  it('renders the featured products and opens and closes quick view', () => {
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest').flush({});
-    http.expectOne('https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest').flush({});
+  it('links featured cards directly to their collections', () => {
+    http.expectOne('https://app.anandjewels.com/api/gold-rates/latest').flush({});
+    http.expectOne('https://app.anandjewels.com/api/silver-rates/latest').flush({});
 
-    const dialog = fixture.nativeElement.querySelector('.product-quick-view') as HTMLDialogElement;
-    let showModalCalled = false;
-    let closeCalled = false;
-    Object.defineProperty(dialog, 'showModal', {
-      configurable: true,
-      value: () => {
-        showModalCalled = true;
-      }
-    });
-    Object.defineProperty(dialog, 'close', {
-      configurable: true,
-      value: () => {
-        closeCalled = true;
-      }
-    });
-
-    expect(fixture.nativeElement.querySelectorAll('.featured-product-card').length).toBe(3);
+    const featured = fixture.nativeElement.querySelector('.featured-collection') as HTMLElement;
+    expect(Array.from(featured.querySelectorAll('.featured-product-card a'), (link) => link.getAttribute('href')))
+      .toEqual(['/diamond', '/polki', '/gold']);
+    expect(featured.querySelector('button, dialog')).toBeNull();
     expect(fixture.nativeElement.querySelector('.home-spacer')).toBeNull();
     expect(fixture.nativeElement.querySelector('.home-showroom-banner a')?.getAttribute('href')).toBe('/store-locator');
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Jewellery from the CMS');
@@ -145,15 +132,5 @@ describe('HomePage', () => {
     expect(quote.querySelector('p')?.textContent).toContain('A line from the CMS.');
     expect(quote.querySelector('h2 img')?.getAttribute('alt')).toBe('Anand');
     expect(quote.querySelector('a')).toBeNull();
-    (fixture.nativeElement.querySelector('.featured-product-card button') as HTMLButtonElement).click();
-    fixture.detectChanges();
-
-    expect(showModalCalled).toBe(true);
-    expect(dialog.querySelector('#quick-view-title')?.textContent).toContain('Diamond Necklace');
-
-    (dialog.querySelector('.product-quick-view-close') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(closeCalled).toBe(true);
-    expect(dialog.querySelector('#quick-view-title')).toBeNull();
   });
 });
