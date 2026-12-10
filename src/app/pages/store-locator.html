@@ -1,6 +1,6 @@
 <div class="store-locator-page">
   <header class="store-locator-heading">
-    <p class="eyebrow"><img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="ANAND" width="640" height="161" /> JEWELS SHOWROOMS</p>
+    <p class="eyebrow"><span class="inline-anand-wordmark"><img src="/assets/site/anand-wordmark-red.png" alt="ANAND" width="640" height="161" /></span> JEWELS SHOWROOMS</p>
     <h1>{{ selectedCity() ? 'Showrooms in ' + selectedCity() : 'Find your nearest showroom' }}</h1>
     <p>Discover our jewellery in person and speak with our team about finding the right piece for your occasion.</p>
     @if (selectedCity()) {
@@ -15,9 +15,15 @@
   <section class="store-locator-grid" [attr.aria-label]="selectedCity() ? 'Showrooms in ' + selectedCity() : 'All showrooms'">
     @for (showroom of visibleShowrooms(); track showroom.name) {
       <article class="store-locator-card">
-        <div class="store-locator-photo">
+        <a
+          class="store-locator-photo"
+          [href]="showroom.mapUrl"
+          [attr.aria-label]="'Open ' + showroom.name + ' in Google Maps'"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <img [src]="showroomImage(showroom.image)" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
-        </div>
+        </a>
         <div class="store-locator-card-content">
           <h2 [innerHTML]="(showroom.name) | anandWordmark"></h2>
           <address>{{ showroom.address }}<br />{{ showroom.city }}</address>

@@ -8,7 +8,7 @@ export class AnandWordmarkPipe implements PipeTransform {
       .replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;')
       .replace(/\bAnand\b/gi, (word) =>
-        `<img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="${word}" width="640" height="161">`
+        `<span class="inline-anand-wordmark"><img src="/assets/site/anand-wordmark-red.png" alt="${word}" width="640" height="161"></span>`
       );
   }
 }

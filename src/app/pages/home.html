@@ -113,7 +113,7 @@
     <section class="home-quote" aria-labelledby="home-quote-title">
       <p [innerHTML]="(page.insightQuote || defaultInsightQuote) | anandWordmark"></p>
       @if (!page.insightHeading || page.insightHeading.trim() === 'The Anand Insights') {
-        <h2 id="home-quote-title">The <img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="Anand" width="640" height="161" /> Insights</h2>
+        <h2 id="home-quote-title">The <span class="inline-anand-wordmark"><img src="/assets/site/anand-wordmark-red.png" alt="Anand" width="640" height="161" /></span> Insights</h2>
       } @else {
         <h2 id="home-quote-title" [innerHTML]="page.insightHeading | anandWordmark"></h2>
       }

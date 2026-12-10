@@ -141,14 +141,30 @@ img {
 }
 
 .inline-anand-wordmark {
+  position: relative;
   display: inline-block;
   width: 2.85em;
-  height: auto;
   vertical-align: baseline;
 }
 
-:is(.site-footer, .home-banner, .about-growth, .collection-artboard-feature:not([data-collection='polki'])) .inline-anand-wordmark {
-  filter: brightness(0) invert(1);
+.inline-anand-wordmark > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@supports (mask-image: url('/assets/site/anand-wordmark-red.png')) {
+  .inline-anand-wordmark > img {
+    opacity: 0;
+  }
+
+  .inline-anand-wordmark::after {
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask: url('/assets/site/anand-wordmark-red.png') center / contain no-repeat;
+    content: '';
+  }
 }
 
 .brand-crest img {
@@ -2092,8 +2108,15 @@ h2 em {
 }
 
 .store-locator-photo {
+  display: block;
   height: clamp(170px, 20vw, 240px);
+  overflow: hidden;
   background: linear-gradient(135deg, #710813, #120306 82%, #050405);
+}
+
+.store-locator-photo:focus-visible {
+  outline: 2px solid #fff4d7;
+  outline-offset: -4px;
 }
 
 .store-locator-photo > img {
@@ -2101,6 +2124,13 @@ h2 em {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.store-locator-photo > img[src$='/db-mall-showroom-transparent.png'] {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  translate: 6.25% 0;
 }
 
 .store-locator-photo > img[src$='/malviya-nagar-showroom.jpeg'] {
@@ -4834,10 +4864,11 @@ aj-policy-page .insight-article-body {
   width: min(100%, 520px);
   max-width: 100%;
   justify-self: center;
+  overflow: hidden;
   border: 0;
   border-radius: 50% 50% 0 0 / var(--product-arch-depth) var(--product-arch-depth) 0 0;
-  padding: var(--product-arch-depth) clamp(10px, 2vw, 20px) 12px;
-  background: linear-gradient(150deg, #59030e, #21070b);
+  padding: 0;
+  background: transparent;
   cursor: zoom-in;
 }
 
@@ -4849,20 +4880,15 @@ aj-policy-page .insight-article-body {
   object-fit: contain;
 }
 
-.product-gallery-main--centered {
-  overflow: hidden;
-  padding-block-start: 0;
-  padding-inline: 0;
-}
-
 .product-gallery-main--centered > img {
   max-height: none;
 }
 
 .product-gallery-main > span {
+  position: absolute;
+  inset: auto 12px 12px auto;
   display: flex;
   width: fit-content;
-  margin: 12px 0 0 auto;
   align-items: center;
   gap: 7px;
   border-radius: 24px;
@@ -4881,10 +4907,6 @@ aj-policy-page .insight-article-body {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.6;
-}
-
-.product-gallery-main--centered > span {
-  margin-inline-end: 12px;
 }
 
 .product-gallery-main:focus-visible,
