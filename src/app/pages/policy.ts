@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink, Routes } from '@angular/router';
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 
 @Component({
   selector: 'aj-terms-and-conditions',
@@ -55,7 +56,7 @@ const policies = [
 
 @Component({
   selector: 'aj-policy-page',
-  imports: [RouterLink, TermsAndConditions],
+  imports: [AnandWordmarkPipe, RouterLink, TermsAndConditions],
   template: `
     <article class="insight-article">
       <header class="insight-article-header">
@@ -66,16 +67,16 @@ const policies = [
           <aj-terms-and-conditions />
         } @else {
           @for (paragraph of policy.paragraphs; track paragraph) {
-            <p>{{ paragraph }}</p>
+            <p [innerHTML]="paragraph | anandWordmark"></p>
           }
         }
         @if (policy.path === 'privacy-policy') {
-          <p><a routerLink="/contact">Contact Anand Jewels</a></p>
+          <p><a routerLink="/contact" [innerHTML]="'Contact Anand Jewels' | anandWordmark"></a></p>
         }
         @if (policy.conditions; as conditions) {
           <ul>
             @for (condition of conditions; track condition) {
-              <li>{{ condition }}</li>
+              <li [innerHTML]="condition | anandWordmark"></li>
             }
           </ul>
         }

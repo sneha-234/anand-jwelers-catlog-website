@@ -2,12 +2,12 @@
   @if (showProductGrid || selectedCategory() !== 'Diamond') {
     <header class="collection-listing-heading">
       <div class="collection-heading-copy">
-        <h1>{{ heading() }}</h1>
+        <h1 [innerHTML]="(heading()) | anandWordmark"></h1>
         @if (headingBanner()?.subtitle; as subtitle) {
-          <h2>{{ subtitle }}</h2>
+          <h2 [innerHTML]="(subtitle) | anandWordmark"></h2>
         }
         @if (headingBanner()?.description; as description) {
-          <p>{{ description }}</p>
+          <p [innerHTML]="(description) | anandWordmark"></p>
         }
       </div>
     </header>
@@ -30,10 +30,10 @@
             }
             @if (feature.category === 'Diamond') {
               @for (paragraph of diamondFeatureParagraphs(feature.description); track $index) {
-                <p>{{ paragraph }}</p>
+                <p [innerHTML]="(paragraph) | anandWordmark"></p>
               }
             } @else {
-              <p>{{ feature.description }}</p>
+              <p [innerHTML]="(feature.description) | anandWordmark"></p>
             }
             <a class="collection-cta" [routerLink]="categoryRoute(feature.category)">{{ feature.featureLinkLabel || ('Explore ' + feature.category + ' jewellery') }}</a>
           </div>

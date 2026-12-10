@@ -1,3 +1,4 @@
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
@@ -22,7 +23,7 @@ function isCollectionCategory(value: unknown): value is CollectionCategory {
 
 @Component({
   selector: 'aj-collections-page',
-  imports: [ContentLoader, RouterLink],
+  imports: [AnandWordmarkPipe, ContentLoader, RouterLink],
   templateUrl: './collections.html'
 })
 export class CollectionsPage implements OnInit {

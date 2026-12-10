@@ -1,21 +1,21 @@
 <div class="art-about">
   @if (content(); as about) {
     <section class="about-overview">
-      <h1>{{ about.headings.title }}</h1>
+      <h1 [innerHTML]="(about.headings.title) | anandWordmark"></h1>
       <div class="about-overview-copy">
         @for (paragraph of paragraphs(); track $index) {
-          <p>{{ paragraph }}</p>
+          <p [innerHTML]="(paragraph) | anandWordmark"></p>
         }
       </div>
     </section>
 
     <section class="about-growth">
-      <h2>{{ about.headings.growthTitle }}</h2>
+      <h2 [innerHTML]="(about.headings.growthTitle) | anandWordmark"></h2>
       <div class="growth-years">
         @for (milestone of about.milestones; track $index) {
           <article>
             <strong>{{ milestone.year }}</strong>
-            <p>{{ milestone.caption }}<br /><b>{{ milestone.location }}</b></p>
+            <p><span [innerHTML]="milestone.caption | anandWordmark"></span><br /><b [innerHTML]="milestone.location | anandWordmark"></b></p>
           </article>
         }
       </div>
@@ -23,17 +23,19 @@
 
     <section class="about-journey" id="showrooms">
       @if (about.headings.showroomEyebrow) {
-        <p class="eyebrow">{{ about.headings.showroomEyebrow }}</p>
+        <p class="eyebrow" [innerHTML]="(about.headings.showroomEyebrow) | anandWordmark"></p>
       }
-      <h2>{{ about.headings.showroomTitle }}</h2>
+      <h2 [innerHTML]="(about.headings.showroomTitle) | anandWordmark"></h2>
       <div class="journey-cards">
         @for (story of about.stories; track $index) {
           <article>
             <header class="journey-story-heading">
-              <span>{{ story.label }}</span>
-              <h3>{{ journeyTitle(story.title) }}</h3>
+              <span [innerHTML]="(story.label) | anandWordmark"></span>
+              <h3 [innerHTML]="(journeyTitle(story.title)) | anandWordmark"></h3>
             </header>
-            <p>{{ story.body }}</p>
+            @if (story.image) {
+              <img class="journey-story-photo" [src]="showroomImage(story.image)" [alt]="story.imageAlt || story.label" loading="lazy" decoding="async" />
+            }
           </article>
         }
       </div>

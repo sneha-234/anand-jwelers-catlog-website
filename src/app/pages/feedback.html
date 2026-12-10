@@ -2,9 +2,9 @@
   @if (content(); as contact) {
     @if (!feedbackOnly) {
       <header class="contact-page-heading">
-        <p class="eyebrow">{{ contact.intro.eyebrow }}</p>
-        <h1>{{ contact.intro.heading }}</h1>
-        <p>{{ contact.intro.description }}</p>
+        <p class="eyebrow" [innerHTML]="(contact.intro.eyebrow) | anandWordmark"></p>
+        <h1 [innerHTML]="(contact.intro.heading) | anandWordmark"></h1>
+        <p [innerHTML]="(contact.intro.description) | anandWordmark"></p>
       </header>
 
       <section class="contact-primary-details" aria-label="Contact details">
@@ -12,7 +12,7 @@
           <span class="contact-detail-icon" aria-hidden="true">☎</span>
           <span class="contact-detail-label">{{ contact.details.phoneLabel }}</span>
           <strong>{{ contact.details.phone }}</strong>
-          <span>{{ contact.details.hours }}</span>
+          <span>{{ contactHours() }}</span>
         </a>
         <a class="contact-primary-card" [href]="emailHref()">
           <span class="contact-detail-icon" aria-hidden="true">✉</span>
@@ -47,7 +47,7 @@
             <figure class="customer-review-card" [class.is-current]="index === activeReview()" [attr.aria-hidden]="index !== activeReview()">
               <figcaption><strong>{{ review.name }}</strong><span>M.G. Road, Indore</span></figcaption>
               <span class="customer-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-              <blockquote><p>{{ review.text }}</p></blockquote>
+              <blockquote><p [innerHTML]="(review.text) | anandWordmark"></p></blockquote>
             </figure>
           }
         </div>
@@ -60,7 +60,7 @@
       <section class="feedback-form-wrap" aria-labelledby="feedback-title">
         <p class="feedback-eyebrow">Your experience matters</p>
         <h1 id="feedback-title">A little feedback. A lot of value.</h1>
-        <p class="feedback-intro">Thank you for visiting Anand Jewels. Tell us about your showroom experience so we can make your next visit even more special.</p>
+        <p class="feedback-intro">Thank you for visiting <img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="Anand" width="640" height="161" /> Jewels. Tell us about your showroom experience so we can make your next visit even more special.</p>
         <form (submit)="prepareFeedback($event)">
           <label>Name <input name="name" autocomplete="name" maxlength="100" /></label>
           <label>Mobile number <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
@@ -95,30 +95,13 @@
     }
 
     @if (!feedbackOnly) {
-      <section class="contact-departments" aria-labelledby="contact-departments-title">
-        <div class="contact-section-heading">
-          <p class="eyebrow">{{ contact.enquiries.eyebrow }}</p>
-          <h2 id="contact-departments-title">{{ contact.enquiries.heading }}</h2>
-          <p>{{ contact.enquiries.description }}</p>
-        </div>
-        <div class="contact-department-grid">
-          @for (department of contact.departments; track $index) {
-            <a class="contact-department-card" [href]="departmentEmailHref(department.subject)">
-              <h3>{{ department.label }}</h3>
-              <span>{{ contact.details.email }}</span>
-              <span class="contact-department-action">{{ contact.enquiries.buttonText }} <span aria-hidden="true">→</span></span>
-            </a>
-          }
-        </div>
-      </section>
-
       @if (contact.showroom; as showroom) {
         <section class="contact-showroom" aria-labelledby="contact-showroom-title">
           <div class="contact-showroom-copy">
-            <p class="eyebrow">{{ contact.showroomSettings.eyebrow }}</p>
-            <h2 id="contact-showroom-title">{{ showroom.name }}</h2>
+            <p class="eyebrow" [innerHTML]="(contact.showroomSettings.eyebrow) | anandWordmark"></p>
+            <h2 id="contact-showroom-title" [innerHTML]="(showroom.name) | anandWordmark"></h2>
             <address>{{ showroom.address }}, {{ showroom.city }}</address>
-            <p>{{ contact.details.hours }}</p>
+            <p>{{ contactHours() }}</p>
             <a [href]="directionsUrl()" target="_blank" rel="noopener noreferrer">{{ contact.showroomSettings.directionsText }} <span aria-hidden="true">→</span></a>
             <a class="contact-all-showrooms" routerLink="/store-locator">{{ contact.showroomSettings.allShowroomsText }}</a>
           </div>
@@ -135,9 +118,7 @@
       }
 
       @if (contact.intro.note) {
-        <p class="contact-form-note">
-          {{ contact.intro.note }}
-        </p>
+        <p class="contact-form-note" [innerHTML]="(contact.intro.note) | anandWordmark"></p>
       }
     }
   } @else if (unavailable()) {

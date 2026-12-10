@@ -5,9 +5,12 @@ const showroomImageReplacements = [
   ['bhopal-flagship-building', 'be1f5d58f6a400170a7502ade12e5ccc0b27ec82caae0fa0beb23eeb4db99a05', 'malviya-nagar-showroom.jpeg']
 ];
 
-export function showroomImage(image: string): string {
+export function showroomImage(image: string, placement: 'store-locator' | 'journey' = 'store-locator'): string {
   for (const [name, hash, replacement] of showroomImageReplacements) {
     if (image === `/assets/links/${name}.jpg` || image === `/api/banner-images/${hash}/${name}.jpg`) {
+      if (placement === 'journey' && name === 'bhopal-flagship-building') {
+        return '/assets/links/bhopal-flagship-building.webp';
+      }
       return `/assets/links/${replacement}`;
     }
   }

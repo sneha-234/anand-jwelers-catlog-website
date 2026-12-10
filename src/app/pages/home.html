@@ -51,7 +51,7 @@
           @let heroTitle = page.headline + ' ' + page.headlineAccent;
           <h1 id="home-title">{{ heroTitle === 'Beautiful jewels at honest prices' ? 'Beautiful Jewels at Honest Prices' : heroTitle }}</h1>
           @if (page.heroDescription) {
-            <p class="home-banner-description">{{ page.heroDescription }}</p>
+            <p class="home-banner-description" [innerHTML]="(page.heroDescription) | anandWordmark"></p>
           }
           <!-- <a class="home-banner-cta" routerLink="/collections">{{ page.heroLinkLabel }}</a> -->
         </div>
@@ -92,9 +92,10 @@
           @for (product of content.featured; track product.slug) {
             <article class="featured-product-card" [attr.data-product]="product.slug">
               <img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
+              <a class="featured-product-collection-link" [routerLink]="['/', product.category.toLowerCase()]"
+                [attr.aria-label]="product.category + ' Collection'"></a>
               <div class="featured-product-caption">
-                <p>{{ product.category }} collection</p>
-                <h3><a [routerLink]="['/product', product.slug]">{{ product.alt }}</a></h3>
+                <h3>{{ product.category }} Collection</h3>
                 <button type="button" (click)="openQuickView(product)">Quick view</button>
               </div>
             </article>
@@ -128,13 +129,17 @@
     <section class="home-showroom-banner" aria-labelledby="home-showroom-title">
       <img [src]="page.showroomImage" [alt]="page.showroomImageAlt" loading="lazy" decoding="async" />
       <div class="home-showroom-banner-copy">
-        <h2 id="home-showroom-title"><a routerLink="/store-locator">{{ page.showroomHeading }}</a></h2>
+        <h2 id="home-showroom-title"><a routerLink="/store-locator" [innerHTML]="(page.showroomHeading) | anandWordmark"></a></h2>
       </div>
     </section>
 
     <section class="home-quote" aria-labelledby="home-quote-title">
-      <p>{{ page.insightQuote || defaultInsightQuote }}</p>
-      <h2 id="home-quote-title">{{ page.insightHeading || 'The Anand Insights' }}</h2>
+      <p [innerHTML]="(page.insightQuote || defaultInsightQuote) | anandWordmark"></p>
+      @if (!page.insightHeading || page.insightHeading.trim() === 'The Anand Insights') {
+        <h2 id="home-quote-title">The <img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="Anand" width="640" height="161" /> Insights</h2>
+      } @else {
+        <h2 id="home-quote-title" [innerHTML]="page.insightHeading | anandWordmark"></h2>
+      }
     </section>
   }
   <section class="home-live-rates" aria-labelledby="home-live-rates-title">

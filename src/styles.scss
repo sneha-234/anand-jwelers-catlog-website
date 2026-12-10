@@ -134,9 +134,21 @@ img {
 
 .brand-crest {
   display: block;
+  flex: none;
   width: 40px;
   height: 45px;
   overflow: hidden;
+}
+
+.inline-anand-wordmark {
+  display: inline-block;
+  width: 2.85em;
+  height: auto;
+  vertical-align: baseline;
+}
+
+:is(.site-footer, .home-banner, .about-growth, .collection-artboard-feature:not([data-collection='polki'])) .inline-anand-wordmark {
+  filter: brightness(0) invert(1);
 }
 
 .brand-crest img {
@@ -1918,20 +1930,26 @@ h2 em {
   background: #3a0711;
 }
 
-.featured-product-card img {
+.featured-product-card > img {
+  display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.45s ease;
-  object-fit: cover;
+  object-fit: contain;
 }
 
-.featured-product-card:hover img,
-.featured-product-card:focus-within img {
-  transform: scale(1.045);
+.featured-product-collection-link {
+  position: absolute;
+  inset: 0;
+}
+
+.featured-product-collection-link:focus-visible {
+  outline: 2px solid #fff8eb;
+  outline-offset: -4px;
 }
 
 .featured-product-caption {
   position: absolute;
+  z-index: 1;
   right: 0;
   bottom: 0;
   left: 0;
@@ -1940,6 +1958,7 @@ h2 em {
   gap: 8px;
   padding: 60px 20px 20px;
   background: linear-gradient(transparent, #1d050ae0);
+  pointer-events: none;
 }
 
 .featured-product-caption p {
@@ -1961,6 +1980,7 @@ h2 em {
   background: transparent;
   color: #fff8eb;
   cursor: pointer;
+  pointer-events: auto;
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1998,7 +2018,8 @@ h2 em {
   width: 100%;
   height: 100%;
   max-height: 560px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f2e8e2;
 }
 
 .product-quick-view-copy {
@@ -2057,7 +2078,7 @@ h2 em {
 .home-showroom-banner {
   position: relative;
   display: grid;
-  min-height: clamp(280px, 33vw, 540px);
+  min-height: max(280px, 33vw);
   grid-template-columns: 40% 60%;
   place-items: center;
   overflow: hidden;
@@ -2523,6 +2544,11 @@ h2 em {
   letter-spacing: 0.21em;
 }
 
+.home-quote > h2 .inline-anand-wordmark {
+  width: 3.25em;
+  vertical-align: -0.06em;
+}
+
 .insights-page {
   min-height: 100vh;
   padding: clamp(42px, 7vw, 82px) clamp(20px, 7vw, 100px);
@@ -2899,8 +2925,7 @@ aj-policy-page .insight-article-body {
 
 .growth-years article p,
 .about-journey > h2,
-.journey-story-heading > span,
-.journey-cards p {
+.journey-story-heading > span {
   white-space: pre-line;
 }
 
@@ -2968,12 +2993,6 @@ aj-policy-page .insight-article-body {
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 400;
   line-height: 1.12;
-}
-
-.journey-cards p {
-  margin: 0;
-  font-size: 9px;
-  line-height: 1.45;
 }
 
 .art-collections {
@@ -3721,10 +3740,6 @@ aj-policy-page .insight-article-body {
   .journey-cards {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .journey-cards p {
-    font-size: 11px;
   }
 
   .collection-heading {
@@ -4765,11 +4780,11 @@ aj-policy-page .insight-article-body {
   border-radius: 11px;
 }
 
-.collection-product-image-link img {
+.collection-product-image-link > img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 4.6;
-  object-fit: cover;
+  object-fit: contain;
   background: #f3e8e2;
 }
 
@@ -4841,17 +4856,10 @@ aj-policy-page .insight-article-body {
     transition: box-shadow 220ms ease;
   }
 
-  .collection-product-image-link img {
-    transition: transform 420ms ease;
-  }
-
   .collection-product-card:hover {
     box-shadow: 0 10px 24px rgb(57 8 18 / 8%);
   }
 
-  .collection-product-image-link:hover img {
-    transform: scale(1.04);
-  }
 }
 
 @media (width <= 760px) {
@@ -4929,36 +4937,41 @@ aj-policy-page .insight-article-body {
 }
 
 .product-gallery-main {
+  --product-arch-depth: clamp(36px, 6vw, 88px);
   position: relative;
   display: block;
+  width: min(100%, 520px);
   max-width: 100%;
   justify-self: center;
-  overflow: hidden;
   border: 0;
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-  padding: 0;
-  background: transparent;
+  border-radius: 50% 50% 0 0 / var(--product-arch-depth) var(--product-arch-depth) 0 0;
+  padding: var(--product-arch-depth) clamp(10px, 2vw, 20px) 12px;
+  background: linear-gradient(150deg, #59030e, #21070b);
   cursor: zoom-in;
 }
 
-.product-gallery-main img {
+.product-gallery-main > img {
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
-  max-width: 100%;
-  max-height: 720px;
-  transition: transform 250ms ease;
+  max-height: 610px;
+  object-fit: contain;
 }
 
-.product-gallery-main:hover img {
-  transform: scale(1.025);
+.product-gallery-main--centered {
+  overflow: hidden;
+  padding-block-start: 0;
+  padding-inline: 0;
+}
+
+.product-gallery-main--centered > img {
+  max-height: none;
 }
 
 .product-gallery-main > span {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  margin: 12px 0 0 auto;
   align-items: center;
   gap: 7px;
   border-radius: 24px;
@@ -4979,22 +4992,16 @@ aj-policy-page .insight-article-body {
   stroke-width: 1.6;
 }
 
+.product-gallery-main--centered > span {
+  margin-inline-end: 12px;
+}
+
 .product-gallery-main:focus-visible,
 .product-gallery-thumbnails button:focus-visible,
 .product-detail-showroom-cta:focus-visible,
 .similar-product-card:focus-visible {
   outline: 2px solid var(--maroon);
   outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product-gallery-main img {
-    transition: none;
-  }
-
-  .product-gallery-main:hover img {
-    transform: none;
-  }
 }
 
 .product-gallery-thumbnails {
@@ -5021,7 +5028,7 @@ aj-policy-page .insight-article-body {
 .product-gallery-thumbnails img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .product-video-panel {
@@ -5256,10 +5263,10 @@ aj-policy-page .insight-article-body {
   font-size: 18px;
 }
 
-.similar-product-card img {
+.similar-product-card > img {
   width: 100%;
   aspect-ratio: 5 / 4;
-  object-fit: cover;
+  object-fit: contain;
   background: #f2e8e2;
 }
 
@@ -5281,7 +5288,7 @@ aj-policy-page .insight-article-body {
     animation: product-detail-appear 540ms 90ms ease-out both;
   }
 
-  .product-gallery-main img {
+  .product-gallery-main > img {
     animation: product-image-appear 320ms ease-out both;
   }
 
@@ -5443,15 +5450,13 @@ aj-policy-page .insight-article-body {
   background: var(--paper);
 }
 
-.contact-page-heading,
-.contact-section-heading {
+.contact-page-heading {
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
 }
 
-.contact-page-heading .eyebrow,
-.contact-section-heading .eyebrow {
+.contact-page-heading .eyebrow {
   margin: 0 0 11px;
   color: #977552;
   font-size: 9px;
@@ -5467,8 +5472,7 @@ aj-policy-page .insight-article-body {
   font-weight: 400;
 }
 
-.contact-page-heading > p:last-child,
-.contact-section-heading > p:last-child {
+.contact-page-heading > p:last-child {
   margin: 0;
   color: var(--muted);
   font-size: 11px;
@@ -5529,68 +5533,12 @@ aj-policy-page .insight-article-body {
   font-size: 9px;
 }
 
-.contact-departments {
-  max-width: 1120px;
-  margin: 0 auto 65px;
-}
-
-.contact-section-heading {
-  margin-bottom: 24px;
-}
-
-.contact-section-heading h2,
 .contact-showroom-copy h2 {
   margin: 0 0 10px;
   color: var(--maroon);
   font-family: 'Anand Baskerville', Georgia, serif;
   font-size: clamp(30px, 4vw, 42px);
   font-weight: 400;
-}
-
-.contact-department-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.contact-department-card {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  border: 1px solid var(--line);
-  padding: 22px;
-  background: #fffdfa;
-}
-
-.contact-department-card h3 {
-  margin: 0;
-  color: var(--maroon);
-  font-family: 'Anand Baskerville', Georgia, serif;
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.contact-department-card > span:not(.contact-department-action) {
-  color: var(--muted);
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-
-.contact-department-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 5px;
-  color: var(--maroon);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.contact-department-card:hover .contact-department-action {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .contact-showroom {
@@ -5679,10 +5627,6 @@ aj-policy-page .insight-article-body {
     margin-bottom: 45px;
   }
 
-  .contact-department-grid {
-    grid-template-columns: 1fr;
-  }
-
   .contact-showroom {
     grid-template-columns: 1fr;
     padding: 19px;
@@ -5706,7 +5650,7 @@ aj-policy-page .insight-article-body {
 }
 
 .art-home .home-banner {
-  min-height: clamp(510px, 67vw, 920px);
+  min-height: max(510px, 67vw);
 }
 
 .home-banner-media {
@@ -5795,8 +5739,9 @@ aj-policy-page .insight-article-body {
 
 .art-home .featured-collection {
   display: grid;
-  grid-template-columns: minmax(155px, .32fr) minmax(0, 1fr);
+  grid-template-columns: minmax(155px, 310px) minmax(0, 900px);
   align-items: center;
+  justify-content: center;
   gap: clamp(16px, 3vw, 48px);
   padding: clamp(30px, 5vw, 74px) clamp(20px, 7vw, 100px);
   background: #e2d7ce;
@@ -5826,23 +5771,6 @@ aj-policy-page .insight-article-body {
 .art-home .featured-product-card {
   min-height: 0;
   aspect-ratio: 268 / 318;
-}
-
-@media (width > 650px) {
-  .featured-product-card[data-product='diamond-necklace-red-display'] img {
-    scale: 1.32;
-    transform-origin: 50% 38%;
-  }
-
-  .featured-product-card[data-product='diamond-jewellery-set'] img {
-    scale: 1.8;
-    transform-origin: 50% 77%;
-  }
-
-  .featured-product-card[data-product='diamond-necklace-floral-details'] img {
-    scale: 1.42;
-    transform-origin: 48% 89%;
-  }
 }
 
 @media (hover: hover) and (width > 850px) {
@@ -5882,23 +5810,23 @@ aj-policy-page .insight-article-body {
 }
 
 .art-about .about-journey {
-  padding: clamp(12px, 1.8vw, 26px) 0 clamp(32px, 5vw, 68px);
+  padding: clamp(24px, 5.5vw, 72px) 0 clamp(32px, 5vw, 68px);
   background: #fff;
   color: #493e38;
 }
 
 .art-about .about-journey > h2 {
-  margin: 0 0 clamp(24px, 3.4vw, 46px);
+  margin: 0 0 clamp(24px, 5.3vw, 68px);
   padding-inline: 20px;
   color: #543422;
-  font-size: clamp(32px, 6.15vw, 84px);
+  font-size: clamp(32px, 5.8vw, 79px);
 }
 
 .art-about .journey-cards {
-  width: min(68%, 1040px);
+  width: min(74%, 1120px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(24px, 3.6vw, 52px) clamp(16px, 7vw, 96px);
+  gap: clamp(20px, 3vw, 42px) clamp(16px, 6vw, 86px);
   margin-inline: auto;
 }
 
@@ -5912,7 +5840,7 @@ aj-policy-page .insight-article-body {
 
 .art-about .journey-story-heading > span::first-line {
   color: #241e1b;
-  font-size: clamp(15px, 2vw, 27px);
+  font-size: clamp(14px, 2vw, 25px);
   font-weight: 300;
 }
 
@@ -5920,14 +5848,40 @@ aj-policy-page .insight-article-body {
   margin: 5px 0 9px;
   color: #543422;
   font-family: 'Anand NewYork', 'Anand Baskerville', Georgia, serif;
-  font-size: clamp(15px, 1.9vw, 26px);
+  font-size: clamp(14px, 1.8vw, 23px);
   line-height: 1;
   white-space: pre-line;
 }
 
-.art-about .journey-cards p {
-  font-size: clamp(10px, .9vw, 13px);
-  line-height: 1.45;
+.journey-story-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(110px, 17vw, 235px);
+  object-fit: contain;
+}
+
+@media (width > 650px) {
+  .art-about .journey-cards {
+    row-gap: 0;
+  }
+
+  .art-about .journey-cards > article {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+    align-items: start;
+  }
+
+  .art-about .journey-cards > article:nth-child(-n + 3) {
+    padding-bottom: clamp(20px, 3vw, 42px);
+  }
+
+  .art-about .journey-story-photo {
+    align-self: center;
+  }
 }
 
 @media (width <= 650px) {
@@ -5935,8 +5889,8 @@ aj-policy-page .insight-article-body {
     width: min(86%, 420px);
   }
 
-  .art-about .journey-cards p {
-    font-size: 13px;
+  .journey-story-photo {
+    max-height: 220px;
   }
 }
 
@@ -6069,15 +6023,15 @@ aj-policy-page .insight-article-body {
   content: '';
 }
 
-.collection-artboard-feature img {
+.collection-artboard-feature > img {
   display: block;
   width: 100%;
   height: 100%;
   max-height: 570px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
-.collection-artboard-feature[data-collection='diamond'] img {
+.collection-artboard-feature[data-collection='diamond'] > img {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -6191,7 +6145,7 @@ aj-policy-page .insight-article-body {
   grid-column: span 5;
 }
 
-.collection-artboard-piece img {
+.collection-artboard-piece > img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -6836,7 +6790,7 @@ aj-policy-page .insight-article-body {
   }
 
   .art-home .featured-product-caption {
-    position: static;
+    position: relative;
     flex: 1;
     padding: 12px 10px;
     background: #3a0711;
@@ -6848,7 +6802,7 @@ aj-policy-page .insight-article-body {
     aspect-ratio: auto;
   }
 
-  .art-home .featured-product-card img {
+  .art-home .featured-product-card > img {
     height: auto;
     aspect-ratio: 5 / 6;
   }
@@ -6869,7 +6823,7 @@ aj-policy-page .insight-article-body {
     background: linear-gradient(90deg, rgb(76 4 14 / 90%), rgb(76 4 14 / 34%));
   }
 
-  .collection-artboard-feature:not([data-collection='diamond']) img {
+  .collection-artboard-feature:not([data-collection='diamond']) > img {
     max-height: 320px;
   }
 

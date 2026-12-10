@@ -1,3 +1,4 @@
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
@@ -14,7 +15,7 @@ const sampleSpecifications: Record<CollectionCategory, Required<ProductSpecifica
 
 @Component({
   selector: 'aj-product-detail-page',
-  imports: [ContentLoader, RouterLink],
+  imports: [AnandWordmarkPipe, ContentLoader, RouterLink],
   templateUrl: './product-detail.html'
 })
 export class ProductDetailPage implements OnInit {
@@ -29,6 +30,14 @@ export class ProductDetailPage implements OnInit {
     return product ? [{ image: product.image, alt: product.alt }, ...(product.gallery ?? [])] : [];
   });
   protected readonly activeImage = computed(() => this.galleryImages()[this.selectedImageIndex()] ?? this.galleryImages()[0] ?? null);
+  protected previewImage(source: string): string {
+    if (source === '/assets/links/diamond-naclace.jpg' ||
+        source === '/api/banner-images/32945b38023adc359f3196f32a6418f07f0bc11b6ec0e6d6ce9b20b54896952e/diamond-naclace.jpg') {
+      return '/assets/links/diamond-necklace-centered.png';
+    }
+    return source;
+  }
+
   protected readonly specifications = computed(() => {
     const product = this.product();
     if (!product) {

@@ -1,3 +1,4 @@
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
 import { Component, computed, inject } from '@angular/core';
@@ -10,7 +11,7 @@ import { Showroom, SHOWROOMS, SHOWROOM_EMAIL, SHOWROOM_HOURS, SHOWROOM_PHONE, SH
 
 @Component({
   selector: 'aj-store-locator-page',
-  imports: [ContentLoader, FormsModule, RouterLink],
+  imports: [AnandWordmarkPipe, ContentLoader, FormsModule, RouterLink],
   templateUrl: './store-locator.html'
 })
 export class StoreLocatorPage {

@@ -143,7 +143,7 @@ describe('HomePage', () => {
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Jewellery from the CMS');
     const quote = fixture.nativeElement.querySelector('.home-quote') as HTMLElement;
     expect(quote.querySelector('p')?.textContent).toContain('A line from the CMS.');
-    expect(quote.querySelector('h2')?.textContent).toBe('The Anand Insights');
+    expect(quote.querySelector('h2 img')?.getAttribute('alt')).toBe('Anand');
     expect(quote.querySelector('a')).toBeNull();
     (fixture.nativeElement.querySelector('.featured-product-card button') as HTMLButtonElement).click();
     fixture.detectChanges();

@@ -5,20 +5,22 @@
       <span aria-hidden="true">/</span>
       <a [routerLink]="['/', item.category.toLowerCase()]">{{ item.category }}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ item.alt }}</span>
+      <span aria-current="page" [innerHTML]="(item.alt) | anandWordmark"></span>
     </nav>
 
     <div class="product-detail-layout">
       <section class="product-gallery" aria-label="Product images">
         @if (activeImage(); as image) {
+          @let preview = previewImage(image.image);
           <button
             class="product-gallery-main"
+            [class.product-gallery-main--centered]="preview !== image.image"
             type="button"
             [attr.aria-label]="'Enlarge image: ' + image.alt"
             (click)="openImageZoom()"
           >
             @for (currentImage of [image]; track currentImage.image) {
-              <img [src]="currentImage.image" [alt]="currentImage.alt" fetchpriority="high" decoding="async" />
+              <img [src]="preview" [alt]="currentImage.alt" fetchpriority="high" decoding="async" />
             }
             <span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"></path></svg>
@@ -55,7 +57,7 @@
 
       <section class="product-detail-copy" aria-labelledby="product-title">
         <p class="eyebrow">{{ item.category }} collection</p>
-        <h1 id="product-title">{{ item.alt }}</h1>
+        <h1 id="product-title" [innerHTML]="(item.alt) | anandWordmark"></h1>
         @if (item.subcategory) {
           <p class="product-detail-type">{{ item.subcategory }}</p>
         }
@@ -98,7 +100,7 @@
           @for (similar of similarProducts(); track similar.slug) {
             <a class="similar-product-card" [routerLink]="['/product', similar.slug]">
               <img [src]="similar.image" alt="" loading="lazy" decoding="async" />
-              <span>{{ similar.alt }}</span>
+              <span [innerHTML]="(similar.alt) | anandWordmark"></span>
             </a>
           }
         </div>
@@ -128,7 +130,7 @@
   <aj-content-loader label="Loading product details…" />
 } @else {
   <section class="product-not-found">
-    <p class="eyebrow">ANAND JEWELS</p>
+    <p class="eyebrow"><img class="inline-anand-wordmark" src="/assets/site/anand-wordmark-red.png" alt="ANAND" width="640" height="161" /> JEWELS</p>
     <h1>Product not found</h1>
     <p>This product may no longer be listed. Browse the collection to see available designs.</p>
     <a routerLink="/collections">Browse collections <span aria-hidden="true">→</span></a>

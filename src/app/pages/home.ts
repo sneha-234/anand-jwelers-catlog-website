@@ -1,3 +1,4 @@
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
@@ -72,8 +73,8 @@ interface SilverRatesResponse {
   silver_rates?: Partial<Record<'835' | '925' | '990', LiveRateItem>>;
 }
 
-const GOLD_RATE_URL = 'https://proxy-server-beige-eta.vercel.app/api/gold-rates/latest';
-const SILVER_RATE_URL = 'https://proxy-server-beige-eta.vercel.app/api/silver-rates/latest';
+const GOLD_RATE_URL = 'https://app.anandjewels.com/api/gold-rates/latest';
+const SILVER_RATE_URL = 'https://app.anandjewels.com/api/silver-rates/latest';
 const GOLD_RATE_DEFINITIONS: Array<{
   key: '18K' | '22K' | '24K';
   label: string;
@@ -97,7 +98,7 @@ const TRUST_COUNT_DURATION_MS = 1300;
 
 @Component({
   selector: 'aj-home-page',
-  imports: [ContentLoader, RouterLink],
+  imports: [AnandWordmarkPipe, ContentLoader, RouterLink],
   templateUrl: './home.html'
 })
 export class HomePage implements OnInit {

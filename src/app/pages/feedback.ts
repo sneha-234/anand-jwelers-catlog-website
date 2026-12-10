@@ -1,3 +1,4 @@
+import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
 import { Component, DestroyRef, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
@@ -9,15 +10,13 @@ import { loadPublishedContent, loadStaticContent } from '../data/static-content'
 interface ContactContent {
   intro: { eyebrow: string; heading: string; description: string; note: string };
   details: { phone: string; phoneLabel: string; hours: string; email: string; emailLabel: string; emailNote: string };
-  enquiries: { eyebrow: string; heading: string; description: string; buttonText: string };
-  departments: { label: string; subject: string }[];
   showroomSettings: { eyebrow: string; directionsText: string; allShowroomsText: string };
   showroom: { name: string; address: string; city: string } | null;
 }
 
 @Component({
   selector: 'aj-feedback-page',
-  imports: [ContentLoader, RouterLink],
+  imports: [AnandWordmarkPipe, ContentLoader, RouterLink],
   templateUrl: './feedback.html'
 })
 export class FeedbackPage implements OnInit {
@@ -49,6 +48,7 @@ export class FeedbackPage implements OnInit {
   protected readonly rating = signal(0);
   protected readonly feedbackWords = signal(0);
   protected readonly phoneHref = computed(() => `tel:${this.content()?.details.phone.replace(/[^+\d]/g, '') ?? ''}`);
+  protected readonly contactHours = computed(() => this.content()?.details.hours.replace(/\s*\?\s*(?=\d{1,2}:)/g, ' to ') ?? '');
   protected readonly emailHref = computed(() => `mailto:${encodeURIComponent(this.content()?.details.email ?? '').replace('%40', '@')}`);
   private readonly showroomQuery = computed(() => {
     const showroom = this.content()?.showroom;
@@ -86,7 +86,7 @@ export class FeedbackPage implements OnInit {
       });
   }
 
-  protected departmentEmailHref(subject: string): string {
+  private departmentEmailHref(subject: string): string {
     return `${this.emailHref()}?subject=${encodeURIComponent(subject)}`;
   }
 
