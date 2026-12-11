@@ -6110,6 +6110,8 @@ aj-policy-page .insight-article-body {
 
 .collection-artboard-gallery[data-collection='diamond'] .collection-artboard-piece:nth-of-type(4) {
   grid-area: 3 / 2 / 4 / 4;
+  justify-self: center;
+  max-width: 100%;
 }
 
 .collection-artboard-gallery[data-collection='diamond'] .collection-artboard-piece img {
@@ -6122,6 +6124,14 @@ aj-policy-page .insight-article-body {
 
 .collection-artboard-gallery[data-collection='diamond'] .collection-artboard-piece:nth-of-type(3) img {
   aspect-ratio: 110 / 151;
+}
+
+.collection-artboard-gallery[data-collection='diamond'] .collection-artboard-piece:nth-of-type(4) img {
+  width: auto;
+  height: auto;
+  max-height: 720px;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .diamond-gallery-tagline {
