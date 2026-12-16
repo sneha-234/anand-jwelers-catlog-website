@@ -27,7 +27,7 @@ const journeyTitleBreaks = new Map([
   templateUrl: './about.html'
 })
 export class AboutPage implements OnInit {
-  protected readonly showroomImage = (image: string) => showroomImage(image, 'journey');
+  protected readonly showroomImage = showroomImage;
   protected readonly content = signal<AboutContent | null>(null);
   protected readonly unavailable = signal(false);
   protected readonly paragraphs = computed(() =>

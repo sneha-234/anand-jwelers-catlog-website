@@ -2073,7 +2073,6 @@ h2 em {
   text-align: center;
 }
 
-.store-locator-heading .eyebrow,
 .store-visit-request .eyebrow {
   color: var(--gold);
 }
@@ -2140,10 +2139,13 @@ h2 em {
 .store-locator-photo > img[src$='/malviya-nagar-showroom.jpeg'] {
   width: auto;
   max-width: 100%;
+  margin-inline: auto;
+}
+
+:is(.store-locator-photo > img, .journey-story-photo)[src$='/malviya-nagar-showroom.jpeg'] {
   aspect-ratio: 950 / 1140;
   object-fit: cover;
   object-position: center top;
-  margin-inline: auto;
 }
 
 .store-locator-card-content {
@@ -5800,6 +5802,10 @@ aj-policy-page .insight-article-body {
   max-height: 100%;
 }
 
+.journey-story-photo[src$='/malviya-nagar-showroom.jpeg'] {
+  height: 100%;
+}
+
 /* Centre the building within images that have uneven transparent margins. */
 .journey-story-photo[src$='/indore-building.webp'] {
   translate: 0.34% 1.72%;
@@ -5807,10 +5813,6 @@ aj-policy-page .insight-article-body {
 
 .journey-story-photo[src$='/raipur-building.webp'] {
   translate: 0 -4.06%;
-}
-
-.journey-story-photo[src$='/bhopal-flagship-building.webp'] {
-  translate: 0 -1.66%;
 }
 
 @media (width > 650px) {
