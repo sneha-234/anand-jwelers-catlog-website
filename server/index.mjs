@@ -29,7 +29,9 @@ app.get(Object.keys(cmsPublic.routes), async (request, response) => {
   } catch {
     // Keep the local snapshot available while the CMS is offline.
   }
-  if (section === 'showrooms') return response.sendStatus(503);
+  if (section === 'showrooms' || (section === 'catalogue' && request.query.live === '1')) {
+    return response.sendStatus(503);
+  }
   return response.sendFile(path.join(rootDirectory, 'public', 'content', section + '.json'));
 });
 

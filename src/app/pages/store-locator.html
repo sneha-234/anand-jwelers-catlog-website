@@ -15,15 +15,9 @@
   <section class="store-locator-grid" [attr.aria-label]="selectedCity() ? 'Showrooms in ' + selectedCity() : 'All showrooms'">
     @for (showroom of visibleShowrooms(); track showroom.name) {
       <article class="store-locator-card">
-        <a
-          class="store-locator-photo"
-          [href]="showroom.mapUrl"
-          [attr.aria-label]="'Open ' + showroom.name + ' in Google Maps'"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <div class="store-locator-photo">
           <img [src]="showroomImage(showroom.image)" [alt]="showroom.imageAlt" loading="lazy" decoding="async" />
-        </a>
+        </div>
         <div class="store-locator-card-content">
           <h2 [innerHTML]="(showroom.name) | anandWordmark"></h2>
           <address>{{ showroom.address }}<br />{{ showroom.city }}</address>
@@ -41,10 +35,14 @@
               <dd><a [href]="'mailto:' + showroomEmail">{{ showroomEmail }}</a></dd>
             </div>
           </dl>
-          <a class="store-locator-directions" [href]="showroom.mapUrl" target="_blank" rel="noopener noreferrer">
-            Map &amp; directions <span aria-hidden="true">→</span>
-          </a>
         </div>
+        <a
+          class="store-locator-map-link"
+          [href]="showroom.mapUrl"
+          [attr.aria-label]="'Open ' + showroom.name + ' in Google Maps'"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
       </article>
     }
   </section>

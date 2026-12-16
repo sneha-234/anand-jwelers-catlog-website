@@ -2102,21 +2102,22 @@ h2 em {
 }
 
 .store-locator-card {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   background: #fff;
   box-shadow: 0 12px 34px rgb(57 8 18 / 8%);
+}
+
+.store-locator-photo,
+.journey-story-frame {
+  background: linear-gradient(135deg, #710813, #120306 82%, #050405);
 }
 
 .store-locator-photo {
   display: block;
   height: clamp(170px, 20vw, 240px);
   overflow: hidden;
-  background: linear-gradient(135deg, #710813, #120306 82%, #050405);
-}
-
-.store-locator-photo:focus-visible {
-  outline: 2px solid #fff4d7;
-  outline-offset: -4px;
 }
 
 .store-locator-photo > img {
@@ -2130,6 +2131,9 @@ h2 em {
   width: auto;
   max-width: 100%;
   margin-inline: auto;
+}
+
+:is(.store-locator-photo > img, .journey-story-photo)[src$='/db-mall-showroom-transparent.png'] {
   translate: 6.25% 0;
 }
 
@@ -2162,7 +2166,7 @@ h2 em {
 .store-locator-card dl {
   display: grid;
   gap: 12px;
-  margin: 21px 0;
+  margin: 21px 0 0;
 }
 
 .store-locator-card dl > div {
@@ -2186,7 +2190,20 @@ h2 em {
 }
 
 .store-locator-card dd a {
+  position: relative;
+  z-index: 2;
   color: var(--maroon);
+}
+
+.store-locator-map-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.store-locator-map-link:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: -4px;
 }
 
 .store-locator-directions {
@@ -4321,7 +4338,7 @@ aj-policy-page .insight-article-body {
 
 .site-footer .footer-brand {
   display: inline-flex;
-  width: min(100%, 210px);
+  width: min(100%, 160px);
 }
 
 .brand-logo-filter {
@@ -4333,7 +4350,6 @@ aj-policy-page .insight-article-body {
   display: block;
   width: 100%;
   height: auto;
-  filter: url('#brand-logo-transparency');
 }
 
 .footer-content { min-width: 0; }
@@ -5766,13 +5782,35 @@ aj-policy-page .insight-article-body {
   white-space: pre-line;
 }
 
+.journey-story-frame {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(8px, 1.2vw, 16px);
+}
+
 .journey-story-photo {
   display: block;
   width: auto;
-  max-width: 100%;
   height: auto;
-  max-height: clamp(110px, 17vw, 235px);
-  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Centre the building within images that have uneven transparent margins. */
+.journey-story-photo[src$='/indore-building.webp'] {
+  translate: 0.34% 1.72%;
+}
+
+.journey-story-photo[src$='/raipur-building.webp'] {
+  translate: 0 -4.06%;
+}
+
+.journey-story-photo[src$='/bhopal-flagship-building.webp'] {
+  translate: 0 -1.66%;
 }
 
 @media (width > 650px) {
@@ -5792,7 +5830,7 @@ aj-policy-page .insight-article-body {
     padding-bottom: clamp(20px, 3vw, 42px);
   }
 
-  .art-about .journey-story-photo {
+  .art-about .journey-story-frame {
     align-self: center;
   }
 }
@@ -5800,10 +5838,6 @@ aj-policy-page .insight-article-body {
 @media (width <= 650px) {
   .art-about .journey-cards {
     width: min(86%, 420px);
-  }
-
-  .journey-story-photo {
-    max-height: 220px;
   }
 }
 

@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Routes } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { vi } from 'vitest';
 import { CollectionsPage } from './collections';
 import { collectionAssets } from './collection-assets';
 
@@ -66,6 +67,35 @@ describe('CollectionsPage', () => {
     ]);
     expect(page.querySelector('.collection-results')).toBeNull();
     expect(page.querySelector('.collection-category-filters')).toBeNull();
+  });
+
+  it.each([
+    ['/gold', false],
+    ['/polki', true]
+  ] as const)('updates the gallery on %s after a published product moves', async (url, expected) => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(url, CollectionsPage);
+    sendCatalogue();
+    harness.fixture.detectChanges();
+    const page = harness.routeNativeElement!;
+    const slug = 'gold-earrings-coloured-stones';
+    const galleryLink = () => page.querySelector('.collection-artboard-piece[href="/product/' + slug + '"]');
+    expect(Boolean(galleryLink())).toBe(!expected);
+
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    try {
+      document.dispatchEvent(new Event('visibilitychange'));
+      TestBed.inject(HttpTestingController).expectOne('/api/catalogue?live=1').flush({
+        pages: [{ category: 'Gold', gallerySlugs: slug + ', traditional-gold-bangles' }],
+        products: collectionAssets.map((product) => product.slug === slug
+          ? { ...product, category: 'Polki' }
+          : product)
+      });
+      harness.fixture.detectChanges();
+      expect(Boolean(galleryLink())).toBe(expected);
+    } finally {
+      visibility.mockRestore();
+    }
   });
 
   it('shows collection showcases without the product grid or filters on the main page', async () => {

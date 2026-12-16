@@ -28,10 +28,9 @@ describe('StoreLocatorPage', () => {
     expect(page.querySelectorAll('.store-locator-card a[href="tel:18002021266"]').length).toBe(5);
     expect(page.querySelectorAll('.store-locator-card a[href="mailto:info@anandjewels.com"]').length).toBe(5);
     const cards = page.querySelectorAll('.store-locator-card');
-    expect(Array.from(cards, (card) => [
-      card.querySelector('a.store-locator-photo')?.getAttribute('href'),
-      card.querySelector('a.store-locator-directions')?.getAttribute('href')
-    ])).toEqual(SHOWROOMS.map(({ mapUrl }) => [mapUrl, mapUrl]));
+    expect(Array.from(cards, (card) =>
+      Array.from(card.querySelectorAll('a[target="_blank"]'), (link) => link.getAttribute('href'))
+    )).toEqual(SHOWROOMS.map(({ mapUrl }) => [mapUrl]));
     expect(page.textContent).toContain('Monday to Sunday, 11:30 AM – 9:30 PM');
     expect(page.textContent).toContain('Online requests are not submitted or saved in this preview.');
   });

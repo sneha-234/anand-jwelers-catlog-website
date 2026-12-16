@@ -1,13 +1,15 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { AnandWordmarkPipe } from '../anand-wordmark.pipe';
 import { HttpClient } from '@angular/common/http';
 import { ContentLoader } from '../content-loader';
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { combineLatest } from 'rxjs';
+import { EMPTY, catchError, combineLatest, concat, exhaustMap, filter, fromEvent, interval, merge, timeout } from 'rxjs';
 import {
   CollectionCategory,
   CollectionSubcategory,
+  collectionAssets,
   collectionSubcategories
 } from './collection-assets';
 import { PublishedCatalogue, loadCatalogue } from './published-catalogue';
@@ -17,6 +19,8 @@ type CollectionSort = 'featured' | 'name-asc' | 'name-desc';
 
 const COLLECTION_CATEGORIES: CollectionCategory[] = ['Diamond', 'Polki', 'Gold'];
 const PRODUCTS_PER_PAGE = 8;
+const CATALOGUE_REFRESH_MS = 10_000;
+const initialProductCategories = new Map(collectionAssets.map(({ slug, category }) => [slug, category]));
 function isCollectionCategory(value: unknown): value is CollectionCategory {
   return typeof value === 'string' && COLLECTION_CATEGORIES.some((category) => category === value);
 }
@@ -53,14 +57,20 @@ export class CollectionsPage implements OnInit {
     const category = this.selectedCategory();
     if (category === 'All' || this.selectedSubcategory()) return [];
     const products = this.catalogue()?.products ?? [];
+    const reassigned = products.filter((product) => {
+      const original = product.originalCategory ?? initialProductCategories.get(product.slug);
+      return original !== undefined && original !== product.category;
+    });
+    const updatedSlugs = new Set(reassigned.map((product) => product.slug));
+    const productsBySlug = new Map(products.map((product) => [product.slug, product]));
     const selectedSlugs = this.banner()?.gallerySlugs?.split(',').map((slug) => slug.trim()).filter(Boolean) ?? [];
-    const gallerySlugs = category === 'Polki' && products.some((item) => item.slug === 'traditional-necklace-red-fabric')
+    const gallerySlugs = category === 'Polki' && productsBySlug.get('traditional-necklace-red-fabric')?.category === 'Polki'
       ? selectedSlugs.map((slug) => slug === 'polki-necklace-pearls-gemstones' ? 'traditional-necklace-red-fabric' : slug)
       : selectedSlugs;
-    return [...new Set(gallerySlugs)].flatMap((slug) => {
-      const product = products.find((item) => item.slug === slug);
-      return product ? [product] : [];
-    });
+    const curatedSlugs = gallerySlugs.filter((slug) => !updatedSlugs.has(slug) ||
+      productsBySlug.get(slug)?.category === category);
+    const addedSlugs = reassigned.filter((product) => product.category === category).map((product) => product.slug);
+    return [...new Set([...curatedSlugs, ...addedSlugs])].flatMap((slug) => productsBySlug.get(slug) ?? []);
   });
   protected readonly selectedSubcategory = signal<CollectionSubcategory | null>(null);
   protected readonly selectedSubcategorySlug = computed(
@@ -113,9 +123,19 @@ export class CollectionsPage implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   ngOnInit(): void {
-    loadCatalogue(this.http)
+    const updates = this.isBrowser ? merge(
+      interval(CATALOGUE_REFRESH_MS),
+      fromEvent(this.document, 'visibilitychange')
+    ).pipe(
+      filter(() => this.document.visibilityState === 'visible'),
+      exhaustMap(() => this.http.get<PublishedCatalogue>('/api/catalogue?live=1', { transferCache: false })
+        .pipe(timeout(4000), catchError(() => EMPTY)))
+    ) : EMPTY;
+    concat(loadCatalogue(this.http), updates)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((catalogue) => {
         this.unavailable.set(!catalogue && !this.catalogue());

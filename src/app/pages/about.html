@@ -34,7 +34,9 @@
               <h3 [innerHTML]="(journeyTitle(story.title)) | anandWordmark"></h3>
             </header>
             @if (story.image) {
-              <img class="journey-story-photo" [src]="showroomImage(story.image)" [alt]="story.imageAlt || story.label" loading="lazy" decoding="async" />
+              <div class="journey-story-frame">
+                <img class="journey-story-photo" [src]="showroomImage(story.image)" [alt]="story.imageAlt || story.label" loading="lazy" decoding="async" />
+              </div>
             }
           </article>
         }

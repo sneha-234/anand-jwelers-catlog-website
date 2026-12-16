@@ -17,6 +17,7 @@ export interface ProductSpecifications {
 export interface CollectionAsset {
   slug: string;
   category: CollectionCategory;
+  originalCategory?: CollectionCategory;
   image: string;
   alt: string;
   subcategory?: CollectionSubcategory;
